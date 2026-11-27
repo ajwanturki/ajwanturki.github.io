@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A relational database design connecting flights, customers, airlines, and reservation records.">
+    <title>Book a Flight | Ajwan Turki</title>
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Book a Flight | Ajwan Turki">
+    <meta property="og:description" content="A relational database design connecting flights, customers, airlines, and reservation records.">
+    <meta property="og:image" content="../assets/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Ajwan Turki — Data Science &amp; Engineering">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Book a Flight | Ajwan Turki">
+    <meta name="twitter:description" content="A relational database design connecting flights, customers, airlines, and reservation records.">
+    <meta name="twitter:image" content="../assets/social-preview.png">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="mask-icon" href="../assets/favicon.svg" color="#15273f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../site.js" defer></script>
+    <script src="../accessibility.js" defer></script>
+</head>
+<body data-page="flight">
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <nav class="navbar" aria-label="Main navigation" data-i18n-aria-label="nav.main">
+        <a class="nav-logo" href="../index.html" aria-label="Ajwan Turki home" data-i18n-aria-label="nav.home"><img src="../assets/branding/aj-signature.png" alt="Ajwan Turki" width="70" height="50"></a>
+        <div class="nav-tools">
+            <div class="nav-links" id="primary-links">
+
+                <a href="../index.html#projects" data-i18n="nav.work">Work</a>
+                <a href="../index.html#experience" data-i18n="nav.experience">Experience</a>
+                <a href="../index.html#services" data-i18n="nav.expertise">Expertise</a>
+                <a href="../index.html#skills" data-i18n="nav.skills">Skills</a>
+                <a href="../index.html#contact" data-i18n="nav.contact">Contact</a>
+            </div>
+            <button class="menu-toggle" type="button" aria-controls="primary-links" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="nav.open"><span aria-hidden="true">☰</span><span class="sr-only" data-i18n="nav.menu">Menu</span></button>
+            <button class="language-switch" type="button" aria-label="Switch language" data-i18n-aria-label="language.label">العربيّة</button>
+        </div>
+    </nav>
+    <main id="main" class="container">
+        <header class="case-hero">
+            <a class="back-link" href="index.html" data-i18n="case.back">Back to projects</a>
+            <h1 id="case-title" data-case-field="titleText"></h1>
+            <p class="case-subtitle" data-case-field="subtitle"></p>
+            <p class="case-statement" data-case-field="statement"></p>
+        </header>
+        <div class="case-visuals case-primary-visual"><figure data-case-image="flight-schema"><img src="../assets/projects/book-a-flight/page-05-01.jpg" alt="Book a Flight relational schema diagram"><figcaption>Relational schema connecting customers, flights, airlines, employees, and bookings.</figcaption></figure></div>
+        <div class="case-meta" role="list" aria-label="Project details" data-i18n-aria-label="case.meta">
+            <span class="case-meta-item" role="listitem" data-case-field="number"></span>
+            <span class="case-meta-item" role="listitem" data-case-type data-i18n="case.type">Case study</span>
+            <span class="case-meta-item" role="listitem" data-case-field="field"></span>
+            <span class="case-meta-item" role="listitem"><span data-i18n="case.toolsLabel">Tools</span>: <span data-case-skills></span></span>
+        </div>
+        <nav class="case-section-nav" aria-label="In this case study" data-i18n-aria-label="case.contents"><a href="#about-project" data-i18n="case.about">About the project</a><a href="#motivation" data-i18n="case.motivation">Motivation</a><a href="#methodology" data-i18n="case.method">Method</a><a href="#contribution" data-i18n="case.contribution">Contribution</a><a href="#outputs" data-i18n="case.outputs">Outputs</a></nav>
+        <article class="case-body" aria-labelledby="case-title">
+            <section class="case-section" id="about-project"><h2 data-case-heading="about">About the project</h2><div data-case-copy="about"></div></section>
+            <section class="case-section" id="motivation"><h2 data-case-heading="motivation">Project motivation</h2><div data-case-copy="motivation"></div></section>
+            <section class="case-section" id="methodology"><h2 data-case-heading="method">Methodology</h2><div data-case-copy="method"></div>
+                <div class="case-visuals case-section-visual"><figure data-case-image="flight-uml"><img src="../assets/projects/book-a-flight/page-04.png" alt="Book a Flight UML diagram"><figcaption>UML view of the main Book a Flight entities and relationships.</figcaption></figure></div></section>
+            <section class="case-section" id="contribution"><h2 data-case-heading="contribution">My contribution</h2><div data-case-copy="contribution"></div></section>
+            <section class="case-section" id="outputs"><h2 data-case-heading="outputs">Project outputs</h2><div data-case-copy="outputs"></div>
+                <div class="case-visuals case-section-visual"><figure data-case-image="flight-queries"><img src="../assets/projects/book-a-flight/page-07.png" alt="Book a Flight SQL query results"><figcaption>Sample SQL queries and booking-system results.</figcaption></figure></div>
+                <div class="case-visuals case-section-visual"><figure data-case-image="flight-sql"><img src="../assets/projects/book-a-flight/page-06.png" alt="Book a Flight SQL schema definition"><figcaption>SQL schema definition for the booking system.</figcaption></figure></div></section>
+            
+        </article>
+        <nav class="project-navigation" aria-label="Project navigation" data-i18n-aria-label="case.navigation"></nav>
+    </main>
+    <footer class="site-footer">
+        <div class="container"><span><span data-i18n="footer.home">© Ajwan Turki · </span><span data-current-year>2026</span></span></div>
+    </footer>
+</body>
+</html>
