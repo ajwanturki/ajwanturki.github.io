@@ -1,0 +1,17 @@
+{
+  "name": "my-website",
+  "version": "1.0.0",
+  "description": "A static, bilingual portfolio. The CV page uses the browser's native PDF viewer, with direct open and download links.",
+  "main": "site.js",
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "playwright": "^1.65.1"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
