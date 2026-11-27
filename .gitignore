@@ -1,0 +1,32 @@
+# Local environments and installed dependencies
+.venv/
+venv/
+env/
+node_modules/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+__MACOSX/
+Icon?
+
+# Local editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment configuration and credentials
+.env*
+.npmrc
+.netrc
+.pypirc
+credentials
+credentials.*
+secrets
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
