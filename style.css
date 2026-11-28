@@ -2435,3 +2435,537 @@ html.a11y-enlarged :is(h1,h2,h3,p,a,dd,span,button),html.a11y-spacing :is(h1,h2,
 html[lang="ar"] body, html[lang="ar"] body * {font-family:var(--arabic),serif !important;}
 html[lang="ar"] .contact-value, html[lang="ar"] .contact-value *, html[lang="ar"] .language-switch[lang="en"] {font-family:"Times New Roman",Times,serif !important;}
 html[lang="en"] .language-switch[lang="ar"] {font-family:var(--arabic),serif !important;}
+
+
+/* BEGIN PORTFOLIO REFINEMENTS */
+
+/* Arabic typography */
+html[lang="ar"] .cv-page,
+html[lang="ar"] .cv-main,
+html[lang="ar"] .cv-main :is(p, a, button, span),
+html[lang="ar"] .cv-header :is(a, button, span),
+html[lang="ar"] .cv-back-row,
+html[lang="ar"] .cv-action-row {
+    font-family: "Thmanyah Serif Display", serif;
+    letter-spacing: 0;
+}
+
+html[lang="ar"] .cv-heading h1 {
+    font-family: "Thmanyah Serif Display", serif;
+    font-weight: 900;
+}
+
+html[lang="ar"] .cv-main :is(p, a, button),
+html[lang="ar"] .cv-header button {
+    font-weight: 300;
+}
+
+/* CV header */
+.cv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    box-sizing: border-box;
+    padding-block: 16px;
+}
+
+.cv-header .language-switch {
+    flex-shrink: 0;
+    min-height: 44px;
+}
+
+/* CV content */
+.cv-main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1000px;
+    padding-inline: 24px;
+    margin-inline: auto;
+}
+
+.cv-back-row {
+    margin-block: 20px;
+    text-align: start;
+}
+
+.cv-heading {
+    text-align: center;
+    margin-block: 28px 12px;
+}
+
+.cv-heading h1 {
+    line-height: 1.5;
+    margin-block: 0;
+}
+
+.cv-fallback {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+}
+
+/* Consistent CV actions */
+.cv-action-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    margin-block: 20px 28px;
+}
+
+.cv-action-row > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 12px 22px;
+    text-align: center;
+    line-height: 1.5;
+    text-decoration: none;
+    border-radius: 2px;
+}
+
+.cv-action-row .text-link {
+    border: 1px solid var(--line);
+    color: var(--midnight);
+}
+
+.cv-action-row .button {
+    background: var(--midnight);
+    color: var(--paper);
+    border: 1px solid var(--midnight);
+}
+
+.cv-action-row > a:focus-visible {
+    outline: 2px solid var(--midnight);
+    outline-offset: 4px;
+}
+
+/* PDF preview */
+.cv-document-frame {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.cv-document {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 80vh;
+    min-height: 480px;
+    border: 0;
+}
+
+/* Mobile reading comfort */
+@media screen and (max-width: 760px) {
+
+    .case-hero,
+    .case-hero.muhayya,
+    body[data-page="muhayya"] .case-hero.muhayya,
+    .case-content {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding-inline: 20px;
+        margin-inline: auto;
+    }
+
+    .case-hero,
+    .case-hero.muhayya {
+        padding-block: 26px 22px;
+    }
+
+    .case-hero h1,
+    html[lang="ar"] .case-hero h1 {
+        font-size: clamp(28px, 7vw, 36px);
+        line-height: 1.5;
+        overflow-wrap: break-word;
+    }
+
+    .case-section {
+        padding-block: 24px;
+        min-width: 0;
+    }
+
+    .case-section h2,
+    html[lang="ar"] .case-section h2 {
+        font-size: 24px;
+        margin-block-end: 12px;
+        line-height: 1.5;
+    }
+
+    .case-intro,
+    .case-section p,
+    .case-section li,
+    html[lang="ar"] .case-content :is(p, li, figcaption p) {
+        font-size: 16px;
+        line-height: 1.85;
+        overflow-wrap: break-word;
+    }
+
+    .case-section p {
+        margin-block: 0 14px;
+    }
+
+    .case-section p:last-child {
+        margin-block-end: 0;
+    }
+
+    .case-section ul {
+        padding-inline-start: 20px;
+    }
+
+    .case-meta {
+        gap: 16px;
+        padding-block: 18px;
+    }
+
+    .case-meta-item {
+        min-width: 0;
+    }
+
+    .case-content img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Restore telephone illustration */
+    .contact-image {
+        display: block;
+        width: 100px;
+        max-width: 100%;
+        height: auto;
+        margin: 18px auto 0;
+        object-fit: contain;
+        justify-self: center;
+    }
+
+    /* Mobile CV */
+    .cv-header,
+    .cv-main {
+        padding-inline: 20px;
+    }
+
+    .cv-back-row {
+        margin-block: 16px;
+    }
+
+    .cv-heading {
+        margin-block: 20px 12px;
+    }
+
+    .cv-heading h1,
+    html[lang="ar"] .cv-heading h1 {
+        font-size: 34px;
+    }
+
+    .cv-fallback {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .cv-action-row {
+        gap: 10px;
+        margin-block: 18px 22px;
+    }
+
+    .cv-action-row > a {
+        flex: 1 1 130px;
+        min-width: 0;
+        padding-inline: 10px;
+        font-size: 14px;
+    }
+
+    html[lang="ar"] .cv-action-row > a {
+        font-family: "Thmanyah Serif Display", serif;
+        font-size: 15px;
+    }
+
+    .cv-document {
+        height: 65vh;
+        min-height: 380px;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .case-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media print {
+    .cv-action-row,
+    .cv-back-row {
+        display: none;
+    }
+}
+
+/* END PORTFOLIO REFINEMENTS */
+
+
+/* BEGIN MOBILE FOOTER REFINEMENTS */
+
+@media screen and (max-width: 760px) {
+
+    /* Hide telephone on mobile only */
+    .contact-image {
+        display: none !important;
+    }
+
+    /* Project navigation */
+    .project-navigation,
+    .project-navigation.container,
+    body[data-page="muhayya"] .project-navigation.container {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        padding: 24px 20px 32px;
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+    }
+
+    .project-navigation a {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        padding-block: 8px;
+    }
+
+    .project-navigation-label,
+    html[lang="ar"] .project-navigation-label {
+        font-size: 13px;
+        line-height: 1.6;
+        margin-block-end: 8px;
+    }
+
+    .project-navigation-title,
+    html[lang="ar"] .project-navigation-title {
+        font-size: 18px;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+    html[lang="ar"] .project-navigation a {
+        font-family: "Thmanyah Serif Display", serif;
+        letter-spacing: 0;
+    }
+
+    /* Footer breathing room */
+    .site-footer {
+        box-sizing: border-box;
+        padding-inline: 20px;
+        padding-block: 24px
+            calc(84px + env(safe-area-inset-bottom));
+    }
+
+    /* Floating accessibility controls */
+    .a11y-fab {
+        width: 44px;
+        height: 44px;
+        box-sizing: border-box;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .a11y-fab svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .a11y-open {
+        inset-inline-start: 16px;
+    }
+
+    .a11y-top {
+        inset-inline-end: 16px;
+    }
+}
+
+/* END MOBILE FOOTER REFINEMENTS */
+
+
+/* BEGIN FINAL LAYOUT REFINEMENTS */
+
+/* CV page alignment */
+body.cv-page .cv-main {
+    width: 100%;
+    max-width: 960px;
+    box-sizing: border-box;
+    padding-inline: 24px;
+    margin-inline: auto;
+}
+
+body.cv-page .cv-heading,
+body.cv-page .cv-heading h1 {
+    text-align: center;
+}
+
+body.cv-page .cv-heading {
+    margin-block: 24px 16px;
+}
+
+body.cv-page .cv-fallback {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 24px;
+    line-height: 1.8;
+}
+
+body.cv-page .cv-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    margin: 24px auto 32px;
+}
+
+body.cv-page .cv-action-row > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    margin: 0;
+    border-radius: 2px;
+}
+
+body.cv-page .cv-action-row > .text-link {
+    border: 1px solid var(--line);
+}
+
+body.cv-page .cv-document-frame {
+    width: 100%;
+    max-width: 850px;
+    margin-inline: auto;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.cv-page .cv-document {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    border: 0;
+}
+
+html[lang="ar"] body.cv-page .cv-main
+:is(h1, p, a, button, span) {
+    font-family: "Thmanyah Serif Display", serif;
+    letter-spacing: 0;
+}
+
+/* Mobile refinements */
+@media screen and (max-width: 760px) {
+
+    .contact-image {
+        display: none !important;
+    }
+
+    .project-navigation,
+    .project-navigation.container,
+    body[data-page="muhayya"] .project-navigation.container {
+        padding: 18px 20px 22px;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-navigation a {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding-block: 4px;
+    }
+
+    .project-navigation a:first-child {
+        text-align: start;
+        justify-self: start;
+        grid-column: 1;
+    }
+
+    .project-navigation a:last-child:not(:only-child) {
+        text-align: end;
+        justify-self: end;
+        grid-column: 2;
+    }
+
+    .project-navigation a[rel="next"] {
+        grid-column: 2;
+        text-align: end;
+        justify-self: end;
+    }
+
+    .project-navigation a[rel="prev"] {
+        grid-column: 1;
+        text-align: start;
+        justify-self: start;
+    }
+
+    .project-navigation a :is(
+        .project-navigation-label,
+        .project-navigation-title
+    ) {
+        text-align: inherit;
+    }
+
+    .project-navigation-label,
+    html[lang="ar"] .project-navigation-label {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-block-end: 5px;
+    }
+
+    .project-navigation-title,
+    html[lang="ar"] .project-navigation-title {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .site-footer {
+        padding-inline: 20px;
+        padding-block: 20px
+            calc(68px + env(safe-area-inset-bottom));
+    }
+
+    body.cv-page .cv-main {
+        padding-inline: 20px;
+    }
+
+    body.cv-page .cv-action-row {
+        gap: 12px;
+        margin-block: 20px 28px;
+    }
+
+    body.cv-page .cv-action-row > a {
+        flex: 1 1 125px;
+        padding-inline: 12px;
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    body.cv-page .cv-document-frame {
+        max-width: 100%;
+    }
+}
+
+/* END FINAL LAYOUT REFINEMENTS */
+
+/* FINAL DIVIDER COLOR */
+:root { --line: #D2C8B7; }
+
