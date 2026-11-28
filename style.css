@@ -2969,3 +2969,8 @@ html[lang="ar"] body.cv-page .cv-main
 /* FINAL DIVIDER COLOR */
 :root { --line: #D2C8B7; }
 
+
+/* GitHub project links */
+.github-project-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; margin-block-start:16px; border:1px solid currentColor; border-radius:4px; color:var(--midnight); text-decoration:none; font-weight:600; }
+.github-project-link:hover { text-decoration:underline; }
+.github-project-link:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
