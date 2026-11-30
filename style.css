@@ -2974,3 +2974,23 @@ html[lang="ar"] body.cv-page .cv-main
 .github-project-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; margin-block-start:16px; border:1px solid currentColor; border-radius:4px; color:var(--midnight); text-decoration:none; font-weight:600; }
 .github-project-link:hover { text-decoration:underline; }
 .github-project-link:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+
+
+
+/* MUHAYYA demo link */
+.github-project-link[data-i18n="case.muhayyaDemo"] {
+    gap: 10px;
+}
+
+.github-project-link[data-i18n="case.muhayyaDemo"]::after {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M7 7h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[dir="rtl"] .github-project-link[data-i18n="case.muhayyaDemo"]::after {
+    transform: scaleX(-1);
+}
