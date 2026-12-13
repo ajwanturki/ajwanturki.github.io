@@ -1014,7 +1014,7 @@ section[id] {
     font: var(--supporting-text)/1.65 var(--sans);
 }
 
-.case-hero.muhayya {
+.case-hero:is(.muhayya,.urban-pulse) {
     max-width: none;
     padding-inline: max(24px, calc((100vw - var(--content)) / 2));
     padding-block: 42px 50px;
@@ -1022,16 +1022,16 @@ section[id] {
     color: #fff;
 }
 
-.case-hero.muhayya h1 {
+.case-hero:is(.muhayya,.urban-pulse) h1 {
     color: #fff;
 }
 
-.case-hero.muhayya .back-link,
-.case-hero.muhayya .case-project-context,
-.case-hero.muhayya .case-field,
-.case-hero.muhayya .case-subtitle,
-.case-hero.muhayya .case-statement,
-.case-hero.muhayya .case-intro {
+.case-hero:is(.muhayya,.urban-pulse) .back-link,
+.case-hero:is(.muhayya,.urban-pulse) .case-project-context,
+.case-hero:is(.muhayya,.urban-pulse) .case-field,
+.case-hero:is(.muhayya,.urban-pulse) .case-subtitle,
+.case-hero:is(.muhayya,.urban-pulse) .case-statement,
+.case-hero:is(.muhayya,.urban-pulse) .case-intro {
     color: rgb(255 255 255 / 82%);
 }
 
@@ -1298,7 +1298,7 @@ section[id] {
     line-height: 1.9;
 }
 
-.reading-mode .case-hero:not(.muhayya) h1 {
+.reading-mode .case-hero:not(.muhayya,.urban-pulse) h1 {
     font-size: clamp(40px, 5.7vw, 62px);
 }
 
@@ -1861,7 +1861,7 @@ bdi {
         padding-block: 28px 26px;
     }
 
-    .case-hero.muhayya {
+    .case-hero:is(.muhayya,.urban-pulse) {
         padding-inline: 18px;
         padding-block: 28px 34px;
     }
@@ -2087,15 +2087,15 @@ bdi {
         padding-block: 0 16px;
     }
 
-    .case-hero.muhayya {
+    .case-hero:is(.muhayya,.urban-pulse) {
         background: #fff;
         color: #000;
     }
 
-    .case-hero.muhayya h1,
-    .case-hero.muhayya .back-link,
-    .case-hero.muhayya .case-project-context,
-    .case-hero.muhayya .case-intro {
+    .case-hero:is(.muhayya,.urban-pulse) h1,
+    .case-hero:is(.muhayya,.urban-pulse) .back-link,
+    .case-hero:is(.muhayya,.urban-pulse) .case-project-context,
+    .case-hero:is(.muhayya,.urban-pulse) .case-intro {
         color: #000;
     }
 
@@ -2161,8 +2161,8 @@ bdi {
 .copy-email-status:empty {display:none;}
 .site-footer .container {align-items:center;}
 .footer-signature {display:block;width:48px;height:auto;max-height:34px;object-fit:contain;}
-.case-hero,.case-hero.muhayya {background:white;color:var(--ink);padding:32px 0 24px;max-width:100%;}
-.case-hero.muhayya :is(h1,.back-link,.case-project-context,.case-field,.case-subtitle,.case-intro) {color:var(--midnight);}
+.case-hero,.case-hero:is(.muhayya,.urban-pulse) {background:white;color:var(--ink);padding:32px 0 24px;max-width:100%;}
+.case-hero:is(.muhayya,.urban-pulse) :is(h1,.back-link,.case-project-context,.case-field,.case-subtitle,.case-intro) {color:var(--midnight);}
 .case-hero h1,html[lang="ar"] .case-hero h1 {font-size:clamp(34px,5vw,58px);line-height:1.2;}
 .case-subtitle {font-size:clamp(18px,2vw,23px);color:var(--midnight);}
 .case-intro {font-size:17px;line-height:1.8;color:var(--ink);max-width:800px;}
@@ -2189,7 +2189,7 @@ body[data-page="bishiri"] .case-primary-visual figure:first-child {grid-column:1
  .contact-item .contact-value {font-size:15px;}
  .contact-actions {grid-column:2;}
  .case-primary-visual,body[data-page="bishiri"] .case-primary-visual,.case-section-visual {grid-template-columns:minmax(0,1fr);}
- .case-hero,.case-hero.muhayya {padding:24px 0 18px;}
+ .case-hero,.case-hero:is(.muhayya,.urban-pulse) {padding:24px 0 18px;}
  .case-meta {padding:14px;}
  .case-intro {font-size:16px;}
  .case-section {padding-block:24px;}
@@ -2244,7 +2244,7 @@ body[data-page="habits"] .case-primary-visual img {max-height:340px;}
 /* Final quiet editorial case studies — logical reading order in both languages. */
 body:has(.case-body) #main {max-width:1160px;}
 .case-content {max-width:none;}
-.case-hero,.case-hero.muhayya {padding-block:32px 22px;}
+.case-hero,.case-hero:is(.muhayya,.urban-pulse) {padding-block:32px 22px;}
 .case-hero h1,html[lang="ar"] .case-hero h1 {font-size:clamp(34px,4.5vw,56px);}
 .case-intro {max-width:74ch;}
 .case-meta {background:transparent;padding:16px 0;gap:12px 24px;border-block:1px solid var(--line);}
@@ -2331,9 +2331,9 @@ body[data-page="safepath"] .safepath-diagram-grid .figure-title {display:block;m
 @media print {body[data-page="safepath"] .safepath-diagram-grid,body[data-page="safepath"] .safepath-diagram-grid figure {display:block;break-inside:avoid;}body[data-page="safepath"] .safepath-diagram-grid figure .figure-image-button {height:auto;}}
 
 /* Scoped final corrections: preserve existing design and original evidence. */
-body[data-page="muhayya"] #main {margin-inline:auto;min-width:0;}
-body[data-page="muhayya"] .case-hero.muhayya {padding-inline:0;}
-body[data-page="muhayya"] .project-navigation.container {width:100%;}
+body:is([data-page="muhayya"],[data-page="urban"]) #main {margin-inline:auto;min-width:0;}
+body:is([data-page="muhayya"],[data-page="urban"]) .case-hero:is(.muhayya,.urban-pulse) {padding-inline:0;}
+body:is([data-page="muhayya"],[data-page="urban"]) .project-navigation.container {width:100%;}
 body[data-page="safepath"] .safepath-diagram-grid figure,
 .case-visuals.compact-evidence-grid figure {
  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
@@ -2571,8 +2571,8 @@ html[lang="ar"] .cv-header button {
 @media screen and (max-width: 760px) {
 
     .case-hero,
-    .case-hero.muhayya,
-    body[data-page="muhayya"] .case-hero.muhayya,
+    .case-hero:is(.muhayya,.urban-pulse),
+    body:is([data-page="muhayya"],[data-page="urban"]) .case-hero:is(.muhayya,.urban-pulse),
     .case-content {
         box-sizing: border-box;
         width: 100%;
@@ -2582,7 +2582,7 @@ html[lang="ar"] .cv-header button {
     }
 
     .case-hero,
-    .case-hero.muhayya {
+    .case-hero:is(.muhayya,.urban-pulse) {
         padding-block: 26px 22px;
     }
 
@@ -2726,7 +2726,7 @@ html[lang="ar"] .cv-header button {
     /* Project navigation */
     .project-navigation,
     .project-navigation.container,
-    body[data-page="muhayya"] .project-navigation.container {
+    body:is([data-page="muhayya"],[data-page="urban"]) .project-navigation.container {
         box-sizing: border-box;
         width: 100%;
         max-width: 100%;
@@ -2880,7 +2880,7 @@ html[lang="ar"] body.cv-page .cv-main
 
     .project-navigation,
     .project-navigation.container,
-    body[data-page="muhayya"] .project-navigation.container {
+    body:is([data-page="muhayya"],[data-page="urban"]) .project-navigation.container {
         padding: 18px 20px 22px;
         gap: 16px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2978,11 +2978,11 @@ html[lang="ar"] body.cv-page .cv-main
 
 
 /* MUHAYYA demo link */
-.github-project-link[data-i18n="case.muhayyaDemo"] {
+.github-project-link:is([data-i18n="case.muhayyaDemo"],[data-i18n="case.urbanDemo"]) {
     gap: 10px;
 }
 
-.github-project-link[data-i18n="case.muhayyaDemo"]::after {
+.github-project-link:is([data-i18n="case.muhayyaDemo"],[data-i18n="case.urbanDemo"])::after {
     content: "";
     display: inline-block;
     width: 15px;
@@ -2991,6 +2991,6 @@ html[lang="ar"] body.cv-page .cv-main
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M7 7h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-[dir="rtl"] .github-project-link[data-i18n="case.muhayyaDemo"]::after {
+[dir="rtl"] .github-project-link:is([data-i18n="case.muhayyaDemo"],[data-i18n="case.urbanDemo"])::after {
     transform: scaleX(-1);
 }
