@@ -1,5 +1,6 @@
 const commonTranslations = {
     en: {
+        "case.urbanDemo": "Live Demo",
         "experience.context": "Cooperative Training",
         "contact.send": "Send Email",
         "nav.work": "Work",
@@ -153,6 +154,7 @@ const commonTranslations = {
         "stats.validation": "Validation accuracy"
     },
     ar: {
+        "case.urbanDemo": "استكشف نبض المدن",
         "experience.context": "التدريب التعاونيّ",
         "contact.send": "إرسال بريد",
         "nav.work": "أعمالي",
@@ -433,6 +435,7 @@ function translate(language, key) {
 }
 
 const caseStudies = {
+    urban: {"titleText": {"en": "Urban Pulse", "ar": "نبض المدن"}, "field": {"en": "Geospatial Analysis · Data Visualization · Data Science", "ar": "التحليل المكانيّ · تمثيل البيانات بصريًّا · علوم البيانات"}, "context": {"en": "Independent Project", "ar": "مشروع مستقلّ"}, "subtitle": {"en": "An Interactive Atlas of Saudi Arabia", "ar": "أطلس تفاعليّ للمملكة العربيّة السعوديّة"}, "statement": {"en": "Reading places through data.", "ar": "قراءة المكان من خلال البيانات."}, "description": {"en": "An interactive bilingual atlas exploring demographic and regional indicators across Saudi Arabia through maps, comparative charts, and documented data.", "ar": "أطلس تفاعليّ ثنائيّ اللغة يستكشف المؤشّرات السكّانيّة والإقليميّة في المملكة، من خلال الخرائط والرسوم المقارنة والبيانات الموثّقة."}, "path": "urban-pulse.html", "title": {"en": "Urban Pulse | Ajwan Turki", "ar": "نبض المدن | أجوان تركي"}, "number": {"en": "03", "ar": "٠٣"}, "labels": ["about", "motivation", "method", "contribution", "outputs", "limitations"], "skills": {"en": "React · TypeScript · Three.js · Data Visualization", "ar": "React · TypeScript · Three.js · تمثيل البيانات"}, "sections": {"en": [["Urban Pulse presents regional and demographic indicators through an interactive atlas."], ["The project explores how geographic context can make statistical information easier to understand."], ["The interface organizes indicators by region and sector, with comparative charts and contextual notes."], ["I developed the bilingual interface, interactive maps, visualizations and data presentation."], ["The website provides regional profiles, comparative views and an interactive introduction to Saudi geography."], ["Comparisons depend on source coverage, reporting periods and indicator definitions. The atlas is an exploratory tool, not an official assessment."]], "ar": [["يقدّم نبض المدن المؤشّرات الإقليميّة والسكّانيّة ضمن أطلس تفاعليّ."], ["ينطلق المشروع من فكرة توظيف السياق الجغرافيّ لتيسير فهم البيانات الإحصائيّة."], ["تُنظّم المؤشّرات بحسب المناطق والقطاعات، مع رسوم مقارنة وملاحظات تفسيريّة."], ["عملت على تطوير الواجهة ثنائيّة اللغة والخرائط التفاعليّة والرسوم وطرق عرض البيانات."], ["يتيح الموقع استعراض الملامح الإقليميّة والمقارنات واستكشاف جغرافية المملكة."], ["تتأثّر المقارنات بتغطية المصادر وفترات النشر وتعريفات المؤشّرات. والأطلس أداة استكشافيّة لا تقييم رسميّ."]]}, "metadata": {"en": {"field": "Geospatial Analysis · Data Visualization · Data Science", "context": "Independent Project", "tools": "React · TypeScript · Three.js · Data Visualization", "status": "Published", "contribution": "Data presentation and interface development"}, "ar": {"field": "التحليل المكانيّ · تمثيل البيانات بصريًّا · علوم البيانات", "context": "مشروع مستقلّ", "tools": "React · TypeScript · Three.js · تمثيل البيانات", "status": "منشور", "contribution": "عرض البيانات وتطوير الواجهة"}}},
     muhayya: {
         path: "wheelchair-accessibility.html",
         title: {
@@ -722,7 +725,7 @@ const caseStudies = {
     safepath: {
         path: "safepath.html",
         title: { en: "SafePath | Ajwan Turki", ar: "مَأْمَن | أجوان تركي" },
-        number: { en: "03", ar: "٠٣" },
+        number: { en: "04", ar: "٠٤" },
         field: { en: "Intelligent Systems · Sensor Data · Systems Design", ar: "الأنظمة الذكيّة · المستشعرات · تصميم الأنظمة" },
         titleText: { en: "SafePath", ar: "مَأْمَن" },
         context: { en: "System Design Project", ar: "تصميم نظامٍ ذكيّ" },
@@ -837,7 +840,7 @@ const caseStudies = {
     garbage: {
         path: "garbage-classification.html",
         title: { en: "ReVision | Ajwan Turki", ar: "أَثَر | أجوان تركي" },
-        number: { en: "04", ar: "٠٤" },
+        number: { en: "05", ar: "٠٥" },
         field: { en: "Computer Vision · Deep Learning · Sustainability", ar: "الرؤية الحاسوبيّة · التعلّم العميق · الاستدامة" },
         titleText: { en: "ReVision", ar: "أَثَر" },
         context: { en: "Computer Vision Project", ar: "مشروع في الرؤية الحاسوبيّة" },
@@ -980,7 +983,7 @@ const caseStudies = {
     depression: {
         path: "student-depression.html",
         title: { en: "Student Mental Health Analytics | Ajwan Turki", ar: "اتّزان | أجوان تركي" },
-        number: { en: "05", ar: "٠٥" },
+        number: { en: "06", ar: "٠٦" },
         field: { en: "Data Analysis · Statistical Modeling · Machine Learning", ar: "تحليل البيانات · النمذجة الإحصائيّة · تعلّم الآلة" },
         titleText: { en: "Student Mental Health Analytics", ar: "اتّزان" },
         context: { en: "Analytical Study", ar: "دراسة تحليليّة" },
@@ -1165,7 +1168,7 @@ const caseStudies = {
     flight: {
         path: "book-a-flight.html",
         title: { en: "Book a Flight | Ajwan Turki", ar: "حجز الرحلات | أجوان تركي" },
-        number: { en: "06", ar: "٠٦" },
+        number: { en: "07", ar: "٠٧" },
         field: { en: "Relational Databases · SQL · Data Modeling", ar: "قواعد البيانات · SQL · نمذجة البيانات" },
         titleText: { en: "Book a Flight", ar: "حجز الرحلات" },
         context: { en: "Database Project", ar: "مشروع قواعد بيانات" },
@@ -1304,7 +1307,7 @@ const caseStudies = {
     habits: {
         path: "student-habits-performance.html",
         title: { en: "Beyond Grades | Ajwan Turki", ar: "سِياق | أجوان تركي" },
-        number: { en: "07", ar: "٠٧" },
+        number: { en: "08", ar: "٠٨" },
         field: { en: "Data Visualization · Tableau · Data Analysis", ar: "التمثيل البصريّ للبيانات · Tableau · تحليل البيانات" },
         titleText: { en: "Beyond Grades", ar: "سِياق" },
         context: { en: "Data Visualization Project", ar: "مشروع في تحليل البيانات والتمثيل البصريّ" },
@@ -1410,7 +1413,7 @@ caseStudies.depression.images = [{"key": "depression-roc", "src": "../assets/pro
 caseStudies.flight.images = [{"key": "flight-schema", "src": "../assets/projects/book-a-flight/flight-relational-schema.png", "primary": true, "alt": {"en": "Relational schema", "ar": "المخطّط العلائقيّ"}, "title": {"en": "Relational schema", "ar": "المخطّط العلائقيّ"}, "explanation": {"en": "The schema connects employees, flights, airlines, customers, bookings and reservations.", "ar": "يربط المخطّط سجلات الموظّفين والرحلات وشركات الطيران والعملاء والحجوزات."}}, {"key": "flight-sql", "src": "../assets/projects/book-a-flight/flight-sql-tables.png", "section": "sql", "alt": {"en": "SQL table definitions", "ar": "تعريف الجداول باستخدام SQL"}, "title": {"en": "SQL table definitions", "ar": "تعريف الجداول باستخدام SQL"}, "explanation": {"en": "Table definitions illustrate keys and relational constraints.", "ar": "توضّح تعريفات الجداول المفاتيح والقيود العلائقيّة."}}, {"key": "flight-queries", "src": "../assets/projects/book-a-flight/flight-sql-insert.png", "section": "outputs", "alt": {"en": "SQL insertion example", "ar": "مثال إدراج البيانات باستخدام SQL"}, "title": {"en": "SQL insertion example", "ar": "مثال إدراج البيانات باستخدام SQL"}, "explanation": {"en": "An insertion example and result grid illustrate sample customer records.", "ar": "يوضّح مثال الإدراج وجدول النتائج سجلات العملاء التجريبيّة."}}];
 caseStudies.habits.images = [{"key": "study-environment", "src": "../assets/projects/student-habits-performance/study-environment.png", "primary": true, "alt": {"en": "Study environment and exam scores", "ar": "بيئة الدراسة ودرجات الاختبار"}, "title": {"en": "Study environment and exam scores", "ar": "بيئة الدراسة ودرجات الاختبار"}, "explanation": {"en": "The quiet room has the highest displayed average (91.259), compared with 85.628 for the dorm.", "ar": "تُسجّل الغرفة الهادئة أعلى متوسّط معروض (٩١٫٢٥٩)، مقابل ٨٥٫٦٢٨ للسكن."}}, {"key": "diet-exercise", "src": "../assets/projects/student-habits-performance/diet-exercise.png", "section": "findings", "alt": {"en": "Diet, exercise and stress", "ar": "الغذاء والنشاط البدنيّ والتوتّر"}, "title": {"en": "Diet, exercise and stress", "ar": "الغذاء والنشاط البدنيّ والتوتّر"}, "explanation": {"en": "Displayed average stress values remain close to 5 across the groups.", "ar": "تتقارب متوسّطات التوتّر المعروضة حول القيمة ٥ بين المجموعات."}}, {"key": "motivation", "src": "../assets/projects/student-habits-performance/motivation.png", "section": "findings", "alt": {"en": "Motivation and exam scores", "ar": "الدافعيّة ودرجات الاختبار"}, "title": {"en": "Motivation and exam scores", "ar": "الدافعيّة ودرجات الاختبار"}, "explanation": {"en": "Average motivation generally rises with exam scores; this is an association, not a causal finding.", "ar": "يرتفع متوسّط الدافعيّة عمومًا مع درجات الاختبار، وهو ارتباط لا يثبت السببيّة."}}, {"key": "sleep-time", "src": "../assets/projects/student-habits-performance/sleep-time.png", "section": "findings", "alt": {"en": "Sleep and time management", "ar": "النوم وإدارة الوقت"}, "title": {"en": "Sleep and time management", "ar": "النوم وإدارة الوقت"}, "explanation": {"en": "The heatmap compares average exam scores across sleep and time-management bins.", "ar": "تقارن الخريطة الحراريّة متوسّطات الدرجات عبر فئات النوم وإدارة الوقت."}}];
 
-const projectOrder = ["muhayya", "bishiri", "safepath", "garbage", "depression", "flight", "habits"];
+const projectOrder = ["muhayya", "bishiri", "urban", "safepath", "garbage", "depression", "flight", "habits"];
 
 const projectImageDimensions = {
     "../assets/projects/bishiri/attendance-percentage.jpg": [861, 414],
