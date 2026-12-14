@@ -2997,3 +2997,15 @@ html[lang="ar"] body.cv-page .cv-main
 
 /* Keep all selected projects visible. */
 @media (min-width: 1000px) { .work-secondary { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+/* Mansha external demo arrow */
+.github-project-link[data-i18n="case.manshaDemo"]::after {
+    content: "↗";
+    display: inline-block;
+    margin-inline-start: 10px;
+    font-size: 0.85em;
+}
+
+html[dir="rtl"] .github-project-link[data-i18n="case.manshaDemo"]::after {
+    content: "↖";
+}
