@@ -2994,3 +2994,6 @@ html[lang="ar"] body.cv-page .cv-main
 [dir="rtl"] .github-project-link:is([data-i18n="case.muhayyaDemo"],[data-i18n="case.urbanDemo"])::after {
     transform: scaleX(-1);
 }
+
+/* Keep all selected projects visible. */
+@media (min-width: 1000px) { .work-secondary { grid-template-columns: repeat(3,minmax(0,1fr)); } }
