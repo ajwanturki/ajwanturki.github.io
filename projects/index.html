@@ -69,6 +69,22 @@ html[lang="ar"] .archive-projects :is(.archive-feature,.archive-entry-copy) h2 {
 </style>
 <style>@media(max-width:560px){.archive-projects .archive-feature:has(.archive-entry-visual) .archive-feature-copy{grid-column:2;grid-row:2;}}</style>
 <!-- archive-unified:end -->
+<!-- archive-final:start -->
+<style>
+@media(min-width:801px){
+.archive-projects {max-width:1120px;}
+.archive-projects :is(.archive-entry,.archive-entry:nth-child(even),.archive-feature){grid-template-columns:30px 180px minmax(0,1fr);column-gap:30px;align-items:center;padding-block:30px;}
+.archive-projects :is(.archive-entry-number,.archive-feature > .project-number){align-self:start;font-size:16px;}
+.archive-projects :is(.archive-entry-copy,.archive-feature-copy){max-width:none;align-self:center;}
+.archive-projects .archive-entry-visual{height:152px;align-self:center;}
+.archive-projects .archive-entry-visual img[src*="muhayya/archive-logo"]{transform:scale(1.35);}
+.archive-projects .archive-entry-visual{overflow:hidden;}
+.archive-projects .archive-entry-copy > p:not(.case-field):not(.archive-entry-subtitle),.archive-projects .feature-summary{max-width:76ch;line-height:1.65;margin-bottom:10px;}
+.archive-projects :is(.archive-feature,.archive-entry-copy) h2{margin-block:3px 5px;}
+.archive-projects :is(.feature-descriptor,.archive-entry-subtitle){margin-bottom:5px;}
+}
+</style>
+<!-- archive-final:end -->
 </head>
 <body>
     <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
