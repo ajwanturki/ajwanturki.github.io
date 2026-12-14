@@ -3009,3 +3009,11 @@ html[lang="ar"] body.cv-page .cv-main
 html[dir="rtl"] .github-project-link[data-i18n="case.manshaDemo"]::after {
     content: "↖";
 }
+
+/* Mansha compact summary */
+.mansha-compact-summary{margin-block:1.5rem;}
+.mcs-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border-block:1px solid #d2c8b7;padding-block:1.25rem;margin-bottom:1rem;}
+.mcs-metrics>div{display:flex;flex-direction:column;gap:.35rem;text-align:center;}
+.mcs-metrics strong{font-size:clamp(1.15rem,2.6vw,2.2rem);font-variant-numeric:tabular-nums;}
+.mcs-metrics span{font-size:.9rem;}
+@media(max-width:420px){.mcs-metrics{grid-template-columns:1fr;}}

@@ -1732,6 +1732,15 @@ function renderCaseStudy(project, lang) {
         });
         section.append(copy);
 
+        /* Mansha compact summary */
+        if (document.body.dataset.page === "mansha" && label === "dataset") {
+            const ar = lang === "ar", t = (a,e) => ar ? a : e;
+            const panel = document.createElement("div");
+            panel.className = "mansha-compact-summary";
+            const metrics = [["4,961,472",t("سجلًا عالميًا فُحص","Global records screened")],["17,849",t("منتجًا فريدًا","Unique products")],["2,240",t("حقلًا مسترجعًا","Fields recovered")]];
+            panel.innerHTML = `<div class="mcs-metrics">${metrics.map(([n,l])=>`<div><strong dir="ltr">${n}</strong><span>${l}</span></div>`).join("")}</div><a class="github-project-link" href="https://mansha-sa.github.io/?page=about" target="_blank" rel="noopener noreferrer">${t("استكشف الدراسة والنتائج ↖","Explore the study and findings ↗")}</a>`;
+            section.classList.add("case-has-visual"); section.append(panel);
+        }
         const sectionFigures = orderedImages.filter((imageData) => imageData.section === label);
         if (sectionFigures.length) {
             const visuals = document.createElement("div");
