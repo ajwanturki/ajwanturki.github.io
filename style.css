@@ -3017,3 +3017,13 @@ html[dir="rtl"] .github-project-link[data-i18n="case.manshaDemo"]::after {
 .mcs-metrics strong{font-size:clamp(1.15rem,2.6vw,2.2rem);font-variant-numeric:tabular-nums;}
 .mcs-metrics span{font-size:.9rem;}
 @media(max-width:420px){.mcs-metrics{grid-template-columns:1fr;}}
+
+/* Urban Pulse editorial refinement */
+.archive-entry-visual:has(img[src*="/urban/globe.webp"]) img {width:150px;max-width:100%;height:auto;margin-inline:auto;}
+body[data-page="urban"] .case-visuals .figure-image-button img {max-height:300px;width:auto;max-width:100%;}
+body[data-page="urban"] .case-visuals figure {gap:clamp(18px,3vw,36px);}
+
+/* Urban Pulse editorial refinement */
+.archive-entry-visual:has(img[src*="/urban/globe.webp"]) img {width:150px;max-width:100%;height:auto;margin-inline:auto;}
+body[data-page="urban"] .case-visuals .figure-image-button img {max-height:300px;width:auto;max-width:100%;}
+body[data-page="urban"] .case-visuals figure {gap:clamp(18px,3vw,36px);}
