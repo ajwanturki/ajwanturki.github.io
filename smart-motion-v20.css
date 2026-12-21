@@ -1,0 +1,10 @@
+/* Smart Motion: decorative only; no layout changes or motion offscreen. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-motion) .project.smart-motion-visible .project-visual svg {
+    animation: ajwan-project-drift 9s ease-in-out infinite alternate;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  html:not(.a11y-motion) .project.smart-motion-visible:nth-child(even) .project-visual svg {animation-delay:-4s;animation-duration:11s}
+  @keyframes ajwan-project-drift {from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.018)}}
+}

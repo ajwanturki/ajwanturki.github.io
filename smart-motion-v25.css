@@ -1,0 +1,62 @@
+/* V25: smoother, moderately paced data-flow loops. Geometry and semantics unchanged. */
+@media (prefers-reduced-motion: no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--1 .data-bar {
+  animation: v25-urban-breathe 3.6s cubic-bezier(.45,0,.55,1) infinite!important;
+  animation-delay:0s!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node rect,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node rect {
+  animation:v25-flow-box 7.2s linear infinite!important;
+  animation-delay:calc(var(--v23-index) * -2.4s)!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node text,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node text {
+  animation:v25-flow-label 7.2s linear infinite!important;
+  animation-delay:calc(var(--v23-index) * -2.4s)!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:first-child {
+  animation:v25-audit-highlight 6.6s linear infinite!important;
+  animation-delay:calc(var(--v23-index) * -2.2s)!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:nth-of-type(2) {
+  animation:v25-audit-meter 6.6s linear infinite!important;
+  animation-delay:calc(var(--v23-index) * -2.2s)!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .draw-line,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .draw-line {
+  animation:v25-line-travel 7.2s linear infinite!important;
+  stroke-dasharray:7 5;
+ }
+ @keyframes v25-urban-breathe {
+  0%,100% {transform:scaleY(.92)}
+  25% {transform:scaleY(1)}
+  50% {transform:scaleY(.90)}
+  75% {transform:scaleY(.98)}
+ }
+ /* The midpoint is the illuminated phase; both ends match for a seamless wrap. */
+ @keyframes v25-flow-box {
+  0%,100% {fill:#fff;stroke:#cdd2d9}
+  12% {fill:#f4f5f7;stroke:#bcc3cc}
+  26%,42% {fill:#1e2939;stroke:#1e2939}
+  56% {fill:#f4f5f7;stroke:#bcc3cc}
+  68%,92% {fill:#fff;stroke:#cdd2d9}
+ }
+ @keyframes v25-flow-label {
+  0%,12%,68%,92%,100% {fill:#1e2939}
+  26%,42% {fill:#fff}
+  56% {fill:#1e2939}
+ }
+ @keyframes v25-audit-highlight {
+  0%,100% {stroke:#e1e4e8;stroke-width:1;filter:none}
+  12% {stroke:#d3a7ad;stroke-width:1.4;filter:none}
+  26%,42% {stroke:#9d2436;stroke-width:2;filter:brightness(.98)}
+  56% {stroke:#d3a7ad;stroke-width:1.4;filter:none}
+  68%,92% {stroke:#e1e4e8;stroke-width:1;filter:none}
+ }
+ @keyframes v25-audit-meter {
+  0%,100% {transform:scaleX(1)}
+  26%,42% {transform:scaleX(.79)}
+  68% {transform:scaleX(1)}
+ }
+ @keyframes v25-line-travel {from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+}

@@ -1,0 +1,66 @@
+/* V28: one animation layer, preserve approved Mansha V25 motion. */
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual svg {animation:none;transform:none}
+ /* Bars use independent, short, symmetric easing cycles with no shared reset. */
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--1 .data-bar {
+   animation:v28-bar var(--bar-duration,2.5s) ease-in-out infinite alternate!important;
+   animation-delay:var(--bar-offset,0s)!important;
+   transform-box:fill-box;transform-origin:center bottom;
+   transition:none!important;
+ }
+ .project-visual--1 .data-bar:nth-of-type(1){--bar-duration:1.7s;--bar-offset:-.5s;--bar-low:.83}
+ .project-visual--1 .data-bar:nth-of-type(2){--bar-duration:2.15s;--bar-offset:-1.1s;--bar-low:.88}
+ .project-visual--1 .data-bar:nth-of-type(3){--bar-duration:1.9s;--bar-offset:-.9s;--bar-low:.79}
+ .project-visual--1 .data-bar:nth-of-type(4){--bar-duration:2.35s;--bar-offset:-1.7s;--bar-low:.9}
+ .project-visual--1 .data-bar:nth-of-type(5){--bar-duration:1.8s;--bar-offset:-1.4s;--bar-low:.84}
+ .project-visual--1 .data-bar:nth-of-type(6){--bar-duration:2.2s;--bar-offset:-.4s;--bar-low:.89}
+ .project-visual--1 .data-bar:nth-of-type(7){--bar-duration:1.95s;--bar-offset:-1.5s;--bar-low:.8}
+ .project-visual--1 .data-bar:nth-of-type(8){--bar-duration:2.3s;--bar-offset:-.8s;--bar-low:.86}
+ @keyframes v28-bar {from{transform:scaleY(var(--bar-low,.86))}to{transform:scaleY(1)}}
+ /* The two connector strokes are distinct SVG paths and animate visibly. */
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .flow-segment {
+   stroke-dasharray:5 9;animation:v29-dash-short 1.1s linear infinite!important;opacity:1;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .flow-branch {
+   stroke-dasharray:8 13;animation:v29-dash-branch 1.35s linear infinite!important;opacity:.94;
+ }
+ @keyframes v28-dash {to{stroke-dashoffset:-28}}
+ /* One fluid color pulse per node, overlapping with the next; no hard cut. */
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node rect,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node rect {
+  animation:v28-node-box 5.4s ease-in-out infinite!important;
+  animation-delay:calc(var(--v28-step) * -1.8s)!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node text,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node text {
+  animation:v28-node-text 5.4s ease-in-out infinite!important;
+  animation-delay:calc(var(--v28-step) * -1.8s)!important;
+ }
+ @keyframes v28-node-box {0%,100%{fill:#fff;stroke:#cdd2d9}20%,36%{fill:#1e2939;stroke:#1e2939}58%{fill:#fff;stroke:#cdd2d9}}
+ @keyframes v28-node-text {0%,100%{fill:#1e2939}20%,36%{fill:#fff}58%{fill:#1e2939}}
+ /* Mansha: preserve V25 audit exactly. */
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:first-child {animation:v25-audit-highlight 6.6s linear infinite!important;animation-delay:calc(var(--v28-step) * -2.2s)!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:nth-of-type(2) {transform-box:fill-box;transform-origin:left center;animation:v25-audit-meter 6.6s linear infinite!important;animation-delay:calc(var(--v28-step) * -2.2s)!important}
+ @keyframes v25-audit-highlight {0%,100%{stroke:#e1e4e8;stroke-width:1;filter:none}12%{stroke:#d3a7ad;stroke-width:1.4;filter:none}26%,42%{stroke:#9d2436;stroke-width:2;filter:brightness(.98)}56%{stroke:#d3a7ad;stroke-width:1.4;filter:none}68%,92%{stroke:#e1e4e8;stroke-width:1;filter:none}}
+ @keyframes v25-audit-meter {0%,100%{transform:scaleX(1)}26%,42%{transform:scaleX(.79)}68%{transform:scaleX(1)}}
+}
+.project-visual--0 .visual-node:nth-of-type(1),.project-visual--2 .visual-node:nth-of-type(1),.project-visual--3 .visual-node:nth-of-type(1){--v28-step:0}
+.project-visual--0 .visual-node:nth-of-type(2),.project-visual--2 .visual-node:nth-of-type(2),.project-visual--3 .visual-node:nth-of-type(2){--v28-step:1}
+.project-visual--0 .visual-node:nth-of-type(3),.project-visual--2 .visual-node:nth-of-type(3),.project-visual--3 .visual-node:nth-of-type(3){--v28-step:2}
+/* SVG children are paths; no whole-diagram animation. Pause outside viewport and hidden tabs. */
+.project:not(.smart-motion-visible) .project-visual *,html.v21-tab-hidden .project-visual * {animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce) {.project .project-visual *{animation:none!important}}
+
+/* V29: the dotted top link is a separate SVG path, previously not targeted. */
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .flow-dotted-return {
+   stroke:#9d2436; stroke-dasharray:3 3; stroke-width:1.6;
+   animation:v29-dotted 1.25s linear infinite!important;
+ }
+}
+@keyframes v29-dotted {to{stroke-dashoffset:-12}}
+@keyframes v29-dash-short {to{stroke-dashoffset:-28}}
+@keyframes v29-dash-branch {to{stroke-dashoffset:-42}}
+/* Restore the original quiet CTA treatment rather than animating its entire container. */
+.portfolio-home .hero .hero-lab-invite {animation:none!important;transition:background-color .2s ease,color .2s ease,border-color .2s ease!important}
+@media (prefers-reduced-motion:reduce) {.portfolio-home .hero .hero-lab-invite {transition:none!important}}

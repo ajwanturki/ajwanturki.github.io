@@ -1,0 +1,24 @@
+/* V23: individual, repeating visual-data sequences. Original geometry and labels preserved. */
+@media (prefers-reduced-motion: no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node {animation:none!important;opacity:1!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node rect,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node rect {animation:v23-active-box 3.6s ease-in-out infinite!important;animation-delay:calc(var(--v23-index) * -1.2s)!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node text,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node text {animation:v23-active-label 3.6s ease-in-out infinite!important;animation-delay:calc(var(--v23-index) * -1.2s)!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:first-child {animation:v23-audit-highlight 3.6s ease-in-out infinite!important;animation-delay:calc(var(--v23-index) * -1.2s)!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:nth-of-type(2) {transform-box:fill-box;transform-origin:left center;animation:v23-audit-meter 3.6s ease-in-out infinite!important;animation-delay:calc(var(--v23-index) * -1.2s)!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .draw-line,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .draw-line {animation:v23-flow 3.6s linear infinite!important;stroke-dasharray:7 5;opacity:1!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--1 .data-bar {animation:ajwan-v22-bar 3.6s ease-in-out infinite!important}
+ @keyframes v23-active-box {0%,29%{fill:#1e2939;stroke:#1e2939}38%,94%{fill:#fff;stroke:#cdd2d9}100%{fill:#1e2939;stroke:#1e2939}}
+ @keyframes v23-active-label {0%,29%{fill:#fff}38%,94%{fill:#1e2939}100%{fill:#fff}}
+ @keyframes v23-audit-highlight {0%,29%{stroke:#9d2436;stroke-width:2;filter:brightness(.98)}38%,94%{stroke:#e1e4e8;stroke-width:1;filter:none}100%{stroke:#9d2436;stroke-width:2}}
+ @keyframes v23-audit-meter {0%,29%{transform:scaleX(.72)}38%,94%{transform:scaleX(1)}100%{transform:scaleX(.72)}}
+ @keyframes v23-flow {from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+}
+/* Preserve each data-quality state: red remains missing, gray remains valid. */
+.project-visual--0 .visual-node:nth-of-type(1),.project-visual--2 .visual-node:nth-of-type(1),.project-visual--3 .visual-node:nth-of-type(1){--v23-index:0}
+.project-visual--0 .visual-node:nth-of-type(2),.project-visual--2 .visual-node:nth-of-type(2),.project-visual--3 .visual-node:nth-of-type(2){--v23-index:1}
+.project-visual--0 .visual-node:nth-of-type(3),.project-visual--2 .visual-node:nth-of-type(3),.project-visual--3 .visual-node:nth-of-type(3){--v23-index:2}

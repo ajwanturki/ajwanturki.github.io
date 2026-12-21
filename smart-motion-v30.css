@@ -1,0 +1,19 @@
+/* V30: retain V29 timings, make the dotted return visibly travel. */
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .flow-dotted-return {
+   stroke:#cdd2d9!important;
+   stroke-dasharray:3 3!important;
+   animation:none!important;
+ }
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .flow-dotted-tracer {
+   stroke:#9d2436!important;
+   stroke-dasharray:3 14!important;
+   stroke-width:2.4!important;
+   opacity:1!important;
+   animation:v30-dotted-travel 1.65s linear infinite!important;
+ }
+}
+@keyframes v30-dotted-travel {from{stroke-dashoffset:0}to{stroke-dashoffset:-17}}
+.project:not(.smart-motion-visible) .flow-dotted-tracer,
+html.v21-tab-hidden .flow-dotted-tracer {animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.flow-dotted-tracer{animation:none!important;opacity:0!important}}

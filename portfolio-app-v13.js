@@ -18,7 +18,7 @@ const skillProjects=[...projects,
 // Verified against the case descriptions, distinguishing general preparation from ETL.
 // Existing language claims are retained; additional implementation languages are not inferred.
 const reviewedSkills = [
- [0,2,3,5,6,7],       // MUHAYYA: research scope and work in progress
+ [0,2,3,5,6,7,8],     // MUHAYYA: research scope and work in progress
  [0,3,4,5,8],         // Urban Pulse: source preparation, normalization, map and time analysis
  [0,1,2,3,4,5,7,8],   // Mansha: Python/SQLite/OCR, pipeline, quality, interface and audit
  [1,3,4,5,7,8],       // HR: relational records, ETL, validation and dashboards
@@ -47,7 +47,7 @@ let inner='',label='';
 if(i===0){
  label=t('Assessment workflow · conceptual','مسار التقييم · توضيحي');
  const nodes=[[8,t('Image','الصورة')],[113,t('AI analysis','التحليل الذكي')],[218,t('Assessment','التقييم')]];
- inner='<path class="draw-line" d="M100 51H113M205 51H218" stroke="'+red+'" stroke-width="2" fill="none"/>'+nodes.map(([x,text],j)=>'<g class="visual-node" style="--delay:'+j*140+'ms"><rect x="'+x+'" y="31" width="92" height="40" rx="2" fill="'+(j===2?navy:'#fff')+'" stroke="'+(j===2?navy:line)+'"/><text x="'+(x+46)+'" y="55" text-anchor="middle" font-size="11.5" font-weight="500" fill="'+(j===2?'white':navy)+'">'+text+'</text></g>').join('')+'<path d="M159 31V15H264V31" stroke="'+line+'" fill="none" stroke-dasharray="3 3"/>';
+ inner='<path class="flow-track" d="M100 51H113M205 51H218" stroke="'+line+'" stroke-width="2" fill="none"/><path class="flow-segment flow-segment--1" d="M100 51H113" stroke="'+red+'" stroke-width="2.8" fill="none"/><path class="flow-segment flow-segment--2" d="M205 51H218" stroke="'+red+'" stroke-width="2.8" fill="none"/>'+nodes.map(([x,text],j)=>'<g class="visual-node" style="--delay:'+j*140+'ms"><rect x="'+x+'" y="31" width="92" height="40" rx="2" fill="'+(j===2?navy:'#fff')+'" stroke="'+(j===2?navy:line)+'"/><text x="'+(x+46)+'" y="55" text-anchor="middle" font-size="11.5" font-weight="500" fill="'+(j===2?'white':navy)+'">'+text+'</text></g>').join('')+'<path class="flow-dotted-return" d="M159 31V15H264V31" stroke="'+line+'" fill="none" stroke-dasharray="3 3"/><path class="flow-dotted-tracer" pathLength="100" d="M159 31V15H264V31" stroke="'+red+'" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 14"/>';
 }else if(i===1){
  label=t('Regional comparison · illustrative','مقارنة إقليمية · توضيحية');
  inner=[21,45,69,92].map(y=>'<path d="M12 '+y+'H308" stroke="#dfe3e8"/>').join('')+[38,57,45,72,62,79,54,67].map((v,j)=>'<rect class="data-bar" style="--delay:'+j*75+'ms" x="'+(22+j*36)+'" y="'+(92-v)+'" height="'+v+'" width="18" rx="1" fill="'+(j===5?red:navy)+'" opacity="'+(j===5?1:.72)+'"/>').join('');
@@ -57,9 +57,9 @@ if(i===0){
  inner=rows.map((r,j)=>'<g class="visual-node" style="--delay:'+j*120+'ms"><rect x="6" y="'+(7+j*30)+'" width="308" height="25" fill="'+(r[2]?'#fff':'#f8ecee')+'" stroke="'+(r[2]?'#e1e4e8':'#e9cdd2')+'"/><text x="16" y="'+(24+j*30)+'" font-size="11" fill="'+navy+'">'+r[0]+'</text><rect x="140" y="'+(16+j*30)+'" width="'+(r[2]?92:42)+'" height="6" fill="'+(r[2]?'#a6aebb':red)+'"/><text x="301" y="'+(24+j*30)+'" text-anchor="end" font-size="11" fill="'+(r[2]?muted:red)+'">'+r[1]+'</text></g>').join('');
 }else{
  label=t('Data relationships · conceptual','علاقات البيانات · توضيحية');
- inner='<path class="draw-line" d="M112 50H157V19H191 M157 50H191 M157 50V81H191" stroke="'+red+'" stroke-width="1.5" fill="none"/><rect x="8" y="32" width="104" height="36" rx="2" fill="'+navy+'"/><text x="60" y="54" fill="white" font-size="11" text-anchor="middle">'+t('Employees','الموظفون')+'</text>'+[[t('Attendance','الحضور'),6],[t('Salaries','الرواتب'),37],[t('Performance','الأداء'),68]].map(([n,y],j)=>'<g class="visual-node" style="--delay:'+j*120+'ms"><rect x="191" y="'+y+'" width="121" height="25" rx="2" fill="white" stroke="'+line+'"/><text x="251" y="'+(y+16)+'" font-size="11" fill="'+navy+'" text-anchor="middle">'+n+'</text></g>').join('');
+ inner='<path class="flow-track" d="M112 50H157V19H191 M157 50H191 M157 50V81H191" stroke="'+line+'" stroke-width="1.5" fill="none"/><path class="flow-branch flow-branch--1" d="M112 50H157V19H191" stroke="'+red+'" stroke-width="2.2" fill="none"/><path class="flow-branch flow-branch--2" d="M112 50H191" stroke="'+red+'" stroke-width="2.2" fill="none"/><path class="flow-branch flow-branch--3" d="M112 50H157V81H191" stroke="'+red+'" stroke-width="2.2" fill="none"/><path class="hr-flow-glint hr-flow-glint--1" pathLength="100" d="M112 50H157V19H191" fill="none"/><path class="hr-flow-glint hr-flow-glint--2" pathLength="100" d="M112 50H191" fill="none"/><path class="hr-flow-glint hr-flow-glint--3" pathLength="100" d="M112 50H157V81H191" fill="none"/><rect x="8" y="32" width="104" height="36" rx="2" fill="'+navy+'"/><text x="60" y="54" fill="white" font-size="11" text-anchor="middle">'+t('Employees','الموظفون')+'</text>'+[[t('Attendance','الحضور'),6],[t('Salaries','الرواتب'),37],[t('Performance','الأداء'),68]].map(([n,y],j)=>'<g class="visual-node" style="--delay:'+j*120+'ms"><rect x="191" y="'+y+'" width="121" height="25" rx="2" fill="white" stroke="'+line+'"/><text x="251" y="'+(y+16)+'" font-size="11" fill="'+navy+'" text-anchor="middle">'+n+'</text></g>').join('');
 }
-return '<figure class="project-visual"><svg viewBox="0 0 320 100" role="img" aria-label="'+label+'">'+inner+'</svg><figcaption>'+label+'</figcaption></figure>';
+return '<figure class="project-visual project-visual--'+i+'"><svg viewBox="0 0 320 100" role="img" aria-label="'+label+'">'+inner+'</svg><figcaption>'+label+'</figcaption></figure>';
 }
 function renderWork(){
 const short=[['A research-driven AI-assisted system for preliminary wheelchair accessibility assessment in Saudi public facilities.','نظام ذكي يدعم التقييم المبدئي لتهيئة المنشآت العامة في المملكة لمستخدمي الكراسي المتحرّكة.'],['An interactive bilingual atlas of regional data and geographic insights.','أطلس ثنائي اللغة لاستكشاف البيانات والمؤشرات الإقليمية.'],['Product data, origin evidence, and data quality exploration.','استكشاف بيانات المنتجات وأدلة المنشأ وجودة البيانات.'],['Relational databases, ETL workflows and HR analytics.','قواعد بيانات علائقية ومسارات معالجة بيانات وتحليل الموارد البشرية.']];
@@ -140,23 +140,60 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('input',e=>{let id=e.target.id;if(id==='noise')renderScatter();});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(s=>io.observe(s));renderAll();
 
-// One-time, viewport-driven demonstrations: stop immediately on manual interaction.
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||(()=>{try{return !!JSON.parse(localStorage.getItem('portfolio-accessibility-v1')||'{}').motion}catch{return false}})();
+// V31: restore the original GitHub one-time demonstrations.
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const auto={hero:{done:false,stop:false,visible:false},lab:{done:false,stop:false,visible:false},skills:{done:false,stop:false,visible:false}};
-function stopAuto(key){auto[key].stop=true}
+const stopAuto=key=>{auto[key].stop=true};
+const motionAllowed=()=>!reduced.matches&&!document.hidden&&!document.documentElement.classList.contains('a11y-motion');
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab');if(e.target.closest('#network'))stopAuto('skills')},{passive:true});
 document.addEventListener('keydown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab');if(e.target.closest('#network'))stopAuto('skills')});
 document.addEventListener('input',e=>{if(e.target.id==='noise')stopAuto('hero')});
 document.addEventListener('focusin',e=>{if(e.target.closest('#network'))stopAuto('skills')});
-function animateHero(){let state=auto.hero;if(state.done||state.stop)return;state.done=true;let start=null;const tick=t=>{if(state.stop||!state.visible||document.documentElement.classList.contains('a11y-motion'))return;if(start===null)start=t;let x=Math.min(1,(t-start)/2400),ease=x*x*(3-2*x);$('#noise').value=Math.round(78-56*ease);renderScatter();if(x<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-function animateLab(){let state=auto.lab;if(state.done||state.stop||lab!==0)return;state.done=true;[1,2].forEach((v,i)=>setTimeout(()=>{if(state.stop||!state.visible||lab!==0||document.documentElement.classList.contains('a11y-motion'))return;stage=v;renderLab()},(i+1)*2800))}
-function animateSkills(){const state=auto.skills;if(state.done||state.stop)return;state.done=true;$('#network').classList.add('skill-revealed');[2,3,4].forEach((v,i)=>setTimeout(()=>{if(state.stop||!state.visible||document.documentElement.classList.contains('a11y-motion'))return;skill=v;renderSkills()},(i+1)*3300))}
-
-if(!reduced){
-const watch=new IntersectionObserver(entries=>entries.forEach(e=>{let k=e.target.dataset.auto;auto[k].visible=e.isIntersecting;if(e.isIntersecting){e.target.classList.add('in-view');if(k==='hero')animateHero();else if(k==='lab')animateLab();else animateSkills()}}),{threshold:.35});
-[['.hero-demo','hero'],['.lab-shell','lab'],['#network','skills']].forEach(([selector,key])=>{let el=$(selector);el.dataset.auto=key;watch.observe(el)});
-const visuals=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');visuals.unobserve(e.target)}}),{threshold:.16});$$('.section-head,.project,.contact-image,.experience-grid,.credentials').forEach(e=>{e.classList.add('scroll-reveal');visuals.observe(e)});
+function animateHero(){
+ const state=auto.hero;if(state.done||state.stop||!motionAllowed())return;
+ state.done=true;let start=null;
+ $('#noise').value=78;renderScatter();
+ const tick=t=>{
+  if(state.stop||!state.visible||!motionAllowed())return;
+  if(start===null)start=t;
+  const x=Math.min(1,(t-start)/1400),ease=x*x*(3-2*x);
+  $('#noise').value=Math.round(78-56*ease);renderScatter();
+  if(x<1)requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
 }
+function animateLab(){
+ const state=auto.lab;if(state.done||state.stop||lab!==0||!motionAllowed())return;
+ state.done=true;
+ [1,2].forEach((v,i)=>setTimeout(()=>{
+  if(state.stop||!state.visible||lab!==0||!motionAllowed())return;
+  stage=v;renderLab();
+ },(i+1)*2800));
+}
+function animateSkills(){
+ const state=auto.skills;if(state.done||state.stop||!motionAllowed())return;
+ state.done=true;$('#network').classList.add('skill-revealed');
+ [2,3,4].forEach((v,i)=>setTimeout(()=>{
+  if(state.stop||!state.visible||!motionAllowed())return;
+  skill=v;renderSkills();
+ },(i+1)*3300));
+}
+const watch=new IntersectionObserver(entries=>entries.forEach(e=>{
+ const k=e.target.dataset.auto;auto[k].visible=e.isIntersecting;
+ if(e.isIntersecting&&motionAllowed()){
+  e.target.classList.add('in-view');
+  if(k==='hero')animateHero();else if(k==='lab')animateLab();else animateSkills();
+ }
+}),{threshold:.35});
+[['.hero-demo','hero'],['.lab-shell','lab'],['#network','skills']].forEach(([selector,key])=>{
+ const el=$(selector);if(el){el.dataset.auto=key;watch.observe(el)}
+});
+const visuals=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');visuals.unobserve(e.target)}}),{threshold:.16});
+$$('.section-head,.project,.contact-image,.experience-grid,.credentials').forEach(e=>{e.classList.add('scroll-reveal');visuals.observe(e)});
+const projectMotion=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('smart-motion-visible',e.isIntersecting)),{threshold:.18});
+$$('.project').forEach(e=>projectMotion.observe(e));
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('v21-tab-hidden',document.hidden));
+
 
 async function copyPortfolioEmail(){const email='ajwan1alturki@gmail.com';if(navigator.clipboard?.writeText&&isSecureContext){try{await navigator.clipboard.writeText(email);return}catch{}}const el=document.createElement('textarea');el.value=email;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();let ok=false;try{ok=document.execCommand('copy')}finally{el.remove()}if(!ok)throw Error('Copy failed')}
 $('#copyEmail').addEventListener('click',async()=>{const status=$('#copyStatus');try{await copyPortfolioEmail();status.textContent=tr('Copied!','تم النسخ!')}catch{status.textContent=tr('Please select and copy the address.','حدّد البريد وانسخه يدويًا.')}});

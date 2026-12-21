@@ -1,0 +1,13 @@
+/* V33 — HR connections only: quiet neutral rails + independent flowing highlights. */
+.project-visual--3 .flow-track {stroke:#cdd2d9;stroke-width:1.5;fill:none}
+.project-visual--3 .flow-branch {stroke:#cdd2d9!important;stroke-width:1.5!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important;opacity:1!important}
+.project-visual--3 .hr-flow-glint {fill:none;stroke:#a72b3d;stroke-width:2;stroke-linecap:round;stroke-dasharray:10 90;stroke-dashoffset:100;opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .hr-flow-glint {opacity:.88;animation:hr-glint-v33 5.4s linear infinite}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .hr-flow-glint--2 {animation-delay:-1.8s}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .hr-flow-glint--3 {animation-delay:-3.6s}
+}
+@keyframes hr-glint-v33 {from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.project:not(.smart-motion-visible) .project-visual--3 .hr-flow-glint,
+html.v21-tab-hidden .project-visual--3 .hr-flow-glint {animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce) {.project-visual--3 .hr-flow-glint{animation:none!important;opacity:0!important}}

@@ -46,4 +46,32 @@
   Cal("init", "30min", {origin:"https://app.cal.com"});
   // No forwarding of arbitrary portfolio URL parameters to the provider.
   Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#902B3B"}},"hideEventTypeDetails":true,"layout":"month_view"});
+  // Start warming the booking embed before the visitor clicks.
+  let warmed = false;
+  let observer;
+  const warm = () => {
+    if (warmed) return;
+    try {
+      const link = trigger.getAttribute("data-cal-link");
+      const config = JSON.parse(trigger.getAttribute("data-cal-config") || "{}");
+      const api = window.Cal?.ns?.[trigger.getAttribute("data-cal-namespace")];
+      if (!link || typeof api !== "function") return;
+      api("preload", {calLink: link, config});
+      warmed = true;
+      observer?.disconnect();
+    } catch (_) { /* Existing click and fallback remain available. */ }
+  };
+  if ("IntersectionObserver" in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) warm();
+    }, {rootMargin: "700px 0px"});
+    observer.observe(trigger);
+  }
+  trigger.addEventListener("pointerenter", warm, {once:true});
+  trigger.addEventListener("focus", warm, {once:true});
+  const schedule = () => ("requestIdleCallback" in window)
+    ? requestIdleCallback(warm, {timeout:1800}) : setTimeout(warm, 650);
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, {once:true});
+
 })();

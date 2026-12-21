@@ -1,0 +1,11 @@
+/* V24: calmer sequential flows; Urban Pulse bar animation intentionally untouched. */
+@media (prefers-reduced-motion: no-preference) {
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node rect,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node rect {animation-duration:5.4s!important;animation-delay:calc(var(--v23-index) * -1.8s)!important;animation-timing-function:ease-in-out!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .visual-node text,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .visual-node text {animation-duration:5.4s!important;animation-delay:calc(var(--v23-index) * -1.8s)!important;animation-timing-function:ease-in-out!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:first-child,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--2 .visual-node > rect:nth-of-type(2) {animation-duration:5.1s!important;animation-delay:calc(var(--v23-index) * -1.7s)!important;animation-timing-function:ease-in-out!important}
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--0 .draw-line,
+ html:not(.a11y-motion) .project.smart-motion-visible .project-visual--3 .draw-line {animation-duration:5.4s!important}
+}
