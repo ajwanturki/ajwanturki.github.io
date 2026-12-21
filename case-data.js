@@ -31,6 +31,9 @@ const commonTranslations = {
         "experience.context": "Cooperative Training",
         "contact.send": "Send Email",
         "nav.work": "Work",
+        "nav.lab": "Lab",
+        "nav.backTop": "Back to top",
+        "cv.previewAlt": "Ajwan Turki’s CV preview",
         "nav.expertise": "Expertise",
         "nav.experience": "Experience",
         "nav.skills": "Skills",
@@ -212,7 +215,10 @@ const commonTranslations = {
         "experience.context": "التدريب التعاونيّ",
         "contact.send": "إرسال بريد",
         "nav.work": "أعمالي",
-        "nav.expertise": "مجالات اهتمامي",
+        "nav.lab": "المختبر",
+        "nav.backTop": "العودة إلى الأعلى",
+        "cv.previewAlt": "معاينة السيرة الذاتية لأجوان تركي",
+        "nav.expertise": "مهاراتي",
         "nav.experience": "تجربتي",
         "nav.skills": "مهاراتي",
         "nav.contact": "تواصل معي",
@@ -1468,6 +1474,95 @@ caseStudies.depression.images = [{"key": "depression-roc", "src": "../assets/pro
 caseStudies.flight.images = [{"key": "flight-schema", "src": "../assets/projects/book-a-flight/flight-relational-schema.png", "primary": true, "alt": {"en": "Relational schema", "ar": "المخطّط العلائقيّ"}, "title": {"en": "Relational schema", "ar": "المخطّط العلائقيّ"}, "explanation": {"en": "The schema connects employees, flights, airlines, customers, bookings and reservations.", "ar": "يربط المخطّط سجلات الموظّفين والرحلات وشركات الطيران والعملاء والحجوزات."}}, {"key": "flight-sql", "src": "../assets/projects/book-a-flight/flight-sql-tables.png", "section": "sql", "alt": {"en": "SQL table definitions", "ar": "تعريف الجداول باستخدام SQL"}, "title": {"en": "SQL table definitions", "ar": "تعريف الجداول باستخدام SQL"}, "explanation": {"en": "Table definitions illustrate keys and relational constraints.", "ar": "توضّح تعريفات الجداول المفاتيح والقيود العلائقيّة."}}, {"key": "flight-queries", "src": "../assets/projects/book-a-flight/flight-sql-insert.png", "section": "outputs", "alt": {"en": "SQL insertion example", "ar": "مثال إدراج البيانات باستخدام SQL"}, "title": {"en": "SQL insertion example", "ar": "مثال إدراج البيانات باستخدام SQL"}, "explanation": {"en": "An insertion example and result grid illustrate sample customer records.", "ar": "يوضّح مثال الإدراج وجدول النتائج سجلات العملاء التجريبيّة."}}];
 caseStudies.habits.images = [{"key": "study-environment", "src": "../assets/projects/student-habits-performance/study-environment.png", "primary": true, "alt": {"en": "Study environment and exam scores", "ar": "بيئة الدراسة ودرجات الاختبار"}, "title": {"en": "Study environment and exam scores", "ar": "بيئة الدراسة ودرجات الاختبار"}, "explanation": {"en": "The quiet room has the highest displayed average (91.259), compared with 85.628 for the dorm.", "ar": "تُسجّل الغرفة الهادئة أعلى متوسّط معروض (٩١٫٢٥٩)، مقابل ٨٥٫٦٢٨ للسكن."}}, {"key": "diet-exercise", "src": "../assets/projects/student-habits-performance/diet-exercise.png", "section": "findings", "alt": {"en": "Diet, exercise and stress", "ar": "الغذاء والنشاط البدنيّ والتوتّر"}, "title": {"en": "Diet, exercise and stress", "ar": "الغذاء والنشاط البدنيّ والتوتّر"}, "explanation": {"en": "Displayed average stress values remain close to 5 across the groups.", "ar": "تتقارب متوسّطات التوتّر المعروضة حول القيمة ٥ بين المجموعات."}}, {"key": "motivation", "src": "../assets/projects/student-habits-performance/motivation.png", "section": "findings", "alt": {"en": "Motivation and exam scores", "ar": "الدافعيّة ودرجات الاختبار"}, "title": {"en": "Motivation and exam scores", "ar": "الدافعيّة ودرجات الاختبار"}, "explanation": {"en": "Average motivation generally rises with exam scores; this is an association, not a causal finding.", "ar": "يرتفع متوسّط الدافعيّة عمومًا مع درجات الاختبار، وهو ارتباط لا يثبت السببيّة."}}, {"key": "sleep-time", "src": "../assets/projects/student-habits-performance/sleep-time.png", "section": "findings", "alt": {"en": "Sleep and time management", "ar": "النوم وإدارة الوقت"}, "title": {"en": "Sleep and time management", "ar": "النوم وإدارة الوقت"}, "explanation": {"en": "The heatmap compares average exam scores across sleep and time-management bins.", "ar": "تقارن الخريطة الحراريّة متوسّطات الدرجات عبر فئات النوم وإدارة الوقت."}}];
 
+// A more concise, narrative case study for the graduation research project.
+const muhayya = caseStudies.muhayya;
+muhayya.description = {
+ en:"MUHAYYA explores how AI can help facility managers assess whether spaces are ready for wheelchair users — before a full on-site inspection.",
+ ar:"مُهيّأ مشروع تخرّج بحثي يستكشف كيف يمكن للذكاء الاصطناعي مساعدة مسؤولي المنشآت على معرفة مدى تهيئة المكان لمستخدمي الكراسي المتحركة، قبل التقييم الميداني الشامل."
+};
+muhayya.subtitle={en:"AI-assisted wheelchair accessibility assessment",ar:"تقييم تهيئة المنشآت لمستخدمي الكراسي المتحركة"};
+muhayya.labels=["about","standards","method","workflow","contribution","status"];
+muhayya.customHeadings={
+ about:{en:"Why MUHAYYA?",ar:"لماذا مُهيّأ؟"},
+ standards:{en:"What do we assess?",ar:"ما الذي نقيمه؟"},
+ method:{en:"From images to evidence",ar:"من الصور إلى أدلة التقييم"},
+ workflow:{en:"How the assessment works",ar:"كيف تتم عملية التقييم؟"},
+ contribution:{en:"My contribution",ar:"مساهمتي في المشروع"},
+ status:{en:"What comes next",ar:"المرحلة الحالية وما بعدها"}
+};
+muhayya.sections={
+ en:[
+ ["Entering a building is only the beginning. A wheelchair user also needs to move through its spaces and use its facilities independently. Our research asks how computer vision and Saudi universal accessibility standards can support a preliminary assessment that is structured and easy to interpret."],
+ ["The research focuses on three selected elements, rather than assessing an entire facility. We translate applicable accessibility requirements into criteria and separate what can be observed in images from what requires measurements or on-site verification."],
+ ["The methodology includes collecting images from several sources, reviewing their quality and annotations, and aligning the categories with the assessment scope.","Computer vision and deep learning are intended to identify relevant features. The extracted evidence is then linked to the applicable criteria; additional measurements or verification are needed when the image alone is insufficient."],
+ ["The proposed workflow starts with the facility and the selected element. Evidence is analyzed against applicable criteria, and each criterion is classified as met, not met, or requiring verification. A structured report is intended to highlight gaps, suggested improvements and what still needs checking."],
+ ["I contributed to defining the research problem, organizing the project direction and developing the conceptual assessment framework and workflow.","I also worked on the bilingual platform, including the visual and linguistic identity, interface organization and accessibility-related user needs."],
+ ["The current phase focuses on preparing data, developing the assessment framework and platform, ahead of computer vision model development and evaluation.","MUHAYYA is intended to support decisions and help prioritize improvements. It is not a substitute for an on-site audit or official certification."]
+ ],
+ ar:[
+ ["الدخول إلى المبنى ليس كافيًا؛ فمستخدم الكرسي المتحرك يحتاج أيضًا إلى التنقّل داخله واستخدام مرافقه باستقلالية. من هنا بدأ سؤالنا البحثي: كيف يمكن الجمع بين الرؤية الحاسوبية ومعايير الوصول الشامل في السعودية لتقديم تقييم أولي واضح وقابل للتفسير؟"],
+ ["يركز المشروع على ثلاثة عناصر محددة، وليس تقييم المنشأة بأكملها. ندرس المتطلبات ذات الصلة ونحوّلها إلى معايير قابلة للتقييم، مع التمييز بين ما يمكن ملاحظته في الصورة وما يستلزم قياسًا أو تحققًا ميدانيًا."],
+ ["تتضمن المنهجية جمع صور من مصادر متعددة، ومراجعة جودتها وتصنيفاتها، وتوحيد الفئات بما يتناسب مع نطاق المشروع.","نهدف إلى توظيف الرؤية الحاسوبية والتعلم العميق للتعرّف على السمات المرتبطة بالتهيئة، ثم ربط الأدلة المستخلصة بالمعايير المناسبة. وإذا لم تكن الصورة كافية، يلزم تقديم قياسات أو تحقق إضافي."],
+ ["تبدأ رحلة التقييم بتحديد المنشأة والعنصر المراد تقييمه، ثم تحليل الأدلة المتاحة ومقارنتها بالمعايير. تُحدد حالة كل معيار: مستوفٍ، أو غير مستوفٍ، أو يحتاج إلى تحقق. ويهدف التقرير النهائي إلى توضيح جوانب القصور وأولويات التحسين وما يتطلب مزيدًا من التحقق."],
+ ["ساهمت في صياغة المشكلة البحثية وتنظيم توجّه المشروع، وتطوير التصوّر الأولي لإطار التقييم وآلية عمل النظام.","وعملت أيضًا على تجربة المنصّة باللغتين العربية والإنجليزية، وهويتها البصرية واللغوية، وتنظيم الواجهات ومراعاة احتياجات المستخدمين."],
+ ["يركز العمل في المرحلة الحالية على تهيئة البيانات وتطوير إطار التقييم والمنصّة، تمهيدًا لبناء نماذج الرؤية الحاسوبية وتقييم أدائها.","مُهيّأ أداة لدعم القرار وترتيب أولويات التحسين، وليس بديلًا عن التقييم الميداني أو الاعتماد الرسمي."]
+ ]
+};
+muhayya.metadata.en.contribution="Research · Assessment framework · Bilingual platform";
+muhayya.metadata.ar.contribution="البحث · إطار التقييم · المنصّة ثنائية اللغة";
+
+function insertMuhayyaVisual(section,label,lang){
+ const ar=lang==="ar", t=(en,a)=>ar?a:en;
+ if(!["standards","method","workflow"].includes(label))return;
+ const box=document.createElement("div");box.className="muhayya-explainer";
+ if(label==="standards"){
+  const items=[
+   [t("Accessible parking","المواقف المخصصة"),t("Features relevant to accessible parking spaces.","السمات المرتبطة بالمواقف المخصصة.")],
+   [t("Ramps","المنحدرات"),t("Features that support wheelchair movement between levels.","السمات التي تساعد على التنقل بين المستويات.")],
+   [t("Elevators","المصاعد"),t("Features relevant to accessible vertical movement.","السمات المرتبطة بإمكانية التنقل بين الطوابق.")]
+  ];
+  box.innerHTML='<div class="muhayya-scope">'+items.map(([head,copy])=>'<div><h3>'+head+'</h3><p>'+copy+'</p></div>').join('')+'</div>';
+ }else if(label==="method"){
+  box.innerHTML='<div class="muhayya-flow"><div><strong>'+t("Image evidence","الأدلة البصرية")+'</strong><span>'+t("Relevant features","السمات ذات الصلة")+'</span></div><div><strong>'+t("AI analysis","تحليل الصور")+'</strong><span>'+t("Feature recognition","التعرّف على السمات")+'</span></div><div><strong>'+t("Criteria","المعايير")+'</strong><span>'+t("Rules + verification","المتطلبات والتحقق")+'</span></div></div><p class="muhayya-note">'+t("Conceptual workflow — not a performance result.","تصوّر لآلية العمل، وليس نتيجة لأداء النموذج.")+'</p>';
+ }else{
+  const items=[
+   [t("Criterion is met","مستوفٍ"),t("Available evidence supports the requirement.","الأدلة المتاحة تدعم استيفاء المتطلب.")],
+   [t("Criterion is not met","غير مستوفٍ"),t("Available evidence indicates a gap.","الأدلة المتاحة تشير إلى عدم استيفاء المتطلب.")],
+   [t("Verification needed","يحتاج إلى تحقق"),t("The evidence is insufficient to decide.","الأدلة غير كافية للحكم على المتطلب.")]
+  ];
+  box.innerHTML='<h3>'+t("How to read an assessment","كيف نقرأ نتيجة التقييم؟")+'</h3><div class="muhayya-status">'+items.map(([head,copy],i)=>'<div><span class="status-marker status-'+i+'"></span><div><strong>'+head+'</strong><p>'+copy+'</p></div></div>').join('')+'</div><p class="muhayya-note">'+t("Illustration of proposed labels, not results of a real facility assessment.","توضيح لحالات التقييم المقترحة، وليس نتيجة تقييم منشأة فعلية.")+'</p>';
+ }
+ section.classList.add("case-has-visual");section.append(box);
+}
+
+// Narrative headings in both languages, matching the subject of each section.
+const narrativeHeadings = {
+ urban:{about:["Why an interactive atlas?","لماذا نبض المدن؟"],dataset:["Where the data comes from","من أين تأتي البيانات؟"],spatial:["What the maps reveal","ماذا تكشف الخرائط؟"],method:["Tracking change over time","كيف تتغيّر المؤشرات عبر الزمن؟"],visualization:["Exploring the atlas","تجربة استكشاف الأطلس"]},
+ mansha:{about:["What is Mansha?","ما هو مَنشأ؟"],motivation:["The problem behind the project","ما المشكلة التي يعالجها المشروع؟"],dataset:["The data behind the study","البيانات التي تستند إليها الدراسة"],engineering:["From source to searchable products","من البيانات الخام إلى البحث عن المنتجات"],quality:["What the quality audit revealed","ماذا كشف تدقيق جودة البيانات؟"],ocr:["Reading product labels","قراءة ملصقات المنتجات"],origin:["How origin evidence is interpreted","كيف نقرأ أدلة بلد التصنيع؟"],visualization:["Exploring product information","تجربة استكشاف بيانات المنتجات"]},
+ bishiri:{about:["The project in context","عن المشروع"],need:["Why organize HR data?","لماذا نحتاج إلى تنظيم بيانات الموارد البشرية؟"],database:["How the records connect","كيف تترابط السجلات؟"],dataEngineering:["Preparing reliable data","تهيئة البيانات والتحقق منها"],attendance:["Understanding attendance","قراءة مؤشرات الحضور"],performance:["Understanding performance","قراءة مؤشرات الأداء"]},
+ safepath:{about:["What is SafePath?","ما هو مَأْمَن؟"],problem:["The challenge","المشكلة التي يعالجها المشروع"],workflow:["How the system works","كيف يعمل النظام؟"],systemDesign:["How the system is designed","كيف صُمّم النظام؟"],userExperience:["The user experience","تجربة المستخدم"]},
+ garbage:{about:["What is ReVision?","ما هو أَثَر؟"],motivation:["The reason for the project","لماذا تصنيف النفايات؟"],dataset:["What the model learns from","البيانات التي يتعلّم منها النموذج"],preparation:["Preparing the images","تهيئة الصور"],method:["Building the model","بناء النموذج"],evaluation:["How the model was evaluated","كيف قُيّم النموذج؟"]},
+ depression:{about:["What does the study explore?","ما هو اتّزان؟"],question:["The research question","السؤال الذي تستكشفه الدراسة"],exploration:["Understanding the data","فهم البيانات"],regression:["Exploring relationships","استكشاف العلاقات بين المتغيرات"],clustering:["Exploring groups and patterns","استكشاف المجموعات والأنماط"],classification:["Comparing classification models","مقارنة نماذج التصنيف"],evaluation:["How well do the models distinguish groups?","ما قدرة النماذج على التمييز بين الفئات؟"],anomalyDetection:["Identifying unusual observations","اكتشاف الحالات غير المعتادة"]},
+ flight:{about:["The flight booking database","عن قاعدة بيانات حجز الرحلات"],requirements:["What must the system manage?","ما المعلومات التي يديرها النظام؟"],modeling:["Mapping the relationships","نمذجة العلاقات بين البيانات"],database:["From model to tables","من النموذج إلى الجداول"],sql:["Working with the data using SQL","التعامل مع البيانات باستخدام SQL"]},
+ habits:{about:["What lies behind academic performance?","ما هو سِياق؟"],motivation:["Beyond academic grades","ما وراء الدرجات الأكاديمية"],questions:["What does the study ask?","ما الأسئلة التي تستكشفها الدراسة؟"],exploration:["Understanding the variables","فهم متغيرات الدراسة"],visualization:["Making the data understandable","كيف نسهّل قراءة البيانات؟"],findings:["What the charts reveal","ماذا تكشف الرسوم البيانية؟"]}
+};
+for(const [key,headings] of Object.entries(narrativeHeadings)){
+    caseStudies[key].customHeadings={...caseStudies[key].customHeadings,...Object.fromEntries(Object.entries(headings).map(([label,[en,ar]])=>[label,{en,ar}]))};
+}
+// Translate descriptive terminology without changing tool names or source data.
+const arabicTerms = [
+ [/\bOpen Food Facts\b/g,"قاعدة بيانات الأغذية المفتوحة (Open Food Facts)"],
+ [/\bIsolation Forest\b/g,"الغابة العازلة (Isolation Forest)"],
+ [/\bLocal Outlier Factor\b/g,"عامل القيم الشاذة المحلي (Local Outlier Factor)"],
+ [/\bK-Means\b/g,"التجميع بالمتوسطات (K-Means)"],
+ [/\bZ-Score\b/g,"الدرجة المعيارية (Z-Score)"],
+ [/\bSilhouette\b/g,"معامل التماسك (Silhouette)"],
+ [/\bBluetooth\b/g,"البلوتوث"]
+];
+for(const project of Object.values(caseStudies)){
+    project.sections.ar=project.sections.ar.map(section=>section.map(paragraph=>arabicTerms.reduce((text,[pattern,translation])=>text.replace(pattern,translation),paragraph)));
+}
+
 const projectOrder = ["muhayya", "urban", "mansha", "bishiri", "safepath", "garbage", "depression", "flight", "habits"];
 
 const projectImageDimensions = {
@@ -1596,6 +1691,22 @@ function setLanguage(language) {
     document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language: lang } }));
 }
 
+const editorialPanels = {"urban":{"dataset":[["The atlas brings together official and open data, preserving the context required to compare indicators responsibly.","يجمع الأطلس بيانات رسمية ومفتوحة، مع الحفاظ على السياق الذي يجعل مقارنة المؤشرات ممكنة بصورة سليمة."],[["Sources","مصادر البيانات","Published GASTAT releases, open data, selected World Bank indicators and geographic boundaries.","إصدارات الهيئة العامة للإحصاء والبيانات المفتوحة، ومؤشرات مختارة من البنك الدولي والحدود الجغرافية."],["Preparation","تهيئة البيانات","Structure indicators, harmonize regional names and retain original units, periods and sources.","تنظيم المؤشرات وتوحيد أسماء المناطق، مع الاحتفاظ بوحدات القياس والفترات والمصادر."],["Validation of scope","ضبط نطاق التحليل","Distinguish analytical inputs from archived material not approved for analysis.","التمييز بين المدخلات المعتمدة للتحليل والمواد المؤرشفة غير المعتمدة."]]],"limitations":[["The numbers give a descriptive picture of the regions, not an official assessment or a causal explanation.","تعرض الأرقام صورة وصفية عن المناطق، وليست تقييمًا رسميًا أو تفسيرًا للأسباب."],[["Missing values","القيم المفقودة","Missing values must not be treated as zero.","لا تُعامل البيانات المفقودة على أنها أصفار."],["Comparability","قابلية المقارنة","Compare only compatible geographic units and definitions.","تُقارن الوحدات الجغرافية والتعريفات المتوافقة فقط."],["Future work","فرص التطوير","Automated validation and broader time-series coverage.","التحقق الآلي وتوسيع نطاق السلاسل الزمنية."]]]},"mansha":{"quality":[["The audit measured how complete the fields were, not whether the recorded information was correct.","يقيس التدقيق مدى اكتمال الحقول، لا مدى صحة المعلومات المسجّلة."],[["0.71% · Manufacturing place","٠٫٧١٪ · بلد التصنيع","126 records contained manufacturing-place information.","احتوى ١٢٦ سجلًا على معلومات بلد التصنيع."],["8.24% · Ingredients","٨٫٢٤٪ · المكونات","Ingredient coverage was limited in the source catalogue.","كانت تغطية المكوّنات محدودة في بيانات المصدر."],["84.91% · Images","٨٤٫٩١٪ · الصور","15,155 records had images. This suggests a possible route for label-based enrichment, not verified origin evidence.","احتوى ١٥٬١٥٥ سجلًا على صور، ما يتيح فرصة لاستكمال البيانات من الملصقات، دون افتراض صحة المنشأ."],["Field recovery","استعادة الحقول","Arabic-name records increased from 131 to 1,745; allergen records from 160 to 555.","ارتفعت سجلات الأسماء العربية من ١٣١ إلى ١٬٧٤٥، وسجلات مسببات الحساسية من ١٦٠ إلى ٥٥٥."]]],"ocr":[["The pilot examined how preprocessing and language settings affect text extraction from product labels.","استكشفت التجربة الأولية أثر معالجة الصور وإعدادات اللغة في استخراج النصوص من ملصقات المنتجات."],[["100 images · 800 runs","١٠٠ صورة · ٨٠٠ قراءة","Eight OCR runs per image using Tesseract and OpenCV, with language and contrast settings varied.","ثماني قراءات لكل صورة باستخدام Tesseract وOpenCV، مع تغيير إعدادات اللغة والتباين والمعالجة."],["Manual review","المراجعة اليدوية","A review interface was built to examine candidate text.","بُنيت واجهة لمراجعة النصوص المستخرجة."],["What has not been established","حدود التجربة","Character and word error rates were not measured; experimental output was not merged into the catalogue.","لم تُقَس معدلات خطأ الحروف والكلمات، ولم تُدمج المخرجات التجريبية في قاعدة البيانات."]]]},"bishiri":{"dataEngineering":[["The work connected source data to a structured database so that HR indicators could be derived from consistent records.","ربط العمل البيانات الواردة بقاعدة منظمة لتسهيل استخلاص مؤشرات الموارد البشرية من سجلات متسقة."],[["Extract","الاستخراج","Collect and organize source records according to system requirements.","استخراج السجلات وتنظيمها وفق متطلبات المنظومة."],["Transform and validate","المعالجة والتحقق","Prepare fields and check consistency and quality before use.","تهيئة الحقول والتحقق من اتساق البيانات وجودتها قبل استخدامها."],["Load","التحميل","Load prepared information into the connected data structure.","تحميل البيانات المهيّأة ضمن البنية المترابطة."]]],"outputs":[["The project brought HR records and analytical outputs together in a single system.","جمع المشروع بين تنظيم سجلات الموارد البشرية وعرض المخرجات التحليلية في منظومة واحدة."],[["Employee records","سجلات الموظفين","Review employee information and organize linked records.","استعراض معلومات الموظفين وتنظيم سجلاتهم المترابطة."],["Operational dashboards","لوحات المعلومات","Monitor attendance and performance indicators.","متابعة مؤشرات الحضور والأداء."],["Data exchange and access","تبادل البيانات والصلاحيات","Documented functions include Excel import and export and role-based access.","تشمل الوظائف الموثقة الاستيراد والتصدير باستخدام Excel والصلاحيات بحسب الدور."]]]},"safepath":{"workflow":[["The proposed design connects emergency information with accessible mobile guidance. It is a system design, not a deployed emergency service.","يربط التصميم المقترح معلومات الطوارئ بإرشادات جوّال ميسّرة. وهو تصميم لمنظومة، وليس خدمة طوارئ عاملة."],[["Sensor information","بيانات المستشعرات","The proposed system receives information from sensors.","يتلقى النظام المقترح معلومات المستشعرات."],["Communication","الاتصال","Bluetooth and communication workflows connect components.","تربط تقنيات الاتصال والبلوتوث بين المكونات."],["Accessible alerts","تنبيهات ميسّرة","The mobile design includes visual, audio and vibration alerts and evacuation guidance.","يتضمن تصميم تطبيق الجوال تنبيهات مرئية وصوتية واهتزازية وإرشادات للإخلاء."]]],"userExperience":[["The design considers different accessibility needs, especially those of people with visual or hearing disabilities.","يراعي التصميم اختلاف احتياجات الوصول، لا سيما لدى الأشخاص ذوي الإعاقة البصرية أو السمعية."],[["Clear information","وضوح المعلومات","Present emergency information and guidance clearly.","تقديم معلومات الطوارئ والإرشادات بصورة واضحة."],["Flexible access","مرونة الاستخدام","Language preferences, offline use and platform compatibility are design requirements, not validated deployment features.","اختيار اللغة والعمل دون اتصال والتوافق مع منصات الجوال متطلبات تصميمية، وليست خصائص تشغيلية مثبتة."]]]},"garbage":{"preparation":[["Before training, the images were examined and prepared to suit model requirements.","قبل التدريب، فُحصت الصور وهُيّئت بما يلائم متطلبات النماذج."],[["Data quality","جودة البيانات","The documented check found no corrupted images.","لم يعثر الفحص الموثق على صور تالفة."],["Class imbalance","عدم توازن الفئات","Clothing images were substantially more represented than other categories.","كانت صور الملابس أكثر تمثيلًا من الفئات الأخرى."],["Augmentation","زيادة تنوّع الصور","Data augmentation was used to increase the variety of training examples.","استُخدمت تقنيات زيادة البيانات لتنويع أمثلة التدريب."]]],"method":[["The project compared convolutional networks with transfer learning using ResNet18.","استكشف المشروع الشبكات الالتفافية والتعلّم بالنقل باستخدام ResNet18 لتصنيف المواد."],[["CNN-6","الشبكة CNN-6","The documented configuration used AdamW, a learning rate of 0.0003 and weight decay of 1e-4.","استخدم الإعداد الموثق AdamW، ومعدل تعلم ٠٫٠٠٠٣، واضمحلال أوزان ١٠⁻⁴."],["Training","التدريب","15 epochs, augmentation and a learning-rate scheduler.","١٥ دورة تدريبية، وزيادة البيانات وجدولة معدل التعلم."],["Transfer learning","التعلّم بالنقل","ResNet18 was used to investigate a different classification approach.","استُخدم ResNet18 لاستكشاف نهج آخر للتصنيف."]]]},"depression":{"findings":[["The study used several methods to understand the dataset from different angles.","جمعت الدراسة أساليب متعددة لفهم البيانات من زوايا مختلفة."],[["Regression","الانحدار","Multiple regression R² = 0.0179, adjusted R² = 0.0172: limited explanatory power.","معامل التحديد ٠٫٠١٧٩ والمعدّل ٠٫٠١٧٢؛ قدرة تفسيرية محدودة."],["Clustering","التجميع","Two clusters were selected; silhouette score about 0.18, suggesting limited separation.","اختيرت مجموعتان، وبلغ معامل التماسك نحو ٠٫١٨، ما يشير إلى فصل محدود."],["Classification","التصنيف","AUC was 0.58 for logistic regression and 0.55 for decision tree and random forest; discrimination was limited.","بلغت المساحة تحت المنحنى ٠٫٥٨ للانحدار اللوجستي و٠٫٥٥ لشجرة القرار والغابة العشوائية، ما يشير إلى قدرة تمييز محدودة."],["Anomaly detection","كشف القيم الشاذة","Different methods identified different numbers of unusual observations.","اختلف عدد الحالات غير المعتادة باختلاف طريقة الكشف."]]]},"flight":{"database":[["The conceptual design was translated into interconnected relational tables.","تحوّل التصميم المفاهيمي إلى جداول علائقية مترابطة."],[["Entities","الكيانات","Passengers, flights, airlines, employees and reservations.","المسافرون والرحلات وشركات الطيران والموظفون والحجوزات."],["Keys","المفاتيح","Primary and foreign keys connect related records.","تربط المفاتيح الأساسية والخارجية السجلات ذات العلاقة."],["Constraints","القيود","Constraints support data integrity and structured database operations.","تدعم القيود سلامة البيانات وتنظيم عمليات قاعدة البيانات."]]],"outputs":[["The work presents a database design, not a live commercial booking application.","يعرض المشروع تصميم قاعدة بيانات، وليس تطبيق حجز تجاريًا يعمل فعليًا."],[["Modeling diagrams","مخططات النمذجة","Represent entities, attributes and relationships.","تمثل الكيانات والخصائص والعلاقات."],["SQL implementation","تنفيذ SQL","Define tables, keys, relationships and constraints.","تعريف الجداول والمفاتيح والعلاقات والقيود."],["Queries","الاستعلامات","Demonstrate structured retrieval of flight and reservation data.","توضّح كيفية استرجاع معلومات الرحلات والحجوزات بطريقة منظمة."]]]},"habits":{"questions":[["The study investigates four questions about daily life and academic achievement.","تستكشف الدراسة أربعة أسئلة حول الحياة اليومية والأداء الأكاديمي."],[["Sleep","النوم","How do sleep habits relate to academic performance?","كيف ترتبط عادات النوم بالأداء الأكاديمي؟"],["Motivation","الدافعية","How does motivation relate to academic outcomes?","ما العلاقة بين الدافعية والأداء؟"],["Study environment","بيئة الدراسة","How do indicators vary by study environment?","كيف تختلف المؤشرات باختلاف بيئة الدراسة؟"],["Daily habits","العادات اليومية","What patterns appear in time management and everyday habits?","ما الأنماط المرتبطة بإدارة الوقت والعادات اليومية؟"]]],"visualization":[["Tableau was used to make the relationships easier to explore and compare, choosing a chart suited to each analytical question.","استُخدم Tableau لتسهيل استكشاف العلاقات والمقارنة بينها، مع اختيار الرسم المناسب لكل سؤال تحليلي."],[["Bar charts","الأعمدة","Compare values across categories.","مقارنة القيم بين الفئات."],["Line charts","الخطوط","Show change along ordered values.","إظهار التغيّر عبر القيم المرتبة."],["Heatmaps and highlight tables","الخرائط الحرارية والجداول الملوّنة","Show patterns of differences across variables.","إظهار أنماط الاختلاف بين المتغيرات."]]]}};
+function renderEditorialPanel(page,label,lang){
+    const data=editorialPanels[page]?.[label];
+    if(!data)return null;
+    const idx=lang==="ar"?1:0;
+    const box=document.createElement("div");box.className="editorial-panel";
+    const list=document.createElement("div");list.className="editorial-panel-list";
+    for(const item of data[1]){
+        const card=document.createElement("div");card.className="editorial-panel-card";
+        const h=document.createElement("h3");h.textContent=item[idx];
+        const p=document.createElement("p");p.textContent=item[2+idx];
+        card.append(h,p);list.append(card);
+    }
+    box.append(list);return {intro:data[0][idx],box};
+}
+
 function renderCaseStudy(project, lang) {
     initializeCaseLayout(project);
     document.title = project.title[lang];
@@ -1617,12 +1728,15 @@ function renderCaseStudy(project, lang) {
     nav.setAttribute("aria-label", translate(lang, "case.contents"));
     metadata.setAttribute("aria-label", translate(lang, "case.meta"));
 
+    const page = document.body.dataset.page;
     const projectImages = (project.images || []).map(image => ({...image}));
-    const opening = {garbage: ['garbage-classes'], depression: ['depression-roc'], flight: ['flight-schema']};
-    const preferred = opening[document.body.dataset.page];
-    if (preferred && !projectImages.some(image => image.primary)) {
-        const candidate = projectImages.find(image => preferred.includes(image.key)) || projectImages[0];
-        if (candidate) { candidate.primary = true; delete candidate.section; }
+    // Every illustrated case study opens with one existing, representative figure.
+    // Move the figure rather than duplicating it; keep the remaining evidence in its original sections.
+    const opening = {urban: "urban-education", safepath: "safepath-uml-1", garbage: "garbage-classes", depression: "depression-roc", flight: "flight-schema"};
+    if (projectImages.length && !projectImages.some(image => image.primary)) {
+        const candidate = projectImages.find(image => image.key === opening[page]) || projectImages[0];
+        candidate.primary = true;
+        delete candidate.section;
     }
 
     const orderedImages = [
@@ -1707,6 +1821,18 @@ function renderCaseStudy(project, lang) {
     });
 
     nav.replaceChildren();
+    const contentsToggle=document.createElement("button");
+    contentsToggle.type="button";
+    contentsToggle.className="case-contents-toggle";
+    contentsToggle.setAttribute("aria-expanded","false");
+    contentsToggle.setAttribute("aria-controls","case-contents-links");
+    contentsToggle.textContent=lang==="ar"?"محتويات المشروع":"Project contents";
+    const contentsLinks=document.createElement("div");
+    contentsLinks.className="case-contents-links";
+    contentsLinks.id="case-contents-links";
+    nav.append(contentsToggle,contentsLinks);
+    contentsToggle.addEventListener("click",()=>{const open=contentsToggle.getAttribute("aria-expanded")!=="true";contentsToggle.setAttribute("aria-expanded",String(open));});
+    contentsLinks.addEventListener("click",e=>{if(e.target.closest("a"))contentsToggle.setAttribute("aria-expanded","false");});
     body.replaceChildren();
     project.labels.forEach((label, index) => {
         const section = document.createElement("section");
@@ -1714,24 +1840,45 @@ function renderCaseStudy(project, lang) {
         section.id = `case-${label}`;
         const headingKey = project.headingKeys?.[label] || `case.${label}`;
         const heading = document.createElement("h2");
-        heading.textContent = translate(lang, headingKey);
+        heading.textContent = project.customHeadings?.[label]?.[lang] || translate(lang, headingKey);
         const link = document.createElement("a");
         link.href = `#${section.id}`;
         link.textContent = heading.textContent;
-        nav.append(link);
+        contentsLinks.append(link);
         section.append(heading);
 
-        const content = project.sections[lang][index];
-        const list = project.listLabels?.includes(label);
+        const editorial = renderEditorialPanel(page,label,lang);
+        const content = editorial ? [editorial.intro] : project.sections[lang][index];
+        const list = !editorial && project.listLabels?.includes(label);
         const copy = document.createElement(list ? "ul" : "div");
         copy.className = "case-copy";
-        content.forEach((text) => {
+        // Split only dense paragraphs at natural sentence boundaries; retain every sentence.
+        const readable = content.flatMap(text => {
+            if (list || text.length < 210 || page === "muhayya") return [text];
+            const sentences = text.split(/(?<=[.!؟])\s+(?=[\p{L}])/u);
+            if (sentences.length < 2) return [text];
+            const groups = [];
+            let current = "";
+            for (const sentence of sentences) {
+                if (current && current.length + sentence.length > 240) { groups.push(current); current = ""; }
+                current += (current ? " " : "") + sentence;
+            }
+            if (current) groups.push(current);
+            return groups;
+        });
+        readable.forEach(text => {
             const element = document.createElement(list ? "li" : "p");
             element.textContent = text;
-            element.dir = "auto";
+            element.dir = lang === "ar" ? "rtl" : "ltr";
             copy.append(element);
         });
+        // Give actual findings and scope limitations a quiet visual anchor, without duplicating copy.
+        if(!editorial && page !== "muhayya" && ["findings","limitations","privacy"].includes(label)) {
+            section.classList.add("case-highlight");
+        }
         section.append(copy);
+        if(editorial){section.append(editorial.box);section.classList.add("case-has-visual");}
+        if(document.body.dataset.page==="muhayya")insertMuhayyaVisual(section,label,lang);
 
         /* Mansha compact summary */
         if (document.body.dataset.page === "mansha" && label === "dataset") {
@@ -1739,7 +1886,7 @@ function renderCaseStudy(project, lang) {
             const panel = document.createElement("div");
             panel.className = "mansha-compact-summary";
             const metrics = [["4,961,472",t("سجلًا عالميًا فُحص","Global records screened")],["17,849",t("منتجًا فريدًا","Unique products")],["2,240",t("حقلًا مسترجعًا","Fields recovered")]];
-            panel.innerHTML = `<div class="mcs-metrics">${metrics.map(([n,l])=>`<div><strong dir="ltr">${n}</strong><span>${l}</span></div>`).join("")}</div><a class="github-project-link" href="https://mansha-sa.github.io/?page=about" target="_blank" rel="noopener noreferrer">${t("استكشف الدراسة والنتائج ↖","Explore the study and findings ↗")}</a>`;
+            panel.innerHTML = `<div class="mcs-metrics">${metrics.map(([n,l])=>`<div><strong dir="ltr">${n}</strong><span>${l}</span></div>`).join("")}</div><a class="github-project-link" href="https://mansha-sa.github.io/?page=about" target="_blank" rel="noopener noreferrer">${t("استكشف الدراسة والنتائج","Explore the study and findings")}</a>`;
             section.classList.add("case-has-visual"); section.append(panel);
         }
         const sectionFigures = orderedImages.filter((imageData) => imageData.section === label);
@@ -1756,17 +1903,6 @@ function renderCaseStudy(project, lang) {
         }
         body.append(section);
     });
-    // Pair only adjacent text-only sections; keep evidence in its original context.
-    const sections = Array.from(body.children);
-    for (let i = 0; i < sections.length; i++) {
-        const first = sections[i], second = sections[i + 1];
-        if (!second || first.classList.contains("case-has-visual") || second.classList.contains("case-has-visual") || first.id === "case-privacy" || second.id === "case-privacy") continue;
-        const spread = document.createElement("div");
-        spread.className = "case-text-spread";
-        first.before(spread);
-        spread.append(first, second);
-        i++;
-    }
     if (document.body.dataset.page === "bishiri") {
         const attendance = body.querySelector("#case-attendance");
         const performance = body.querySelector("#case-performance");
@@ -1780,7 +1916,6 @@ function renderCaseStudy(project, lang) {
         }
     }
     // Keep related evidence together, with original captions and numbering.
-    const page = document.body.dataset.page;
     const pairGroups = {
         depression: [["depression-elbow", "depression-clustering"]],
         flight: [["flight-sql", "flight-queries"]],
@@ -1825,7 +1960,7 @@ function initializeCaseLayout(project) {
     separator.textContent = " · ";
     const context = document.createElement("span");
     context.dataset.caseField = "context";
-    identity.append(number, separator, context);
+    identity.append(context);
     hero.querySelector("h1")?.before(identity);
 
     const intro = document.createElement("p");
@@ -1833,6 +1968,13 @@ function initializeCaseLayout(project) {
     intro.dataset.caseField = "description";
     hero.querySelector(".case-statement")?.remove();
     hero.append(intro);
+    if(document.body.dataset.page==="muhayya"){
+        const logo=document.createElement("img");
+        logo.src="../assets/projects/muhayya/archive-logo.webp";logo.alt="";logo.className="muhayya-logo";
+        const title=hero.querySelector("h1");
+        const row=document.createElement("div");row.className="muhayya-title-row";
+        title.before(row);row.append(title,logo);
+    }
 
     const content = document.createElement("div");
     content.className = "case-content";
@@ -1870,7 +2012,7 @@ function initializeCaseLayout(project) {
     content.append(metadata, primary);
     if (stats) content.append(stats);
     content.append(nav, article);
-    nav.hidden = true;
+    nav.hidden = false;
 
     const projectNavigation = main.querySelector(".project-navigation");
     main.insertBefore(content, projectNavigation || null);
@@ -2325,7 +2467,10 @@ function initializeCaseTools(page) {
     progress.setAttribute("aria-valuenow", "0");
     progress.setAttribute("data-i18n-aria-label", "case.progress");
     progress.append(document.createElement("span"));
-    document.body.prepend(progress);
+    progress.setAttribute("aria-label", translate(currentLanguage(), "case.progress"));
+    const header = document.querySelector("body > .site-header");
+    if (header) header.append(progress);
+    else document.body.prepend(progress);
 
     const fill = progress.firstElementChild;
     let animationFrame = 0;
