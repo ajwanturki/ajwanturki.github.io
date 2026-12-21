@@ -373,7 +373,7 @@ const enhancementTranslations = {
     en: {
         "work.open": "View Project",
         "cv.download": "Download My CV",
-        "cv.heading": "My CV",
+        "cv.heading": "Ajwan Turki | CV",
         "page.cvTitle": "My CV — Ajwan Turki",
         "page.cvDescription": "View and download Ajwan Turki’s CV.",
         "cv.back": "Back to Portfolio",
@@ -428,7 +428,7 @@ const enhancementTranslations = {
     ar: {
         "work.open": "تفاصيل المشروع",
         "cv.download": "تحميل السِّيرة الذاتيّة",
-        "cv.heading": "السِّيرة الذاتيّة",
+        "cv.heading": "Ajwan Turki | CV",
         "page.cvTitle": "السِّيرة الذاتيّة — أجوان تركي",
         "page.cvDescription": "عرض وتحميل السِّيرة الذاتيّة لأجوان تركي.",
         "cv.back": "العودة إلى الموقع",

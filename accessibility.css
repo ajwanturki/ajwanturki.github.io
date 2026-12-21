@@ -31,3 +31,11 @@ html[dir="rtl"] .a11y-panel{inset:0 auto 0 0!important;border-inline-start:0!imp
 .a11y-scale-button.active{background:var(--navy);color:white;border-color:var(--navy)}
 .a11y-panel button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:480px){.a11y-panel{padding:20px!important}.a11y-scale-button{font-size:11px}}
+
+/* AJWAN-MOBILE-CV-FINAL-2026: unobstructed project navigation */
+@media (max-width:730px) {
+  html.ajwan-project-nav-visible .a11y-fab {
+    opacity:0 !important; visibility:hidden !important; pointer-events:none !important;
+    transition:opacity .15s ease,visibility .15s ease !important;
+  }
+}

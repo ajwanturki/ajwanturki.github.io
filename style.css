@@ -341,3 +341,6 @@ html[dir="rtl"] .hero .hero-editorial-actions {align-items:flex-start;}
 @media(max-width:600px) {.hero .hero-action-main {gap:12px 18px;}.hero .hero-action-lab {margin-top:18px;padding-top:14px;}}
 @media(max-width:370px) {.hero .hero-action-main {gap:12px;}.hero .hero-action-main .primary {padding:10px 14px;}}
 @media(prefers-reduced-motion:reduce) {.hero .hero-lab-invite {transition:none;}}
+
+/* AJWAN-MOBILE-CV-FINAL-2026: decorative phone hidden on phones */
+@media (max-width:730px) { .contact-image { display:none !important; } }

@@ -37,3 +37,17 @@ let frame;const refresh=()=>{cancelAnimationFrame(frame);frame=requestAnimationF
  window.addEventListener('resize',measure,{passive:true});
  document.fonts?.ready.then(measure);
 })();
+
+/* AJWAN-MOBILE-CV-FINAL-2026: hide floating controls while project links are on screen. */
+(() => {
+  const nav = document.querySelector('.project-navigation');
+  if (!nav) return;
+  const root = document.documentElement;
+  const update = () => {
+    const r = nav.getBoundingClientRect();
+    root.classList.toggle('ajwan-project-nav-visible', r.bottom > 0 && r.top < window.innerHeight);
+  };
+  window.addEventListener('scroll', update, { passive:true });
+  window.addEventListener('resize', update, { passive:true });
+  update();
+})();
