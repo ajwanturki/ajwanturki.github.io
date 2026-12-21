@@ -344,3 +344,41 @@ html[dir="rtl"] .hero .hero-editorial-actions {align-items:flex-start;}
 
 /* AJWAN-MOBILE-CV-FINAL-2026: decorative phone hidden on phones */
 @media (max-width:730px) { .contact-image { display:none !important; } }
+
+/* AJWAN GLASS MOBILE REVIEW — isolated design preview, 2026 */
+.call-card{margin:27px 0 22px;padding:25px;border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.085);border-radius:20px;box-shadow:0 15px 40px rgba(5,12,24,.10)}
+.call-card-top{display:flex;align-items:center;justify-content:space-between;color:#e5e8ef}.call-kicker{font-size:11px;letter-spacing:.12em;font-weight:700}.call-card h3{font-family:var(--serif);font-size:clamp(25px,3vw,34px);font-weight:500;line-height:1.2;margin:15px 0 9px;color:white}.call-card p{margin:0 0 22px;line-height:1.7;color:#e0e3e9}.call-details{display:grid;grid-template-columns:minmax(75px,1fr) 2fr;gap:8px 12px;font-size:13px;padding:16px 0;border-top:1px solid #ffffff2b}.call-details span{color:#c8cdd5}.call-details strong{font-weight:500;color:white}.call-button{display:block;text-align:center;background:#fff;color:var(--navy);border-radius:999px;padding:13px 18px;font-size:14px;font-weight:700;margin:13px 0 9px;transition:transform .2s,background .2s}.call-button:hover{background:#f5e9ec;transform:translateY(-2px)}.call-card small{display:block;color:#c8cdd5;font-size:11px;line-height:1.5}
+@media(max-width:730px){
+ :root{--site-header-height:calc(78px + env(safe-area-inset-top,0px))}
+ html{scroll-padding-top:calc(var(--site-header-height) + 15px)!important}
+ body>.site-header{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important;backdrop-filter:blur(24px) saturate(165%)!important;border-bottom:1px solid rgba(177,183,192,.3);box-shadow:0 5px 24px #15213209}
+ body>.site-header .nav{background:transparent!important;display:grid!important;grid-template-columns:1fr auto;grid-template-rows:36px 28px;gap:3px 10px;align-items:center;padding:5px 0 7px!important}
+ body>.site-header .nav>a:first-child{grid-column:2;grid-row:1;justify-self:end}
+ body>.site-header .nav .language{grid-column:1;grid-row:1;justify-self:start;border-radius:999px!important;background:#ffffffad!important;min-height:32px;padding:5px 14px!important;box-shadow:0 1px 4px #1822350a}
+ body>.site-header .nav nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:8px!important;overflow-x:auto;scrollbar-width:none;width:100%;padding:2px 0!important}
+ body>.site-header .nav nav a{font-size:clamp(11px,3.05vw,13px)!important;white-space:nowrap}
+ .hero{display:block!important;padding-top:47px!important;padding-bottom:49px!important}
+ .hero-demo{display:none!important}
+ .hero .hero-copy{max-width:100%}
+ .hero h1{font-size:clamp(45px,12vw,75px);white-space:normal;overflow-wrap:normal}
+ .hero h2{font-size:clamp(30px,8vw,44px);line-height:1.25}
+ .hero .intro{font-size:15px;line-height:1.9;max-width:38ch}
+ .hero .hero-action-main{gap:15px 20px}
+ .hero .hero-action-main .primary{border-radius:999px;padding:12px 23px}
+ .hero .hero-action-lab{margin-top:25px;padding-top:17px}
+ .section{padding-block:48px}
+ .section-head{gap:10px;align-items:start}
+ .section-head h2{font-size:clamp(32px,9vw,43px)}
+ .project-grid .project{border-radius:18px!important;background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(246,247,250,.82));box-shadow:0 7px 30px #14203208}
+ .project-grid .project.featured{border-top:2px solid var(--red)!important}
+ .network-panel,.lab-shell{border-radius:16px;overflow:hidden}
+ .contact-inner{padding-block:50px!important}
+ .contact h2{font-size:clamp(37px,10vw,50px)}
+ .call-card{border-radius:22px;padding:22px 19px;background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .contact-links{gap:3px}
+ .contact-links a{overflow-wrap:anywhere}
+ .a11y-fab{width:38px;height:38px;bottom:calc(17px + var(--floating-footer-clearance,0px))!important;box-shadow:0 5px 18px #1521321c;backdrop-filter:blur(15px)}
+ footer{padding-bottom:80px!important}
+}
+@media(max-width:390px){.wrap{width:calc(100% - 34px)}.hero .hero-action-main{gap:12px}.hero .hero-action-main .primary{padding:11px 16px}.hero .hero-action-main .under{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.call-button{transition:none}}

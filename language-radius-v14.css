@@ -1,0 +1,6 @@
+/* V14: match desktop language-switch corners to the mobile design. */
+@media (min-width: 731px) {
+  body > .site-header .nav button.language {
+    border-radius: 999px !important;
+  }
+}

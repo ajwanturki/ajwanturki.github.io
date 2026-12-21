@@ -1,0 +1,24 @@
+/* V6 — clear project hierarchy and restrained burgundy booking accent. */
+.portfolio-home .project-grid .project-highlight-label {
+  display:block;
+  color:#902b3b;
+  font-size:.9rem;
+  font-weight:500;
+  line-height:1.45;
+  margin:0 0 .4rem;
+}
+.portfolio-home .project-grid .project-highlight .meta {
+  color:var(--muted);
+}
+.portfolio-home .booking-card .booking-calendar {
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  color:#fff;
+  background:#902b3b;
+}
+.portfolio-home .booking-card .booking-calendar svg {
+  width:21px;
+  height:21px;
+}

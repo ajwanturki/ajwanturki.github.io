@@ -117,12 +117,13 @@ const commonTranslations = {
         "skill.framing": "Problem Framing",
         "skill.story": "Data Storytelling",
         "skill.teamwork": "Collaborative Work",
-        "archive.back": "Back to Projects",
+        "archive.back": "Back to home",
+        "case.home": "Back to home",
         "archive.heading": "All Projects",
         "archive.intro": "Each of these projects began with a question and took shape through research and experimentation. This collection presents part of my work across data engineering, analytics, machine learning, databases, and intelligent systems, together with the knowledge gained along the way.",
         "archive.projectType": "Graduation project",
         "archive.view": "View Project",
-        "case.back": "Back to Projects",
+        "case.back": "Browse all projects",
         "case.muhayyaDemo": "Live Demo",
         "case.github": "View on GitHub",
         "case.type": "Case study",
@@ -301,12 +302,13 @@ const commonTranslations = {
         "skill.framing": "صياغة المشكلات",
         "skill.story": "سرد البيانات وبيان نتائجها",
         "skill.teamwork": "العمل الجماعيّ",
-        "archive.back": "العودة إلى الأعمال",
+        "archive.back": "العودة إلى الرئيسية",
+        "case.home": "العودة إلى الرئيسية",
         "archive.heading": "جميع أعمالي",
         "archive.intro": "لكلّ عملٍ من هذه الأعمال سؤالٌ انطلق منه، وفكرةٌ تشكّلت بالبحث والتجربة. وهنا أستعرض جانبًا من مسيرتي في هندسة البيانات وتحليلها، وتعلّم الآلة، وقواعد البيانات، والأنظمة الذكيّة، وما اكتسبته من معرفةٍ في أثناء العمل عليها.",
         "archive.projectType": "مشروع التخرّج",
         "archive.view": "تفاصيل المشروع",
-        "case.back": "العودة إلى الأعمال",
+        "case.back": "تصفّح جميع الأعمال",
         "case.muhayyaDemo": "جرّب مُهيَّأ",
         "case.github": "عرض المشروع على GitHub",
         "case.type": "دراسة المشروع",
@@ -1968,13 +1970,6 @@ function initializeCaseLayout(project) {
     intro.dataset.caseField = "description";
     hero.querySelector(".case-statement")?.remove();
     hero.append(intro);
-    if(document.body.dataset.page==="muhayya"){
-        const logo=document.createElement("img");
-        logo.src="../assets/projects/muhayya/archive-logo.webp";logo.alt="";logo.className="muhayya-logo";
-        const title=hero.querySelector("h1");
-        const row=document.createElement("div");row.className="muhayya-title-row";
-        title.before(row);row.append(title,logo);
-    }
 
     const content = document.createElement("div");
     content.className = "case-content";
@@ -2501,6 +2496,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (page && caseStudies[page]) renderProjectNavigation(page);
     });
 
+    // Separate home and project-index destinations before translation.
+    const archiveBack = document.querySelector(".archive-hero .back-link");
+    if (archiveBack) archiveBack.href = "../index.html";
+    const caseBack = document.querySelector(".case-hero .back-link");
+    if (caseBack) {
+        const row = document.createElement("div");
+        row.className = "case-return-links";
+        const home = document.createElement("a");
+        home.className = "back-link";
+        home.href = "../index.html";
+        home.dataset.i18n = "case.home";
+        home.textContent = "Back to home";
+        caseBack.before(row);
+        row.append(home, caseBack);
+    }
     initializeMobileNavigation();
     initializeSectionNavigation();
     initializeEmailCopy();

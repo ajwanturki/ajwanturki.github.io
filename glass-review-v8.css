@@ -1,0 +1,35 @@
+/* V8 — explicit lab action, stronger graduation label, unified booking typography. */
+.portfolio-home .hero .hero-lab-invite {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:6px 17px;
+  border:1px solid #902b3b;
+  border-radius:999px;
+  background:transparent;
+  color:#902b3b;
+  font-weight:650;
+  text-decoration:none;
+}
+.portfolio-home .hero .hero-lab-invite:hover {
+  color:#fff;
+  background:#902b3b;
+  border-color:#902b3b;
+}
+.portfolio-home .hero .hero-action-lab {gap:9px}
+.portfolio-home .project-grid .project-highlight-label {font-weight:700}
+.portfolio-home .booking-card .booking-copy strong,
+.portfolio-home .booking-card .booking-meta,
+.portfolio-home .booking-card .booking-platform {
+  color:#fff;
+}
+.portfolio-home .booking-card .booking-meta,
+.portfolio-home .booking-card .booking-platform {
+  font-weight:400;
+}
+.portfolio-home .booking-card .booking-calendar {
+  color:#fff;
+  background:transparent;
+  border:0;
+}

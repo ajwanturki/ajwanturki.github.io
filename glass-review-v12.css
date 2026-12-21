@@ -1,0 +1,16 @@
+/* V12 — seal aligned with academic heading on desktop; preserve mobile credential layout. */
+.portfolio-home .academic-heading-mark{display:none}
+@media screen and (min-width:731px){
+  .portfolio-home .academic-heading-v12{display:flex;align-items:center;gap:15px;margin-bottom:10px}
+  .portfolio-home .academic-heading-v12 h3{margin:0}
+  .portfolio-home .academic-heading-v12 .academic-heading-mark{display:grid;place-items:center;flex:0 0 34px;margin:0}
+  .portfolio-home .academic-heading-mark .university-emblem{width:34px;height:40px}
+  .portfolio-home .academic-heading-mark .university-emblem img{width:84px!important;height:84px!important;top:-15px}
+  .portfolio-home .academic-credential{display:block;width:auto;max-width:100%}
+  .portfolio-home .academic-credential>.university-mark{display:none}
+  .portfolio-home .academic-copy{display:block}
+  .portfolio-home .academic-copy .academic-university,.portfolio-home .academic-copy .academic-date{margin-top:4px}
+}
+@media(max-width:730px){
+  .portfolio-home .site-header .nav .language{border-radius:999px!important}
+}

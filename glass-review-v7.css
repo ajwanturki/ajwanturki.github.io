@@ -1,0 +1,50 @@
+/* V7 — burgundy booking surface and a useful lab introduction. */
+.portfolio-home button.booking-card {
+  background:#902b3b;
+  border-color:#902b3b;
+  color:#fff;
+  box-shadow:0 4px 15px #902b3b18;
+}
+.portfolio-home button.booking-card:hover {
+  background:#7b2433;
+  border-color:#7b2433;
+  box-shadow:0 6px 18px #902b3b26;
+}
+.portfolio-home button.booking-card:focus-visible {
+  outline:2px solid #902b3b;
+  outline-offset:4px;
+}
+.portfolio-home .booking-card .booking-copy strong {color:#fff}
+.portfolio-home .booking-card .booking-meta {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px 7px;
+  color:#f2dce0;
+}
+.portfolio-home .booking-card .booking-platform {
+  color:#fff7eb;
+  font-weight:600;
+}
+.portfolio-home .booking-card .booking-calendar {
+  background:#ffffff1f;
+  color:#fff;
+  border:1px solid #ffffff30;
+}
+.portfolio-home .hero .hero-action-lab {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  width:max-content;
+  max-width:min(100%,390px);
+}
+.portfolio-home .hero .hero-lab-invite {font-size:15px}
+.portfolio-home .hero .hero-lab-description {
+  margin:0;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.7;
+  color:var(--muted);
+}
+html[lang="ar"] .portfolio-home .hero .hero-lab-description {font-size:15px}
