@@ -6,7 +6,7 @@
   html body>.site-header .nav>nav>a {
     border:0!important;box-shadow:none!important;
     text-decoration:none!important;
-    transition:color .18s ease;
+    transition:none; /* Active section color updates immediately. */
   }
   html body>.site-header .nav>nav>a.active,
   html body>.site-header .nav>nav>a[aria-current="page"],
