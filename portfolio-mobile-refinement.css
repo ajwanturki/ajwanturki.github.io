@@ -1,0 +1,284 @@
+/* Ajwan mobile review — the existing navy, burgundy, neutrals and typefaces.
+   Original project illustrations, dashboards, lab, progress and accessibility
+   behavior are untouched. Desktop layout is intentionally left alone. */
+.aj-mobile-menu-button,.aj-mobile-secondary{display:none!important}
+@media screen and (max-width:730px){
+  /* Compact, single-row header. A real navigation disclosure rather than a
+     crowded strip of tiny links; the existing header-height observer still works. */
+  html.aj-mobile-ready body>.site-header {
+    background:#fff!important;
+    overflow:visible!important;
+    border-block-end:1px solid var(--line)!important;
+    box-shadow:0 2px 14px #2029380a;
+  }
+  @supports ((-webkit-backdrop-filter:blur(16px)) or (backdrop-filter:blur(16px))){
+    html.aj-mobile-ready:not(.a11y-contrast) body>.site-header{
+      background:rgba(255,255,255,.94)!important;
+      -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+      backdrop-filter:blur(18px) saturate(150%)!important;
+    }
+  }
+  html.aj-mobile-ready body>.site-header .nav.wrap{
+    display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;
+    grid-template-rows:none!important;align-items:center!important;justify-content:flex-start!important;
+    width:calc(100% - 32px);min-height:60px!important;height:auto!important;
+    gap:7px!important;padding:7px 0!important;background:transparent!important;
+  }
+  html.aj-mobile-ready body>.site-header .nav>a:first-child{
+    display:flex;align-items:center;min-height:44px;min-width:46px;flex:0 0 auto;
+    margin-inline-end:auto;order:0!important;
+  }
+  html.aj-mobile-ready body>.site-header .nav>a:first-child .signature{
+    width:52px!important;height:35px!important;object-fit:contain;
+  }
+  html.aj-mobile-ready body>.site-header .nav .language{
+    order:1!important;white-space:nowrap;flex:0 0 auto;
+    min-height:42px!important;padding:6px 14px!important;
+    border:1px solid var(--line)!important;border-radius:999px!important;
+    font-size:13px!important;line-height:1.3!important;box-shadow:none!important;
+  }
+  html.aj-mobile-ready body>.site-header .nav .aj-mobile-menu-button{
+    order:3!important;display:inline-flex!important;align-items:center;justify-content:center;
+    min-height:44px;min-width:44px;padding:8px 11px;gap:7px;
+    color:var(--navy);background:var(--wash,#f5f6f8);border:1px solid var(--line);
+    border-radius:999px;font:inherit;font-weight:550;font-size:13px;line-height:1.3;
+    cursor:pointer;white-space:nowrap;flex:0 0 auto;-webkit-tap-highlight-color:transparent;
+  }
+  .aj-mobile-menu-symbol{width:17px;height:17px;position:relative;display:block;flex:0 0 17px}
+  .aj-mobile-menu-symbol::before,.aj-mobile-menu-symbol::after{
+    content:"";position:absolute;inset-inline:1px;height:1.7px;border-radius:2px;
+    background:currentColor;top:5px;transition:transform .2s ease,top .2s ease;
+  }
+  .aj-mobile-menu-symbol::after{top:11px}
+  .aj-mobile-menu-button[aria-expanded=true] .aj-mobile-menu-symbol::before{top:8px;transform:rotate(45deg)}
+  .aj-mobile-menu-button[aria-expanded=true] .aj-mobile-menu-symbol::after{top:8px;transform:rotate(-45deg)}
+  .aj-mobile-menu-button[aria-expanded=true]{color:var(--red)!important}
+  html.aj-mobile-ready body>.site-header .nav .a11y-open{
+    order:2!important;position:static!important;flex:0 0 40px;min-height:40px;box-shadow:none!important;
+    width:40px!important;height:40px!important;margin:0!important;inset:auto!important;
+  }
+  /* Keep the existing accessibility dialog and its close control above the sticky header. */
+  html.aj-mobile-ready body>.a11y-panel{z-index:110!important}
+  html.aj-mobile-ready body>.site-header .nav>nav{
+    display:none!important;position:absolute!important;top:calc(100% + 7px)!important;
+    inset-inline:12px!important;width:auto!important;margin:0!important;
+    max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px - env(safe-area-inset-bottom,0px));
+    flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+    gap:0!important;padding:10px 16px!important;
+    overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+    background:#fff!important;border:1px solid var(--line)!important;border-radius:23px;
+    box-shadow:0 12px 40px #2029381f,0 2px 10px #20293808;z-index:102!important;
+  }
+  html.aj-mobile-ready.aj-mobile-menu-open body>.site-header .nav>nav{
+    display:flex!important;animation:aj-mobile-menu-in .22s cubic-bezier(.2,.65,.3,1) both;
+  }
+  @keyframes aj-mobile-menu-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+  html.aj-mobile-ready body>.site-header .nav>nav>a{
+    display:flex!important;align-items:center;justify-content:space-between;
+    min-height:55px!important;padding:10px 6px!important;
+    color:var(--navy);font-size:19px!important;font-weight:600!important;
+    line-height:1.4;white-space:normal!important;border:0!important;
+    border-block-end:1px solid var(--line)!important;position:relative;
+    text-decoration:none!important;min-width:0;overflow-wrap:anywhere;
+  }
+  html.aj-mobile-ready body>.site-header .nav>nav>a:last-child{border-block-end:0!important}
+  html.aj-mobile-ready body>.site-header .nav>nav>a::after{display:none!important}
+  html.aj-mobile-ready body>.site-header .nav>nav>a.active{color:var(--red)!important}
+  html.aj-mobile-ready body>.site-header .nav>nav>a.aj-mobile-secondary{
+    display:flex!important;font-size:15px!important;font-weight:500!important;min-height:48px!important;
+  }
+  html.aj-mobile-ready body>.site-header .nav>nav>a.aj-mobile-secondary:first-of-type{border-block-start:1px solid var(--line)}
+  @media(max-width:345px){
+    html.aj-mobile-ready body>.site-header .nav.wrap{width:calc(100% - 22px);gap:5px!important}
+    html.aj-mobile-ready body>.site-header .nav .language{padding-inline:10px!important}
+    html.aj-mobile-ready body>.site-header .nav .aj-mobile-menu-button{padding:7px 10px;gap:4px}
+  }
+  html.a11y-enlarged.aj-mobile-ready body>.site-header .nav.wrap{flex-wrap:wrap!important}
+  html.a11y-enlarged.aj-mobile-ready body>.site-header .nav>nav>a{font-size:1.35em!important}
+  html.a11y-enlarged.aj-mobile-ready body>.site-header .nav>nav>a.aj-mobile-secondary{font-size:1.15em!important}
+  html.a11y-contrast.aj-mobile-ready body>.site-header .nav>nav,
+  html.a11y-contrast .aj-mobile-menu-button{background:#fff!important;color:#111!important;border:2px solid #111!important;box-shadow:none!important}
+  html.a11y-contrast.aj-mobile-ready body>.site-header .nav>nav>a{color:#111!important}
+  @media(prefers-reduced-motion:reduce){.aj-mobile-menu-symbol::before,.aj-mobile-menu-symbol::after{transition:none!important}html.aj-mobile-ready.aj-mobile-menu-open body>.site-header .nav>nav{animation:none!important}}
+  html.a11y-motion.aj-mobile-menu-open body>.site-header .nav>nav{animation:none!important}
+  html.a11y-motion .aj-mobile-menu-symbol::before,html.a11y-motion .aj-mobile-menu-symbol::after{transition:none!important}
+
+  /* The mobile portfolio starts with a compact, centered editorial hero. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero{
+    padding-block:36px 26px!important;text-align:center;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-copy{
+    width:100%;max-width:520px;margin-inline:auto;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .eyebrow{
+    font-size:11px!important;margin:0 0 12px;letter-spacing:.1em;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero h1{
+    font-size:clamp(35px,10.5vw,52px)!important;line-height:1.13!important;
+    white-space:normal;overflow-wrap:normal;text-wrap:balance;
+  }
+  html[lang=ar]:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero h1{
+    font-size:clamp(39px,12vw,57px)!important;line-height:1.25!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-rule{
+    width:42px;margin:15px auto;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero h2{
+    font-size:clamp(24px,6.8vw,34px)!important;line-height:1.25!important;margin:0 auto 10px;text-wrap:balance;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .intro{
+    margin:0 auto 21px!important;max-width:37ch;font-size:15px!important;line-height:1.7!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-editorial-actions{
+    width:100%;align-items:center!important;gap:0;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-action-main{
+    width:100%;max-width:440px;display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    align-items:stretch;gap:9px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-action-main>a{
+    display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;
+    padding:10px 12px!important;border-radius:999px!important;font-size:14px!important;line-height:1.3;white-space:normal!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-action-main .under{
+    border:1px solid var(--line);color:var(--navy);background:#fff;text-decoration:none;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-action-lab{
+    width:100%;max-width:440px;margin-top:14px!important;padding:15px 16px!important;
+    display:flex;flex-direction:column;align-items:flex-start!important;text-align:start;gap:6px!important;
+    border:1px solid var(--line);border-radius:20px;background:var(--wash,#f5f6f8);
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-lab-invite{
+    width:auto;border:0!important;background:transparent!important;padding:4px 0!important;min-height:40px!important;
+    color:var(--red)!important;text-decoration:underline;text-underline-offset:4px;justify-content:flex-start;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .hero .hero-lab-description{
+    font-size:14px!important;line-height:1.55!important;margin:0!important;
+  }
+  /* Keep the original hero experiment compact/collapsed on mobile as before.
+     The lab and every existing animation remain unchanged. */
+
+  /* Project gallery with a more pronounced, readable feature-card rhythm. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home :is(#work,#expertise,#experience).section{
+    padding-block:33px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .section-head{
+    margin-block-end:20px!important;gap:7px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .section-head h2{
+    font-size:clamp(27px,7.6vw,36px)!important;line-height:1.24!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .section-head p:not(.eyebrow){
+    font-size:14px;line-height:1.6;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid{
+    gap:16px!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project{
+    padding:20px!important;gap:15px!important;border-radius:24px!important;
+    box-shadow:0 6px 19px #2029380a!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project.project-highlight{
+    border-block-start:3px solid var(--red)!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project h3{
+    font-size:clamp(27px,7.5vw,34px)!important;line-height:1.18!important;margin:8px 0 7px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project p{
+    font-size:15px!important;line-height:1.6!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project .project-visual:not([hidden]){
+    min-height:154px!important;padding:18px 8px 13px!important;
+    border-radius:17px!important;background:#fff!important;
+    border:1px solid var(--line)!important;display:grid;align-content:center;gap:6px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project-visual svg{
+    width:100%!important;max-width:340px!important;height:auto!important;max-height:112px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-grid .project-visual figcaption{
+    font-size:11px!important;line-height:1.4;white-space:normal;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .project-actions a{
+    display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;
+    border:1px solid var(--line)!important;background:#fff;border-radius:999px;
+    padding:7px 15px!important;text-decoration:none!important;font-size:14px;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .contact-v4-links{
+    border:1px solid var(--line);background:#fff;border-radius:19px;padding:0 14px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .portfolio-home .contact-v4-links :is(.contact-social,.contact-email){
+    min-height:55px;padding-block:9px;
+  }
+  .portfolio-home .contact-v4-links .contact-email{border-block-end:0}
+  /* Archive: retain the genuine images, no cropping, one tall editorial card. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page main{
+    padding-block-start:24px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-hero{
+    padding:0 0 18px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-hero h1{
+    font-size:clamp(35px,10vw,46px)!important;line-height:1.2!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-filters-v38{
+    padding:5px!important;border-radius:18px!important;gap:4px!important;
+    display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-filters-v38 button{
+    min-height:44px!important;padding:7px 10px!important;border-radius:13px!important;font-size:13px!important;
+    grid-column:span 2;min-width:0;white-space:normal;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-projects :is(.archive-feature,.archive-entry){
+    border-radius:24px!important;padding:13px 13px 20px!important;gap:16px!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-entry-visual{
+    grid-template-rows:175px minmax(1.6em,auto)!important;border-radius:16px!important;
+    padding:12px!important;gap:6px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-entry-visual:not(:has(figcaption)){
+    grid-template-rows:175px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page :is(.archive-feature-copy,.archive-entry-copy){
+    padding-inline:6px;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page :is(.archive-feature-copy,.archive-entry-copy) .text-link{
+    border:1px solid var(--line)!important;border-radius:999px;padding:8px 14px!important;
+    text-decoration:none!important;background:#fff;min-height:44px;margin-block-start:7px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .archive-page .archive-filters-v38 button:nth-child(n+4){
+    grid-column:span 3;
+  }
+  /* Mobile case reading: concise hero, grouped overview, existing live controls. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page main{
+    padding-block-start:19px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page .case-return-links{
+    gap:8px!important;margin-block-end:18px!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page .case-return-links .back-link{
+    display:inline-flex;align-items:center;padding:8px 11px!important;min-height:39px;
+    border:1px solid var(--line)!important;border-radius:999px;text-decoration:none!important;
+    margin:0!important;font-size:12px!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page .case-quick-overview{
+    padding:16px 17px!important;border:1px solid var(--line)!important;border-radius:21px!important;
+    background:var(--wash,#f5f6f8)!important;margin:0 0 18px!important;
+  }
+  html:not(.a11y-contrast):not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page .case-quick-item+.case-quick-item{
+    border-block-start:1px solid var(--line)!important;padding-block-start:12px!important;
+  }
+  html:not(.a11y-contrast) .case-page .v43-quick-outcome{
+    border-radius:14px!important;
+  }
+  html:not(.a11y-contrast) .case-page .ms-panel{
+    border-radius:21px!important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing) .case-page .case-tools button{
+    min-height:44px!important;
+  }
+  html:not(.a11y-contrast) .cv-page .cv-document-frame{border-radius:19px!important;}
+  /* Retain the actual footer clearance/return-to-top logic. */
+  html:not(.a11y-contrast) footer.ajwan-footer-v46{
+    padding-block-end:calc(12px + env(safe-area-inset-bottom,0px))!important;
+  }
+}

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let lang=(()=>{try{return localStorage.getItem('portfolio-language')==='ar'?'ar':'en'}catch{return 'en'}})(), filter=0, lab=0, skill=0, stage=0, axis=0, weight=50, threshold=70, exp=0;
+let lang=(()=>{try{return localStorage.getItem('portfolio-language')==='ar'?'ar':'en'}catch{return 'en'}})(), filter=0, lab=0, stage=0, axis=0, weight=50, threshold=70, exp=0;
 const tr=(a,b)=>lang==='ar'?b:a;
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,active,i,attr='data-idx')=>'<button class="chip" '+attr+'="'+i+'" aria-pressed="'+active+'">'+safe(text)+'</button>';
@@ -28,7 +28,9 @@ const reviewedSkills = [
  [1,7],               // Flight: relational model and SQL, not ETL
  [4,8]                // Siyaq: Tableau and analysis; no documented cleaning workflow
 ];
-skillProjects.forEach((project,index)=>project.skills=reviewedSkills[index]);
+const reviewProjectUrls=['wheelchair-accessibility.html','urban-pulse.html','mansha.html','bishiri-hr-system.html','safepath.html','garbage-classification.html','student-depression.html','book-a-flight.html','student-habits-performance.html'];
+const reviewIndexFor=project=>reviewProjectUrls.indexOf(project.url);
+skillProjects.forEach(project=>project.skills=reviewedSkills[reviewIndexFor(project)]??project.skills??[]);
 
 const title=p=>tr(p.en,p.ar);
 const names=[['All work','جميع الأعمال'],['AI & ML','الذكاء الاصطناعي'],['Analytics','التحليل'],['Data engineering','هندسة البيانات']];
@@ -117,7 +119,6 @@ document.addEventListener('input',e=>{
  if(result)result.textContent=accepted+' '+tr('messages routed automatically; ','رسائل تُوجَّه تلقائيًا، و')+(scores.length-accepted)+' '+tr('sent for review.','رسائل تُرسل للمراجعة.');
  const fill=panel.querySelector('.lab-confidence-fill');if(fill)fill.style.width=threshold+'%';
 });
-let selectedSkillProject=null;
 const skillEvidence=[
  ["Image analysis, accessibility criteria and a preliminary assessment workflow.","تحليل الصور ومعايير إمكانية الوصول ومسار للتقييم المبدئي."],
  ["Regional indicator preparation, map comparisons and an interactive atlas.","تهيئة المؤشرات الإقليمية والمقارنات المكانية والأطلس التفاعلي."],
@@ -141,49 +142,22 @@ const skillApplied43=[
  {1:['Define linked tables, constraints and retrieval queries','تعريف الجداول المترابطة والقيود واستعلامات الاسترجاع'],7:['Design relational models for flight reservations','تصميم النماذج العلائقية لحجوزات الرحلات']},
  {4:['Build Tableau views of study habits','إنشاء عروض Tableau لعادات الدراسة'],8:['Compare sleep, motivation and study environment with grades','مقارنة النوم والدافعية وبيئة الدراسة بالدرجات']}
 ];
-function renderSkills(){
- const focused=document.activeElement?.matches('.graph-skill')?document.activeElement.dataset.skill:null;
- const focusedProject=document.activeElement?.matches('.graph-project[data-skillproject]')?document.activeElement.dataset.skillproject:null;
- const shown=skillProjects.filter(p=>p.skills.includes(skill));
- const graphNames=[['MUHAYYA','مُهيَّأ'],['Urban Pulse','نبض المدن'],['Mansha','مَنشأ'],['HR System','الموارد البشرية'],['SafePath','مَأْمَن'],['ReVision','أَثَر'],['Student Mental Health','اتّزان'],['Book a Flight','حجز الرحلات'],['Beyond Grades','سِياق']];
- const linkedSkills=selectedSkillProject===null?[skill]:skillProjects[selectedSkillProject].skills;
- const paths=skillProjects.flatMap((p,j)=>linkedSkills.filter(i=>p.skills.includes(i)&&(selectedSkillProject===null||j===selectedSkillProject)).map(i=>{
-  const from=25+i*50,to=25+j*50;
-  return '<path class="graph-line graph-line-active" pathLength="1" d="M0 '+from+' C110 '+from+' 190 '+to+' 300 '+to+'" vector-effect="non-scaling-stroke"/>';
- }));
- const skills='<div class="graph-column graph-left">'+skillNames.map((n,i)=>'<button type="button" data-skill="'+i+'" aria-pressed="'+(linkedSkills.includes(i))+'" class="graph-skill '+(linkedSkills.includes(i)?'graph-active':'')+'"><span dir="auto">'+safe(tr(...n))+'</span><i aria-hidden="true"></i></button>').join('')+'</div>';
- const lines='<svg class="graph-connections" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+paths.join('')+'</svg>';
- const works='<div class="graph-column graph-right">'+skillProjects.map((p,i)=>'<button type="button" data-skillproject="'+i+'" aria-pressed="'+(selectedSkillProject===i)+'" class="graph-project '+((selectedSkillProject===null?p.skills.includes(skill):selectedSkillProject===i)?'graph-active':'')+'"><i aria-hidden="true"></i><span dir="auto">'+safe(tr(...graphNames[i]))+'</span></button>').join('')+'</div>';
- $('#network').innerHTML='<div class="skill-graph" aria-label="'+tr('Connections between skills and nine projects','خريطة العلاقات بين المهارات والمشاريع التسعة')+'">'+skills+lines+works+'</div>';
- $('#skillMatches').textContent=selectedSkillProject===null?tr('Related projects: ','المشاريع المرتبطة: ')+shown.length:title(skillProjects[selectedSkillProject])+': '+linkedSkills.map(i=>tr(...skillNames[i])).join('، ');
- const detail=$('#skillEvidence38');
- if(detail){
-   if(selectedSkillProject!==null){
-     const p=skillProjects[selectedSkillProject];
-     detail.innerHTML='<h3>'+safe(title(p))+'</h3><p>'+safe(tr(...skillEvidence[selectedSkillProject]))+'</p><p class="skill-tags">'+p.skills.map(i=>'<span>'+safe(tr(...skillNames[i]))+'</span>').join('')+'</p><a class="text-link" href="projects/'+p.url+'?v=13">'+tr('View case study','عرض دراسة الحالة')+'</a>';
-   }else{
-     detail.innerHTML='<h3>'+safe(tr(...skillNames[skill]))+'</h3><div class="skill-linked-projects v43-skill-evidence">'+shown.map(p=>'<button type="button" data-skillproject="'+skillProjects.indexOf(p)+'"><span>'+safe(title(p))+'</span><small>'+safe(tr(...(skillApplied43[skillProjects.indexOf(p)][skill]||skillEvidence[skillProjects.indexOf(p)])))+'</small></button>').join('')+'</div>';
-   }
- }
- if(focusedProject!==null)$('#network [data-skillproject="'+focusedProject+'"]')?.focus({preventScroll:true});
- if(focused!==null)$('#network [data-skill="'+focused+'"]')?.focus({preventScroll:true});
- $('#fullSkills').innerHTML=[['Data Engineering','هندسة البيانات','Python · SQL · Relational Database Design · ETL · Data Cleaning','Python · SQL · تصميم قواعد البيانات العلائقية · ETL · تنظيف البيانات'],['ML & Research','تعلّم الآلة والبحث','Machine Learning · Deep Learning · Transfer Learning · Statistical Analysis · Model Evaluation','تعلّم الآلة · التعلّم العميق · التعلّم بالنقل · التحليل الإحصائي · تقييم النماذج'],['Analytics & Visualization','التحليل والتمثيل البصري','Tableau · Power BI · Microsoft Excel · Google Sheets','Tableau · Power BI · Microsoft Excel · Google Sheets'],['Professional skills','المهارات المهنية','Technical Writing · Problem Framing · Data Storytelling · Collaborative Work','الكتابة التقنية · صياغة المشكلات · سرد القصص بالبيانات · العمل الجماعي']].map(s=>'<div><h4>'+tr(s[0],s[1])+'</h4><p>'+tr(s[2],s[3])+'</p></div>').join('')}
+
 const steps=[['Database design','تصميم قواعد البيانات','Designed relational structures for employee, department, attendance, salary, and performance records.','تصميم الهياكل العلائقية لسجلات الموظفين والأقسام والحضور والرواتب والأداء.'],['ETL workflows','مسارات المعالجة','Contributed to extracting, cleaning, transforming, validating, and integrating data.','المساهمة في استخراج البيانات وتنظيفها وتحويلها والتحقق منها ودمجها.'],['Data quality','جودة البيانات','Improved consistency and integrity of operational data.','تحسين اتّساق البيانات التشغيلية وسلامتها.'],['Dashboards','لوحات المعلومات','Contributed to dashboards, performance indicators, and analytical reports.','المساهمة في تطوير لوحات المعلومات ومؤشرات الأداء والتقارير التحليلية.']];
 function renderExp(){$('#expSteps').innerHTML=steps.map((s,i)=>button(tr(s[0],s[1]),exp===i,i,'data-exp')).join('');$('#expDetail').textContent=tr(steps[exp][2],steps[exp][3])}
-function renderAll(){try{localStorage.setItem('portfolio-language',lang)}catch{};document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-en]').forEach(e=>e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en);$('#lang').textContent=lang==='ar'?'English':'العربية';renderScatter();renderWork();renderLab();renderSkills();renderExp()}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let d=b.dataset;if(b.id==='lang'){lang=lang==='en'?'ar':'en';renderAll();refreshProjectObservers()}else if(b.id==='top')window.scrollTo({top:0,behavior:'smooth'});else if(d.filter!==undefined){filter=Number(d.filter);renderWork()}else if(d.project!==undefined){let i=Number(d.project),v=Number(d.view),p=projects[i];$$('[data-project="'+i+'"]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$('#pane-'+i).innerHTML=v?'<ul>'+tr(...p.tech).map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>':'<p>'+tr(...p.desc)+'</p>'}else if(d.lab!==undefined){lab=Number(d.lab);renderLab();$('#lab').scrollIntoView({behavior:'smooth'})}else if(d.labselect!==undefined){lab=Number(d.labselect);renderLab()}else if(d.stage!==undefined){stage=Number(d.stage);renderLab()}else if(d.axis!==undefined){axis=Number(d.axis);renderLab()}else if(d.skillproject!==undefined){selectedSkillProject=Number(d.skillproject);stopAuto('skills');renderSkills();if(!b.closest('#network'))$('#network [data-skillproject="'+selectedSkillProject+'"]')?.focus({preventScroll:true});}else if(d.skill!==undefined){selectedSkillProject=null;skill=Number(d.skill);stopAuto('skills');renderSkills()}else if(d.exp!==undefined){exp=Number(d.exp);renderExp()}});
+function renderAll(){try{localStorage.setItem('portfolio-language',lang)}catch{};document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-en]').forEach(e=>e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en);$('#lang').textContent=lang==='ar'?'English':'العربية';renderScatter();renderWork();renderLab();renderExp()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let d=b.dataset;if(b.id==='lang'){lang=lang==='en'?'ar':'en';renderAll();refreshProjectObservers()}else if(b.id==='top')window.scrollTo({top:0,behavior:'smooth'});else if(d.filter!==undefined){filter=Number(d.filter);renderWork()}else if(d.project!==undefined){let i=Number(d.project),v=Number(d.view),p=projects[i];$$('[data-project="'+i+'"]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$('#pane-'+i).innerHTML=v?'<ul>'+tr(...p.tech).map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>':'<p>'+tr(...p.desc)+'</p>'}else if(d.lab!==undefined){lab=Number(d.lab);renderLab();$('#lab').scrollIntoView({behavior:'smooth'})}else if(d.labselect!==undefined){lab=Number(d.labselect);renderLab()}else if(d.stage!==undefined){stage=Number(d.stage);renderLab()}else if(d.axis!==undefined){axis=Number(d.axis);renderLab()}else if(d.exp!==undefined){exp=Number(d.exp);renderExp()}});
 document.addEventListener('input',e=>{let id=e.target.id;if(id==='noise')renderScatter();});
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(s=>io.observe(s));renderAll();
+renderAll();
 
 // V31: restore the original GitHub one-time demonstrations.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const auto={hero:{done:false,stop:false,visible:false},lab:{done:false,stop:false,visible:false},skills:{done:false,stop:false,visible:false}};
+const auto={hero:{done:false,stop:false,visible:false},lab:{done:false,stop:false,visible:false}};
 const stopAuto=key=>{auto[key].stop=true};
 const motionAllowed=()=>!reduced.matches&&!document.hidden&&!document.documentElement.classList.contains('a11y-motion');
-document.addEventListener('pointerdown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab');if(e.target.closest('#network'))stopAuto('skills')},{passive:true});
-document.addEventListener('keydown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab');if(e.target.closest('#network'))stopAuto('skills')});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab')},{passive:true});
+document.addEventListener('keydown',e=>{if(e.target.closest('#noise'))stopAuto('hero');if(e.target.closest('#labPanel,#labMenu'))stopAuto('lab')});
 document.addEventListener('input',e=>{if(e.target.id==='noise')stopAuto('hero')});
-document.addEventListener('focusin',e=>{if(e.target.closest('#network'))stopAuto('skills')});
 function animateHero(){
  const state=auto.hero;if(state.done||state.stop||!motionAllowed())return;
  state.done=true;let start=null;
@@ -205,22 +179,14 @@ function animateLab(){
   stage=v;renderLab();
  },(i+1)*2800));
 }
-function animateSkills(){
- const state=auto.skills;if(state.done||state.stop||!motionAllowed())return;
- state.done=true;$('#network').classList.add('skill-revealed');
- [2,3,4].forEach((v,i)=>setTimeout(()=>{
-  if(state.stop||!state.visible||!motionAllowed())return;
-  skill=v;renderSkills();
- },(i+1)*3300));
-}
 const watch=new IntersectionObserver(entries=>entries.forEach(e=>{
  const k=e.target.dataset.auto;auto[k].visible=e.isIntersecting;
  if(e.isIntersecting&&motionAllowed()){
   e.target.classList.add('in-view');
-  if(k==='hero')animateHero();else if(k==='lab')animateLab();else animateSkills();
+  if(k==='hero')animateHero();else if(k==='lab')animateLab();
  }
 }),{threshold:.35});
-[['.hero-demo','hero'],['.lab-shell','lab'],['#network','skills']].forEach(([selector,key])=>{
+[['.hero-demo','hero'],['.lab-shell','lab']].forEach(([selector,key])=>{
  const el=$(selector);if(el){el.dataset.auto=key;watch.observe(el)}
 });
 const visuals=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');visuals.unobserve(e.target)}}),{threshold:.16});

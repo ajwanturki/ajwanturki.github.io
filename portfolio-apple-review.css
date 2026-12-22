@@ -1,0 +1,281 @@
+/* AJWAN | Apple-inspired editorial review
+   Geometry, spacing, hierarchy. Existing palette, fonts, DOM, scripts and motion stay intact.
+   The layer is deliberately excluded from print and the existing enhanced-accessibility modes. */
+@media screen {
+  @media (min-width: 981px) {
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) body > .site-header .nav nav {
+      gap: clamp(22px, 2.3vw, 36px);
+    }
+    html:not(.a11y-contrast) body > .site-header .nav .language {
+      border-radius: 999px !important;
+      padding-inline: 17px !important;
+    }
+    /* Preserve the original fixed header and progress bar positioning. */
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero {
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+      gap: clamp(34px, 4vw, 64px);
+      padding-block: clamp(54px, 5.2vw, 82px) clamp(58px, 5.4vw, 88px);
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero-copy {
+      min-width: 0;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero h1 {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    /* The very same working scatterplot, with a complete instrument-like enclosure. */
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero-demo {
+      padding: clamp(22px, 2.25vw, 32px) !important;
+      border: 1px solid var(--line) !important;
+      border-radius: 24px;
+      box-shadow: var(--aj-shadow);
+      min-width: 0;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero .intro {
+      max-width: 50ch;
+      margin-block-end: 26px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero-rule {
+      margin-block: 23px 20px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .hero-action-main .primary {
+      border-radius: 13px;
+    }
+    /* Consistent, generously spaced editorial sections. */
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home :is(#work, #expertise, #experience).section {
+      padding-block: clamp(62px, 5.4vw, 82px);
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .section-head {
+      margin-block-end: 34px;
+      align-items: end;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .section-head p:not(.eyebrow) {
+      max-width: 38ch;
+    }
+  }
+
+  /* Selected projects: preserve animated SVGs, copy, order, and links.
+     Equal text/visual rhythm; larger diagrams rather than new imagery. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid {
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project {
+    padding: clamp(19px, 2.3vw, 32px) !important;
+    gap: 17px !important;
+    border-radius: 24px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project .project-copy {
+    min-width: 0;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project h3 {
+    margin-block: 9px 8px;
+    overflow-wrap: anywhere;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project p {
+    max-width: 54ch;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project .project-visual:not([hidden]) {
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    padding: clamp(16px, 2.1vw, 27px) 12px 15px;
+    min-height: clamp(154px, 15.6vw, 215px);
+    border-radius: 17px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project-visual svg {
+    width: min(100%, 440px);
+    max-height: 145px;
+    height: auto;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project-visual figcaption {
+    margin-block-start: 0;
+    line-height: 1.55;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-actions a {
+    min-height: 44px;
+    text-underline-offset: 4px;
+  }
+
+  /* Other home surfaces: shared geometry only, without altering graph layout,
+     slider, tab, experiment, calendar or expand/collapse mechanics. */
+  html:not(.a11y-contrast) .portfolio-home :is(#experience .experience-grid, .lab-shell, button.booking-card) {
+    border-radius: 24px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .all-projects {
+    margin-block-start: 32px;
+  }
+
+  /* Full project archive: keep the actual project images, uncropped, with their
+     captions aligned. Avoid a differently sized gallery for each project. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-projects {
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-projects :is(.archive-feature, .archive-entry) {
+    padding: clamp(17px, 2.1vw, 27px);
+    gap: 19px;
+    border-radius: 24px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-entry-visual {
+    grid-template-rows: clamp(165px, 14vw, 220px) minmax(2.6em, auto);
+    padding: 14px 12px 9px;
+    border-radius: 17px;
+    gap: 9px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-entry-visual:not(:has(figcaption)) {
+    grid-template-rows: clamp(165px, 14vw, 220px);
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-entry-visual img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page :is(.archive-entry-copy, .archive-feature-copy) h2 {
+    margin-block: 7px 6px;
+    overflow-wrap: anywhere;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page :is(.archive-entry-copy, .archive-feature-copy) .text-link:not([hidden]) {
+    margin-block-start: auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (min-width: 981px) {
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-filters-v38 {
+      max-width: 920px;
+      width: 100%;
+      margin-block: 0 25px;
+    }
+  }
+
+  /* Case stories: bring the existing experiments into view earlier.
+     Do not relocate the DOM, open/close details, or tamper with reading mode. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-hero {
+    padding-block-end: 14px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-return-links {
+    margin-block-end: 8px !important;
+    row-gap: 4px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-hero .case-intro {
+    max-width: min(100%, 72ch);
+    margin-block-end: 12px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-hero .github-project-link:not([hidden]) {
+    min-height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-quick-overview h2 {
+    margin-block-end: 12px !important;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-quick-grid {
+    margin-block: 0;
+    align-items: start;
+  }
+  @media (min-width: 1100px) {
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-quick-grid:has(> .v43-quick-outcome) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-quick-grid:has(> .v43-quick-outcome) > .case-quick-item {
+      padding: 12px 0 !important;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .case-quick-grid > .v43-quick-outcome {
+      grid-column: auto;
+      padding: 12px 14px !important;
+      border-radius: 15px;
+    }
+  }
+  html:not(.a11y-contrast) .case-page :is(.ms-panel, .hr-live-panel) {
+    border-radius: 24px !important;
+  }
+  html:not(.a11y-contrast) .case-page .v43-case-details {
+    border-radius: 18px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .v43-technical-inner .case-copy {
+    max-width: 78ch;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .case-page .project-navigation a {
+    border-radius: 16px;
+    min-height: 70px;
+  }
+
+  /* CV stays the original PDF/preview and original download/fullscreen controls. */
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .cv-page .cv-main {
+    padding-block: 30px 44px;
+  }
+  html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .cv-page .cv-action-row {
+    gap: 13px 20px;
+    margin-block: 16px 20px;
+  }
+  html:not(.a11y-contrast) .cv-page .cv-action-row :is(.button, .cv-fullscreen-btn) {
+    min-height: 44px;
+    border-radius: 12px;
+  }
+  html:not(.a11y-contrast) .cv-page .cv-document-frame {
+    padding: clamp(6px, 1.5vw, 18px);
+    border-radius: 16px;
+  }
+
+  /* Maintain the existing floating-footer clearance algorithm, and include
+     device safe areas. No change to the associated click handlers. */
+  body > .a11y-fab {
+    margin-block-end: env(safe-area-inset-bottom, 0px);
+  }
+  body > .a11y-open {
+    margin-inline-start: env(safe-area-inset-left, 0px);
+  }
+  body > .a11y-top {
+    margin-inline-end: env(safe-area-inset-right, 0px);
+  }
+  html[dir=rtl] body > .a11y-open {
+    margin-inline-start: env(safe-area-inset-right, 0px);
+  }
+  html[dir=rtl] body > .a11y-top {
+    margin-inline-end: env(safe-area-inset-left, 0px);
+  }
+  /* Narrow screens: preserve original nav rows and lab/hero behavior. */
+  @media (max-width: 730px) {
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project {
+      padding: 17px !important;
+      gap: 13px !important;
+      border-radius: 19px !important;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project .project-visual:not([hidden]) {
+      min-height: 142px;
+      padding: 14px 10px 12px;
+      border-radius: 14px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .portfolio-home .project-grid .project-visual svg {
+      max-height: 115px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-projects :is(.archive-feature, .archive-entry) {
+      border-radius: 19px !important;
+      padding: 15px;
+      gap: 14px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-entry-visual {
+      grid-template-rows: 158px auto;
+      border-radius: 13px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .archive-page .archive-entry-visual:not(:has(figcaption)) {
+      grid-template-rows: 158px;
+    }
+    html:not(.a11y-contrast) .case-page :is(.ms-panel, .hr-live-panel) {
+      border-radius: 17px !important;
+    }
+    html:not(.a11y-contrast) .portfolio-home :is(#experience .experience-grid, .lab-shell, button.booking-card) {
+      border-radius: 18px !important;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .cv-page .cv-main {
+      padding-block: 18px 32px;
+    }
+    html:not(.a11y-enlarged):not(.a11y-readable):not(.a11y-spacing):not(.a11y-contrast) .cv-page .cv-action-row {
+      gap: 8px 12px;
+    }
+  }
+}
