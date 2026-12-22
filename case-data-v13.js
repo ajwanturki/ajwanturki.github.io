@@ -1922,12 +1922,9 @@ function enhanceHRDashboard(primary, body, lang) {
     const t=(en,ar)=>lang==="ar"?ar:en;
     primary.hidden=false;
     const originals=[...primary.querySelectorAll("figure"),...body.querySelectorAll(".hr-dashboard-grid figure")];
-    const originalsBox=document.createElement("details");originalsBox.className="hr-originals";
-    const summary=document.createElement("summary");summary.textContent=t("View original dashboard screenshots","عرض الصور الأصلية للوحات المعلومات");
-    const originalGrid=document.createElement("div");originalGrid.className="case-visuals hr-original-grid";
-    originals.forEach(f=>originalGrid.append(f));
+    // Retain the working dashboards, without the separate original-screenshot gallery.
+    originals.forEach(f=>f.remove());
     body.querySelectorAll(".hr-dashboard-grid").forEach(g=>{if(!g.children.length)g.remove();});
-    originalsBox.append(summary,originalGrid);
     const wrapper=document.createElement("section");wrapper.className="hr-live-panel";
     wrapper.innerHTML='<div class="hr-live-header"><div><h2>'+t("Explore the dashboards","استكشف لوحات المعلومات")+'</h2><p>'+t("Interactive reconstruction from the original screenshots. Generated example data; no employee records.","عرض تفاعلي مستند إلى الصور الأصلية. بيانات توضيحية مولّدة دون سجلات موظفين.")+'</p></div></div><div class="evidence-tabs hr-tabs" role="group" aria-label="'+t("Dashboard","لوحة المعلومات")+'"></div><div class="hr-live-content"></div>';
     const tabs=wrapper.querySelector(".hr-tabs"), content=wrapper.querySelector(".hr-live-content");
@@ -1948,7 +1945,7 @@ function enhanceHRDashboard(primary, body, lang) {
       function render(){let offset=0;const stops=d.rows.map((r,i)=>{const start=offset;offset+=r[1]/total*100;return (selected<0||selected===i?r[2]:"#d9dbdf")+" "+start+"% "+offset+"%";}).join(",");const active=d.rows[selected];panel.innerHTML='<h3 class="ms-subtitle">'+d.name+'</h3><div class="hr-kpi-ring"><div class="hr-ring" style="--ring:conic-gradient('+stops+')"><div><strong dir="ltr">'+(active?share(active[1]):total)+'</strong><span>'+(active?active[0]:d.unit)+'</span></div></div></div><div class="hr-bars"><div class="hr-bar-heading"><strong>'+d.name+'</strong><button type="button" class="hr-mode">'+(pct?t("Counts","الأعداد"):t("Percentages","النسب"))+'</button></div>'+d.rows.map((r,i)=>'<button type="button" class="hr-bar-row" data-hr-row="'+i+'" aria-pressed="'+(i===selected)+'"><span>'+r[0]+'</span><strong dir="ltr">'+(pct?share(r[1]):r[1])+'</strong><span class="hr-track"><span style="--w:'+(r[1]/total*100)+'%;--bar:'+r[2]+'"></span></span></button>').join("")+'<p class="hr-hint" aria-live="polite">'+(active?active[0]+" · "+active[1]+" / "+total+" ("+share(active[1])+")":d.note)+'</p></div>';panel.querySelectorAll("[data-hr-row]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.hrRow);selected=i===selected?-1:i;render();panel.querySelector('[data-hr-row="'+i+'"]')?.focus({preventScroll:true});}));panel.querySelector(".hr-mode").addEventListener("click",()=>{pct=!pct;render();panel.querySelector(".hr-mode").focus({preventScroll:true});});}render();resetters.push(()=>{selected=-1;pct=false;render();});
     });
     const reset=document.createElement("button");reset.type="button";reset.className="v42-reset";reset.textContent=t("Reset dashboards","إعادة ضبط اللوحات");reset.addEventListener("click",()=>{resetters.forEach(f=>f());chooseHR(0);});wrapper.querySelector(".hr-live-header").append(reset);chooseHR(0);
-    primary.classList.add("hr-dashboard-primary");primary.replaceChildren(wrapper);body.append(originalsBox);
+    primary.classList.add("hr-dashboard-primary");primary.replaceChildren(wrapper);
 }
 let archiveFilter38=0;
 try{const saved=Number(sessionStorage.getItem("ajwan-archive-filter"));if(Number.isInteger(saved)&&saved>=0&&saved<=4)archiveFilter38=saved;}catch{}
@@ -2244,9 +2241,8 @@ function renderCaseStudy(project, lang) {
     const details=document.createElement("details");details.className="v43-case-details";details.id="case-full-study";
     const summary=document.createElement("summary");const heading=document.createElement("span");heading.className="v43-section-title";heading.textContent=t("Full case study","دراسة الحالة كاملة");const subtitle=document.createElement("span");subtitle.className="v43-section-subtitle";subtitle.textContent=t("Method, tools, contribution and original results","المنهجية والأدوات والمساهمة والنتائج الأصلية");const summaryText=document.createElement("span");summaryText.append(heading,subtitle);summary.append(summaryText);details.append(summary);
     const inner=document.createElement("div");inner.className="v43-technical-inner";inner.append(metadata,nav);
-    const originalEvidence=[...body.children].filter(e=>e.matches(".ms-originals,.hr-originals"));
-    for(const section of [...body.children])if(!originalEvidence.includes(section))inner.append(section);
-    details.append(inner);body.replaceChildren(details,...originalEvidence);
+    for(const section of [...body.children])inner.append(section);
+    details.append(inner);body.replaceChildren(details);
     const takeaways={
       muhayya:["Detection confidence is not accessibility. A useful assessment connects visual evidence to measurable criteria and makes uncertainty explicit.","ثقة الاكتشاف ليست جاهزية. قيمة التقييم في ربط الدليل البصري بمعايير قابلة للقياس، وإظهار ما يحتاج إلى تحقق."],
       urban:["Comparing regional counts is only the beginning. Population, geography and consistent indicator definitions are needed to interpret differences fairly.","مقارنة أعداد المناطق مجرد بداية؛ تفسير الفروق بإنصاف يحتاج إلى السياق السكاني والجغرافي وتعريفات المؤشرات المتوافقة."],

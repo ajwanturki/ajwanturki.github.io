@@ -336,8 +336,9 @@
   window.renderPortfolioMiniSystem=function(page,primary,body,lang){
     const cfg=configs[page];if(!cfg)return;const t=(en,ar)=>lang==="ar"?ar:en;
     const figures=[...primary.querySelectorAll("figure"),...body.querySelectorAll(".case-visuals figure")];const groups=[...new Set(figures.map(f=>f.parentElement))];
-    const original=el("details","ms-originals");original.append(el("summary","",t("View original project evidence","عرض الأدلة الأصلية للمشروع")));const grid=el("div","case-visuals ms-original-grid");figures.forEach(f=>grid.append(f));original.append(grid);groups.forEach(g=>{if(g!==primary&&!g.children.length)g.remove();});
+    // Keep evidence assets in the source; remove the separate evidence gallery from the public page.
+    figures.forEach(f=>f.remove());groups.forEach(g=>{if(g!==primary&&!g.children.length)g.remove();});
     const panel=el("section","ms-panel");const heading=el("div","ms-header");heading.append(el("h2","",t(cfg[2],cfg[3])));const demo=el("div","ms-content");const top=el("div","v42-dashboard-heading"),reset=button(t("Reset dashboard","إعادة ضبط"),()=>{renderDemo();notice.textContent=t("Dashboard reset to the initial view.","عادت اللوحة إلى حالتها الأولية.");});reset.classList.add("v42-reset");reset.removeAttribute("aria-pressed");top.append(heading,reset);const notice=el("p","v42-reset-notice");notice.setAttribute("aria-live","polite");panel.dataset.project=page;panel.append(top,notice,demo);function renderDemo(){demo.replaceChildren();cfg[4](t,demo);groupViews43(t,demo,page);}renderDemo();
-    primary.hidden=false;primary.classList.add("ms-primary");primary.replaceChildren(panel);if(figures.length)body.append(original);
+    primary.hidden=false;primary.classList.add("ms-primary");primary.replaceChildren(panel);
   };
 })();
