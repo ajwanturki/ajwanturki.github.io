@@ -1,4 +1,4 @@
-/* Portfolio audience measurement: official hostname only, opt-in, no advertising. */
+/* Portfolio audience measurement: official hostname only, opt-in via footer privacy control, no automatic prompt, no advertising. */
 (() => {
   "use strict";
   if (location.protocol !== "https:" || location.hostname !== "ajwanturki.github.io") return;
@@ -7,6 +7,7 @@
   const read = () => {try {return localStorage.getItem(KEY)} catch {return null}};
   const save = value => {try {localStorage.setItem(KEY,value)} catch {}};
   let choice = read(), started = false, blocked = false;
+  window["ga-disable-" + ID] = choice !== "accepted";
   const once = new Set();
   const lang = () => document.documentElement.lang === "ar" ? "ar" : "en";
   const copy = (en,ar) => lang() === "ar" ? ar : en;
@@ -70,20 +71,25 @@
     .ajwan-analytics-box{position:fixed;inset-inline:16px;bottom:max(68px,calc(env(safe-area-inset-bottom) + 56px));z-index:1050;max-width:385px;margin-inline:auto;background:#fff;color:#202938;border:1px solid #d7dbe1;border-radius:16px;box-shadow:0 8px 30px #20293818;padding:15px;font-family:inherit;font-size:14px;line-height:1.6;text-align:start}
     .ajwan-analytics-box[hidden]{display:none!important}.ajwan-analytics-box h2{font:inherit!important;font-size:16px!important;font-weight:600!important;margin:0 0 6px!important;color:inherit!important}.ajwan-analytics-box p{font:inherit!important;margin:0 0 12px!important;color:#525c68!important}
     .ajwan-analytics-actions{display:flex;gap:8px}.ajwan-analytics-actions button{flex:1;min-height:44px;padding:8px 12px;border:1px solid #cfd4dc;border-radius:9px;font:inherit;cursor:pointer;background:#fff;color:#202938!important}
-    .ajwan-analytics-actions button:first-child{background:#202938;color:white!important;border-color:#202938}.ajwan-analytics-box a{color:inherit;text-decoration:underline}.ajwan-analytics-setting{display:inline-block;margin:8px 0;background:transparent;border:0;color:inherit;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline;min-height:44px}
+    .ajwan-analytics-actions button:first-child{background:#202938;color:white!important;border-color:#202938}.ajwan-analytics-box a{color:inherit;text-decoration:underline}.ajwan-analytics-setting{display:inline-block;margin:0;background:transparent;border:0;color:inherit;cursor:pointer;font:inherit;font-size:12px;text-decoration:underline;min-height:44px;white-space:nowrap}
+    .ajwan-analytics-close{display:block;margin:10px 0 0 auto;background:transparent;border:0;color:#525c68!important;cursor:pointer;min-height:44px;font:inherit;text-decoration:underline}
     @media(min-width:750px){.ajwan-analytics-box{inset-inline-start:24px;inset-inline-end:auto;margin:0;width:385px;bottom:24px}}
     `;
     document.head.append(style);
-    const box=document.createElement("section");box.className="ajwan-analytics-box";box.dataset.analyticsUi="";box.setAttribute("role","region");box.setAttribute("aria-labelledby","ajwan-analytics-title");box.hidden=choice==="accepted"||choice==="declined";
+    const box=document.createElement("section");box.className="ajwan-analytics-box";box.dataset.analyticsUi="";box.setAttribute("role","region");box.setAttribute("aria-labelledby","ajwan-analytics-title");box.id="ajwan-analytics-privacy";box.hidden=true;
     const h=document.createElement("h2");h.id="ajwan-analytics-title";
     const p=document.createElement("p"), info=document.createElement("a");info.href="https://policies.google.com/privacy";info.target="_blank";info.rel="noopener noreferrer";
     const actions=document.createElement("div");actions.className="ajwan-analytics-actions";
     const accept=document.createElement("button"), decline=document.createElement("button");accept.type=decline.type="button";actions.append(accept,decline);box.append(h,p,actions);document.body.append(box);
-    const link=document.createElement("button");link.type="button";link.className="ajwan-analytics-setting";link.dataset.analyticsUi="";(document.querySelector("footer")||document.body).append(link);link.addEventListener("click",()=>{box.hidden=false;accept.focus()});
-    const labels=()=>{h.textContent=copy("Optional analytics","تحليلات اختيارية");p.textContent=copy("Help improve this portfolio by allowing Google Analytics to measure visits and interactions. No advertising; you can change your choice anytime. ","ساعدني في تحسين الموقع بالسماح لخدمة Google Analytics بقياس الزيارات والتفاعل. دون إعلانات، ويمكنك تغيير اختيارك في أي وقت. ");info.textContent=copy("Google privacy","خصوصية Google");p.append(info);accept.textContent=copy("Allow analytics","السماح");decline.textContent=copy("Decline","رفض");link.textContent=copy("Analytics preferences","تفضيلات التحليلات");};
+    const link=document.createElement("button");link.type="button";link.className="ajwan-analytics-setting";link.dataset.analyticsUi="";link.setAttribute("aria-controls",box.id);link.setAttribute("aria-expanded","false");(document.querySelector("footer")||document.body).append(link);
+    const setOpen=open=>{box.hidden=!open;link.setAttribute("aria-expanded",String(open));};
+    link.addEventListener("click",()=>{setOpen(box.hidden);if(!box.hidden)accept.focus()});
+    const close=document.createElement("button");close.type="button";close.className="ajwan-analytics-close";box.append(close);close.addEventListener("click",()=>{setOpen(false);link.focus()});
+    box.addEventListener("keydown",e=>{if(e.key==="Escape"){setOpen(false);link.focus()}});
+    const labels=()=>{h.textContent=copy("Optional analytics","تحليلات اختيارية");p.textContent=copy("Help improve this portfolio by allowing Google Analytics to measure visits and interactions. No advertising; you can change your choice anytime. ","ساعدني في تحسين الموقع بالسماح لخدمة Google Analytics بقياس الزيارات والتفاعل. دون إعلانات، ويمكنك تغيير اختيارك في أي وقت. ");info.textContent=copy("Google privacy","خصوصية Google");p.append(info);accept.textContent=copy("Allow analytics","السماح");decline.textContent=copy("Decline","رفض");link.textContent=copy("Privacy","الخصوصية");close.textContent=copy("Close","إغلاق");};
     labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-    accept.addEventListener("click",()=>{choice="accepted";blocked=false;save(choice);box.hidden=true;start()});
-    decline.addEventListener("click",()=>{const reload=started;choice="declined";save(choice);blocked=true;window["ga-disable-"+ID]=true;clearCookies();box.hidden=true;if(reload)location.reload()});
+    accept.addEventListener("click",()=>{choice="accepted";blocked=false;save(choice);setOpen(false);link.focus();start()});
+    decline.addEventListener("click",()=>{const reload=started;choice="declined";save(choice);blocked=true;window["ga-disable-"+ID]=true;clearCookies();setOpen(false);link.focus();if(reload)location.reload()});
     if(choice==="accepted")start();
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
