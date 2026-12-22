@@ -1757,14 +1757,59 @@ function localizeDisplayNumbers(value, lang) {
     if (lang === "ar") return value.replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[Number(d)]).replace(/([٠-٩])\.(?=[٠-٩])/g, "$1٫").replace(/([٠-٩]),(?=[٠-٩])/g, "$1٬").replace(/([٠-٩])%/g, "$1٪");
     return value.replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/٫/g, ".").replace(/٬/g, ",").replace(/٪/g, "%");
 }
-function localizeVisibleNumbers(lang) {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-        const node = walker.currentNode;
-        if (node.parentElement.closest('script,style,code,pre,.contact-value,[href^="mailto:"],[href^="tel:"],.language-switch')) continue;
-        const localized = localizeDisplayNumbers(node.nodeValue, lang);
-        if (localized !== node.nodeValue) node.nodeValue = localized;
+const numericDisplayExclusions = 'script,style,code,pre,.contact-value,[href^="mailto:"],[href^="tel:"],.language-switch,[contenteditable]:not([contenteditable="false"]),textarea';
+function localizeNumberText(node, lang) {
+    if (!node.parentElement || node.parentElement.closest(numericDisplayExclusions)) return;
+    const original = node.nodeValue;
+    const localized = localizeDisplayNumbers(original, lang);
+    if (localized !== original) node.nodeValue = localized;
+}
+function localizeVisibleNumbers(lang, root = document.body) {
+    if (root.nodeType === Node.TEXT_NODE) {
+        localizeNumberText(root, lang);
+        return;
     }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) localizeNumberText(walker.currentNode, lang);
+}
+// Dashboard controls replace DOM nodes after the initial language render.
+// Localize only inserted/updated display text and descriptive labels, before
+// the next paint. Preserve inputs, IDs, option values and calculation data.
+function keepDashboardNumbersLocalized() {
+    const main = document.querySelector("main");
+    if (!main || !caseStudies[document.body.dataset.page]) return;
+    const descriptive = ["aria-label", "title"];
+    function localizeLabels(element, lang) {
+        if (element.closest(numericDisplayExclusions)) return;
+        for (const attr of descriptive) {
+            const original = element.getAttribute(attr);
+            if (original === null) continue;
+            const localized = localizeDisplayNumbers(original, lang);
+            if (localized !== original) element.setAttribute(attr, localized);
+        }
+    }
+    function localizeSubtree(node, lang) {
+        if (!main.contains(node)) return;
+        localizeVisibleNumbers(lang, node);
+        if (node.nodeType === Node.ELEMENT_NODE) {
+            localizeLabels(node, lang);
+            node.querySelectorAll("[aria-label],[title]").forEach(element => localizeLabels(element, lang));
+        }
+    }
+    localizeSubtree(main, currentLanguage());
+    const observer = new MutationObserver(records => {
+        const lang = currentLanguage();
+        for (const record of records) {
+            if (record.type === "attributes") {
+                if (main.contains(record.target)) localizeLabels(record.target, lang);
+            } else if (record.type === "characterData") {
+                if (main.contains(record.target)) localizeNumberText(record.target, lang);
+            } else {
+                record.addedNodes.forEach(node => localizeSubtree(node, lang));
+            }
+        }
+    });
+    observer.observe(main, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:descriptive });
 }
 
 function setLanguage(language) {
@@ -2776,4 +2821,5 @@ document.addEventListener("DOMContentLoaded", () => {
     setLanguage(currentLanguage());
     if (page && caseStudies[page]) initializeCaseTools(page);
     localizeVisibleNumbers(currentLanguage());
+    keepDashboardNumbersLocalized();
 });
