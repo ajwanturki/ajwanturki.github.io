@@ -1,7 +1,7 @@
 /* Cloudflare Web Analytics — published hostname only; no Google Analytics. */
 (() => {
   "use strict";
-  if (location.protocol !== "https:" || location.hostname !== "ajwanturki.github.io") return;
+  const published = location.protocol === "https:" && location.hostname === "ajwanturki.github.io";
   const legacy = "ajwan-analytics-consent-v1";
   const pref = "ajwan-cloudflare-optout-v1";
   function optedOut() {
@@ -11,11 +11,11 @@
     } catch { return false; }
   }
   // Remove cookies left by this site's old Google Analytics integration.
-  for (const name of ["_ga","_ga_83YQQF754Y"]) {
+  if (published) for (const name of ["_ga","_ga_83YQQF754Y"]) {
     document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax; Secure";
     document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname + "; SameSite=Lax; Secure";
   }
-  if (!optedOut()) {
+  if (published && !optedOut()) {
     const beacon = document.createElement("script");
     beacon.type = "module";
     beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
@@ -25,11 +25,11 @@
   function footer() {
     const target = document.querySelector("footer");
     if (!target || target.querySelector("[data-analytics-privacy]")) return;
+    target.classList.add("ajwan-footer-v46");
     const link = document.createElement("a");
     link.href = "/analytics-privacy.html";
     link.setAttribute("data-analytics-privacy","");
     link.className = "text-btn";
-    link.style.cssText = "font:inherit;font-size:12px;color:inherit;text-decoration:underline;white-space:nowrap";
     const labels = () => { link.textContent = document.documentElement.lang === "ar" ? "الخصوصية" : "Privacy"; };
     labels();
     target.append(link);
