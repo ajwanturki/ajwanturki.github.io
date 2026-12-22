@@ -1,0 +1,90 @@
+/* V36 — native modern English, geometric Arabic headings and soft readable Arabic text.
+   No motion, JavaScript, content, colors or layout behavior changes. */
+@font-face{
+  font-family:"Ajwan Noto Sans Arabic";
+  src:url("fonts/NotoSansArabic-Regular.woff") format("woff");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Ajwan Noto Sans Arabic";
+  src:url("fonts/NotoSansArabic-Bold.woff") format("woff");
+  font-weight:600 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Ajwan Noto Kufi Arabic";
+  src:url("fonts/NotoKufiArabic-Bold.woff") format("woff");
+  font-weight:600 900;font-style:normal;font-display:swap;
+}
+:root{
+  --aj-system:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Arial,sans-serif;
+  --aj-ar-system:"Ajwan Noto Sans Arabic",-apple-system,BlinkMacSystemFont,system-ui,Tahoma,Arial,sans-serif;
+  --aj-ar-display:"Ajwan Noto Kufi Arabic",var(--aj-ar-system);
+}
+@media screen{
+  html[lang="en"]{
+    --serif:var(--aj-system);
+    --sans:var(--aj-system);
+  }
+  html[lang="en"]:not(.a11y-readable) body,
+  html[lang="en"]:not(.a11y-readable) body :where(*:not(code,pre,kbd,samp,#sqlCode,pre *,code *,#sqlCode *)){
+    font-family:var(--aj-system)!important;
+  }
+  /* The language switch itself should use the Arabic font in English view. */
+  html[lang="en"]:not(.a11y-readable) #lang{font-family:var(--aj-ar-system)!important}
+  html[lang="en"]:not(.a11y-readable) body :is(h1,h2,h3,h4,h5,h6){
+    font-family:var(--aj-system)!important;
+    font-weight:650;
+    letter-spacing:-.035em;
+  }
+  html[lang="en"] .hero h1{
+    font-size:clamp(45px,5.7vw,85px);font-weight:720;
+    letter-spacing:-.052em;line-height:1.08;white-space:normal;
+  }
+  html[lang="en"] :is(.hero h2,.section-head h2,.contact h2){
+    font-weight:680;letter-spacing:-.039em;line-height:1.13;
+  }
+  html[lang="en"] .portfolio-home .project-grid .project h3,
+  html[lang="en"] .portfolio-home .exp-content h3,
+  html[lang="en"] .portfolio-home .credentials h3{
+    font-weight:650;letter-spacing:-.032em;line-height:1.22;
+  }
+  html[lang="en"] .case-page :is(.case-hero h1,.case-section h2,.case-quick-overview h2),
+  html[lang="en"] .archive-page :is(.archive-hero h1,.archive-projects h2){
+    font-weight:680;letter-spacing:-.038em;line-height:1.17;
+  }
+
+  html[lang="ar"]:not(.a11y-readable) body,
+  html[lang="ar"]:not(.a11y-readable) body :where(*:not(code,pre,kbd,samp,#sqlCode,pre *,code *,#sqlCode *)){
+    font-family:var(--aj-ar-system)!important;
+    letter-spacing:0!important;
+  }
+  html[lang="ar"]:not(.a11y-readable) body :is(h1,h2,h3,h4,h5,h6,.project-navigation-title){
+    font-family:var(--aj-ar-display)!important;
+    font-weight:700!important;letter-spacing:0!important;line-height:1.48!important;
+  }
+  html[lang="ar"]:not(.a11y-readable) .booking-card .booking-copy strong{
+    font-family:var(--aj-ar-system)!important;
+  }
+  html[lang="ar"] .hero h1{
+    font-size:clamp(44px,5.8vw,82px)!important;
+    white-space:normal;overflow-wrap:normal;
+  }
+  html[lang="ar"] .hero h2{font-size:clamp(24px,2.8vw,38px)}
+  html[lang="ar"] :is(.section-head h2,.contact h2){font-size:clamp(29px,3.5vw,45px)}
+  html[lang="ar"] .portfolio-home .project-grid .project h3{font-size:clamp(23px,2.5vw,33px)}
+  html[lang="ar"] :is(.hero-demo h3,.lab-panel h3,.exp-content h3,.credentials h3){font-size:clamp(21px,2.4vw,30px)}
+  html[lang="ar"] :is(.case-section h2,.case-quick-overview h2){font-size:clamp(21px,2.4vw,30px)}
+  html[lang="ar"] :is(.case-hero h1,.archive-hero h1,.cv-heading h1){font-size:clamp(34px,5.3vw,64px)}
+  html[lang="ar"]:not(.a11y-readable) :is(#sqlCode,pre,code,pre *,code *){font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+  html[lang="en"]:not(.a11y-readable) :is(#sqlCode,pre,code,pre *,code *){font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+  @media(max-width:730px){
+    html[lang="en"] .hero h1{font-size:clamp(39px,10.7vw,64px);line-height:1.1}
+    html[lang="en"] .section-head h2{font-size:clamp(29px,8vw,42px)}
+    html[lang="en"] .contact h2{font-size:clamp(33px,9vw,46px)}
+    html[lang="ar"] .hero h1{font-size:clamp(34px,10vw,56px)!important}
+    html[lang="ar"] :is(.section-head h2,.contact h2){font-size:clamp(25px,7vw,36px)}
+    html[lang="ar"] .hero h2{font-size:clamp(22px,6vw,31px)}
+    html[lang="ar"] .nav nav a{font-size:clamp(11px,3.1vw,14px)}
+    html[lang="ar"] .portfolio-home .project-grid .project h3{font-size:clamp(22px,6.5vw,30px)}
+  }
+}

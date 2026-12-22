@@ -1,0 +1,115 @@
+
+/* AJWAN — V34 editorial surface refinement.
+   Intentionally no animation, transition, transform, scroll or JS changes. */
+:root{
+  --aj-surface:#f5f5f7;
+  --aj-surface-light:#fafafb;
+  --aj-edge:#e5e5e9;
+  --aj-shadow:0 2px 5px rgba(29,39,53,.025),0 8px 24px rgba(29,39,53,.04);
+  --aj-card-radius:20px;
+  --aj-control-radius:9px;
+}
+@media screen {
+  /* Soft, restrained glass only on the navigation and accessibility surfaces. */
+  html:not(.a11y-contrast) body > .site-header{
+    background:rgba(255,255,255,.86)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+    backdrop-filter:blur(18px) saturate(145%)!important;
+    border-bottom-color:rgba(29,39,53,.10);
+  }
+  html:not(.a11y-contrast) body > .site-header .nav{background:transparent!important}
+  html:not(.a11y-contrast) body .nav .language{
+    background:rgba(255,255,255,.76)!important;
+    border-color:var(--aj-edge)!important;
+    box-shadow:0 1px 4px rgba(29,39,53,.04);
+  }
+
+  /* Editorial project cards; retain the illustrations and the reveal sequence. */
+  html:not(.a11y-contrast) .portfolio-home .project-grid .project,
+  html:not(.a11y-contrast) .portfolio-home .project-grid .project:not(.featured){
+    background:linear-gradient(148deg,#fafafb 0%,var(--aj-surface) 76%)!important;
+    border:1px solid var(--aj-edge)!important;
+    border-radius:var(--aj-card-radius)!important;
+    box-shadow:var(--aj-shadow);
+  }
+  html:not(.a11y-contrast) .portfolio-home .project-grid .project:hover{
+    border-color:#c9c9d0!important;
+    box-shadow:0 4px 10px rgba(29,39,53,.035),0 12px 32px rgba(29,39,53,.065);
+  }
+  html:not(.a11y-contrast) .portfolio-home .project-grid .project .project-visual{
+    background:rgba(255,255,255,.52);
+    border:1px solid rgba(29,39,53,.055);
+    border-radius:13px;
+    padding:16px 12px 13px;
+  }
+  .portfolio-home .project-grid .project-visual figcaption{font-size:12px}
+  .portfolio-home .project-grid .project-actions a{
+    display:inline-flex;align-items:center;gap:10px;
+    min-height:36px;
+  }
+  .portfolio-home .project-grid .project-actions a::after{
+    content:"↗";font-family:Arial,sans-serif!important;
+    width:25px;height:25px;display:inline-grid;place-items:center;
+    background:var(--navy);color:white;border-radius:50%;font-size:13px;
+    flex:none;
+  }
+  html[dir=rtl] .portfolio-home .project-grid .project-actions a::after{content:"↖"}
+  .portfolio-home .hero-action-main .primary{border-radius:var(--aj-control-radius)}
+  html:not(.a11y-contrast) .portfolio-home .signal-insight,
+  html:not(.a11y-contrast) .portfolio-home #labPanel .result{
+    border-radius:var(--aj-control-radius);
+  }
+  /* Do not override the slider appearance, fill or thumb logic. */
+
+  /* Preserve all nine skills, node positions and connection animations. */
+  html:not(.a11y-contrast) .portfolio-home .graph-skill:not(.graph-active),
+  html:not(.a11y-contrast) .portfolio-home .graph-project:not(.graph-active){color:#535e6c}
+  .portfolio-home .graph-skill:focus-visible,
+  .portfolio-home .graph-project:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+
+  html:not(.a11y-contrast) .portfolio-home #experience .experience-grid{
+    border-radius:var(--aj-card-radius);
+    background:linear-gradient(145deg,#fafafb,var(--aj-surface));
+    border:1px solid var(--aj-edge);box-shadow:var(--aj-shadow);
+  }
+
+  /* The lab remains collapsed on arrival; only its open presentation changes. */
+  html:not(.a11y-contrast) .portfolio-home .lab-shell{
+    border-radius:var(--aj-card-radius);border-color:var(--aj-edge);
+    box-shadow:var(--aj-shadow);
+  }
+  html:not(.a11y-contrast) .portfolio-home .lab-menu button.active{background:#f7eff1}
+  html:not(.a11y-contrast) .portfolio-home .lab-scenario{border-radius:12px}
+  .portfolio-home #labPanel .lab-choices .chip{border-radius:var(--aj-control-radius)}
+  .portfolio-home #labPanel .lab-table-wrap{border-radius:10px}
+  .portfolio-home button.booking-card{border-radius:var(--aj-card-radius)}
+  html:not(.a11y-contrast) body .a11y-panel{
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+  /* Calendar provider's embedded UI is intentionally untouched. */
+
+  /* Cases / archive: consistent surface, with original content and layout. */
+  html:not(.a11y-contrast) .case-page .case-meta,
+  html:not(.a11y-contrast) .archive-page .archive-projects .archive-feature,
+  html:not(.a11y-contrast) .archive-page .archive-projects .archive-entry{
+    border-radius:var(--aj-card-radius);border-color:var(--aj-edge);
+    background:linear-gradient(145deg,#fafafb,var(--aj-surface));
+    box-shadow:var(--aj-shadow);
+  }
+  .archive-page .archive-entry-visual{border-radius:12px}
+  .case-page .case-visuals figure{border-radius:12px}
+  .case-page .case-visuals figure img{border-radius:8px}
+  .case-page .case-tools button{border-radius:6px}
+  .case-page .case-section-nav a:focus-visible,
+  .case-page .case-tools button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .case-page .project-navigation a{border-radius:12px}
+
+  @media(max-width:730px){
+    :root{--aj-card-radius:17px}
+    .portfolio-home .project-grid .project .project-visual{padding:12px 9px}
+    .portfolio-home .project-grid .project-actions a{min-height:44px}
+    .portfolio-home .project-grid .project-visual figcaption{font-size:12px}
+  }
+}

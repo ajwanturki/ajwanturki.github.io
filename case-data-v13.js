@@ -123,6 +123,7 @@ const commonTranslations = {
         "archive.intro": "Each of these projects began with a question and took shape through research and experimentation. This collection presents part of my work across data engineering, analytics, machine learning, databases, and intelligent systems, together with the knowledge gained along the way.",
         "archive.projectType": "Graduation project",
         "archive.image.muhayya.caption": "MUHAYYA project identity.",
+        "archive.image.muhayya.alt": "MUHAYYA project logo",
         "archive.view": "View Project",
         "case.back": "Browse all projects",
         "case.muhayyaDemo": "Live Demo",
@@ -308,7 +309,8 @@ const commonTranslations = {
         "archive.heading": "جميع أعمالي",
         "archive.intro": "لكلّ عملٍ من هذه الأعمال سؤالٌ انطلق منه، وفكرةٌ تشكّلت بالبحث والتجربة. وهنا أستعرض جانبًا من مسيرتي في هندسة البيانات وتحليلها، وتعلّم الآلة، وقواعد البيانات، والأنظمة الذكيّة، وما اكتسبته من معرفةٍ في أثناء العمل عليها.",
         "archive.projectType": "مشروع التخرّج",
-        "archive.image.muhayya.caption": "الهوية البصرية لمشروع مُهيّأ.",
+        "archive.image.muhayya.caption": "الهوية البصرية لمُهيّأ.",
+        "archive.image.muhayya.alt": "شعار مشروع مُهيّأ",
         "archive.view": "تفاصيل المشروع",
         "case.back": "تصفّح جميع الأعمال",
         "case.muhayyaDemo": "جرّب مُهيَّأ",
@@ -419,13 +421,14 @@ const enhancementTranslations = {
         "404.projects": "All Projects",
         "archive.image.bishiri.alt": "Main HR dashboard preview using generated example data",
         "archive.image.bishiri.caption": "A unified dashboard preview for workforce indicators, shown with generated example data.",
-        "archive.image.safepath.alt": "SafePath use-case diagram showing sensor, phone, and user actors",
+        "archive.image.safepath.alt": "SAFEPATH project identity",
         "archive.image.safepath.caption": "The system design maps proposed interactions between sensor, phone, and user actors.",
-        "archive.image.garbage.alt": "Bar chart showing the image distribution across 12 material categories",
+        "archive.image.garbage.alt": "ATHAR project identity",
         "archive.image.garbage.caption": "The dataset figure shows uneven representation across the 12 material categories, with clothes most represented.",
-        "archive.image.depression.alt": "ROC curves with AUC values for three student-dataset classification models",
+        "archive.image.depression.alt": "ETTIZAN project identity",
         "archive.image.depression.caption": "The displayed ROC curves report AUC values of 0.58, 0.55, and 0.55 for the compared models.",
-        "archive.image.flight.alt": "Relational schema connecting employee, flight, airline, customer, booking, and reservation records",
+        "archive.image.flight.alt": "BOOK A FLIGHT project identity",
+        "archive.image.habits.alt": "Beyond Grades project identity",
         "archive.image.habits.caption": "Average exam scores by study environment.",
         "archive.image.flight.caption": "The schema shows the relationships between the database's main flight-reservation records."
     },
@@ -474,13 +477,14 @@ const enhancementTranslations = {
         "404.projects": "جميع أعمالي",
         "archive.image.bishiri.alt": "معاينة لوحة الموارد البشريّة ببياناتٍ تجريبيّة",
         "archive.image.bishiri.caption": "معاينة لوحة موحّدة لمؤشّرات القوى العاملة، معروضة ببياناتٍ تجريبيّة.",
-        "archive.image.safepath.alt": "مخطّط حالات استخدام يبيّن المستشعر والهاتف والمستخدم",
+        "archive.image.safepath.alt": "هوية مشروع مأمن",
         "archive.image.safepath.caption": "يوضّح تصميم النظام التفاعلات المقترحة بين المستشعر والهاتف والمستخدم.",
-        "archive.image.garbage.alt": "مخطّط أعمدة يبيّن توزيع الصور على اثنتي عشرة فئة من المواد",
+        "archive.image.garbage.alt": "هوية مشروع أثر",
         "archive.image.garbage.caption": "يوضّح الشكل تفاوت تمثيل فئات المواد الاثنتي عشرة، مع ظهور فئة الملابس بأكبر تمثيل.",
-        "archive.image.depression.alt": "منحنيات ROC وقيم AUC لثلاثة نماذج تصنيف لبيانات الطلبة",
+        "archive.image.depression.alt": "هوية مشروع اتزان",
         "archive.image.depression.caption": "تورد منحنيات ROC المعروضة قيم AUC تبلغ 0.58 و0.55 و0.55 للنماذج المقارنة.",
-        "archive.image.flight.alt": "مخطّط للعلاقات بين الجداول يربط سجلات الموظّفين والرحلات وشركات الطيران والعملاء والحجوزات",
+        "archive.image.flight.alt": "هوية مشروع حجز الطيران",
+        "archive.image.habits.alt": "هوية مشروع سياق",
         "archive.image.habits.caption": "متوسّط درجات الاختبار بحسب بيئة الدراسة.",
         "archive.image.flight.caption": "يوضّح المخطّط العلاقات بين السجلات الرئيسة لقاعدة بيانات حجوزات الرحلات."
     }
@@ -1567,9 +1571,136 @@ for(const project of Object.values(caseStudies)){
     project.sections.ar=project.sections.ar.map(section=>section.map(paragraph=>arabicTerms.reduce((text,[pattern,translation])=>text.replace(pattern,translation),paragraph)));
 }
 
+const quickOverviewV35 = {
+  "muhayya": {
+    "en": [
+      "Facility managers need a structured way to identify wheelchair-accessibility gaps before a full inspection.",
+      "I contributed to the research direction, assessment framework and bilingual platform; the approach links image evidence to Saudi accessibility criteria.",
+      "A preliminary assessment workflow and platform are in development. Images alone cannot certify a facility."
+    ],
+    "ar": [
+      "تسهيل رصد جوانب القصور في تهيئة المنشآت لمستخدمي الكراسي المتحركة قبل الفحص الميداني الشامل.",
+      "ساهمت في تحديد اتجاه البحث وإطار التقييم والمنصة ثنائية اللغة. يربط النهج أدلة الصور بمعايير إمكانية الوصول السعودية.",
+      "مسار ومنصة للتقييم المبدئي قيد التطوير؛ لا تكفي الصور وحدها لمنح اعتماد للمنشأة."
+    ]
+  },
+  "urban": {
+    "en": [
+      "Saudi regional indicators are spread across sources, geographic units and reporting periods.",
+      "I prepared and harmonized data, designed maps and comparisons, and built a bilingual interactive atlas with React, TypeScript and Three.js.",
+      "A published atlas lets readers examine national and regional indicators. Its comparisons are descriptive, not causal or official assessments."
+    ],
+    "ar": [
+      "تتوزع مؤشرات المناطق السعودية بين مصادر ووحدات جغرافية وفترات زمنية مختلفة.",
+      "هيأت البيانات ووحدت تسميات المناطق عند الحاجة، وصممت الخرائط والمقارنات وبنيت أطلسًا تفاعليًا ثنائي اللغة.",
+      "أطلس منشور لاستكشاف المؤشرات الوطنية والإقليمية، بمقارنات وصفية لا تثبت السببية ولا تمثل تقييمات رسمية."
+    ]
+  },
+  "mansha": {
+    "en": [
+      "Product records often lack manufacturing-origin and ingredient information; a barcode prefix is not proof of origin.",
+      "I built the data pipeline, completeness audit, OCR experiments and evidence-aware extraction rules, alongside the bilingual interface.",
+      "A published catalogue of 17,849 Saudi-tagged records. An OCR pilot covered 100 labels; its outputs remain review candidates, not verified facts."
+    ],
+    "ar": [
+      "تفتقر كثير من سجلات المنتجات إلى معلومات بلد التصنيع والمكونات، ولا تثبت بادئة الباركود بلد المنشأ.",
+      "بنيت مسار البيانات وتدقيق اكتمالها وتجارب OCR وقواعد الاستخراج القائمة على الأدلة، إلى جانب الواجهة ثنائية اللغة.",
+      "دليل منشور يضم ١٧٬٨٤٩ سجلًا موسومًا بالسعودية، وتجربة OCR على ١٠٠ ملصق؛ نتائجها مرشحة للمراجعة وليست حقائق مؤكدة."
+    ]
+  },
+  "bishiri": {
+    "en": [
+      "Fragmented HR records make it harder to retrieve, connect and compare employee information.",
+      "During cooperative training I worked on relational database design, ETL, consistency checks and analytical dashboards.",
+      "A connected HR data-management workflow with attendance and performance views. Portfolio examples use generated data to protect employee privacy."
+    ],
+    "ar": [
+      "تشتت سجلات الموارد البشرية يصعّب استرجاع المعلومات وربطها ومقارنتها.",
+      "خلال التدريب التعاوني عملت على تصميم قاعدة البيانات العلائقية ومسارات ETL وفحص الاتساق ولوحات التحليل.",
+      "منظومة مترابطة لإدارة بيانات الموارد البشرية وعرض الحضور والأداء. أمثلة البورتفوليو تستخدم بيانات مولّدة لحماية الخصوصية."
+    ]
+  },
+  "safepath": {
+    "en": [
+      "Emergency information must be accessible to people with visual and hearing disabilities.",
+      "The design explores sensors, Bluetooth communication, multimodal alerts and accessible evacuation guidance, documented in UML models.",
+      "A structured system design and requirements; the proposed features are not evidence of a deployed or validated emergency system."
+    ],
+    "ar": [
+      "يجب أن تكون معلومات الطوارئ متاحة للأشخاص ذوي الإعاقة السمعية والبصرية.",
+      "استكشف التصميم المستشعرات والبلوتوث والتنبيهات متعددة الوسائط وإرشادات الإخلاء الميسرة، ووثّقها بمخططات UML.",
+      "تصميم تقني ومتطلبات للنظام، وليست دليلًا على نظام طوارئ منشور أو مثبت الفاعلية."
+    ]
+  },
+  "garbage": {
+    "en": [
+      "Distinguishing material categories in images is challenging, especially with an imbalanced dataset.",
+      "I worked on image preparation, CNNs, transfer learning with ResNet18 and model evaluation using 15,561 images across 12 categories.",
+      "The reported validation accuracy is 93.4%; it is not a test-set score or a guarantee of real-world performance."
+    ],
+    "ar": [
+      "يمثل التمييز بين فئات المواد في الصور تحديًا، خصوصًا مع تفاوت توزيع البيانات بين الفئات.",
+      "عملت على تهيئة الصور وتطوير وتقييم نماذج CNN والتعلم بالنقل باستخدام ResNet18، على ١٥٬٥٦١ صورة ضمن ١٢ فئة.",
+      "دقة التحقق المبلّغ عنها ٩٣٫٤٪؛ وهي ليست دقة اختبار ولا ضمانًا للأداء في الواقع."
+    ]
+  },
+  "depression": {
+    "en": [
+      "The study explores patterns and relationships in student mental-health-related data.",
+      "I explored regression, clustering, classification and anomaly detection to compare what different methods reveal.",
+      "The classifier AUC values ranged from 0.55 to 0.58, indicating limited discrimination. Findings are exploratory, not diagnostic."
+    ],
+    "ar": [
+      "تستكشف الدراسة الأنماط والعلاقات في بيانات مرتبطة بالصحة النفسية للطلاب.",
+      "استكشفت الانحدار والتجميع والتصنيف واكتشاف القيم الشاذة لمقارنة ما تكشفه الأساليب المختلفة.",
+      "تراوحت قيم AUC للمصنفات بين ٠٫٥٥ و٠٫٥٨، وهو تمييز محدود؛ النتائج استكشافية وليست تشخيصية."
+    ]
+  },
+  "flight": {
+    "en": [
+      "Flight and reservation data need a consistent relational structure.",
+      "I designed the database model and relationships, including ER diagrams, table definitions and SQL queries.",
+      "A documented relational schema and sample SQL retrieval queries; not a deployed booking service."
+    ],
+    "ar": [
+      "تحتاج بيانات الرحلات والحجوزات إلى بنية علائقية متسقة.",
+      "صممت نموذج قاعدة البيانات والعلاقات بين الكيانات، مع مخططات وتعريفات الجداول واستعلامات SQL.",
+      "مخطط علائقي موثّق وأمثلة لاستعلامات استرجاع البيانات، وليس خدمة حجز منشورة."
+    ]
+  },
+  "habits": {
+    "en": [
+      "Academic outcomes alone do not capture the context of students' daily routines.",
+      "I contributed Tableau visualizations, analytical writing and the presentation of relationships involving sleep, motivation and study environment.",
+      "Charts compare patterns within the dataset. Observed associations do not establish causation."
+    ],
+    "ar": [
+      "لا تختزل الدرجات الأكاديمية جميع جوانب حياة الطلاب وعاداتهم اليومية.",
+      "ساهمت في إعداد تصورات Tableau وصياغة النتائج وعرض العلاقات المرتبطة بالنوم والدافعية وبيئة الدراسة.",
+      "رسوم تحليلية تقارن الأنماط في مجموعة البيانات، ولا تثبت الارتباطات المرصودة علاقة سببية."
+    ]
+  }
+};
+
+// Actual screenshots supplied by the project author; the second screen uses hypothetical measurements.
+muhayya.images = [
+ {key:"muhayya-detection",src:"../assets/projects/muhayya/ramp-detection.jpg",primary:true,
+ alt:{en:"Ramp detection demonstration showing bounding box and candidate edge",ar:"عرض اكتشاف المنحدر ونطاق الاكتشاف والحافة المرشحة"},
+ title:{en:"AI-assisted visual detection",ar:"الاكتشاف البصري بمساعدة الذكاء الاصطناعي"},
+ explanation:{en:"One ramp was detected with 85.51% confidence using YOLO11n; OpenCV identified a candidate edge of 310.46 pixels at an image-plane angle of 29.95°. These are image measurements, not physical dimensions, slope or compliance.",ar:"اكتُشف منحدر واحد بثقة 85.51% باستخدام YOLO11n، وحدّد OpenCV حافة مرشحة بطول 310.46 بكسل وزاوية 29.95° في الصورة. هذه قياسات بصرية وليست أبعادًا ميدانية أو ميلًا فعليًا أو نسبة مطابقة."}},
+ {key:"muhayya-criteria",src:"../assets/projects/muhayya/ramp-criteria.jpg",primary:true,
+ alt:{en:"Interactive assessment screen with three illustrative ramp criteria",ar:"واجهة تجربة المعايير الثلاثة للمنحدر بقيم افتراضية"},
+ title:{en:"From evidence to criteria",ar:"من الأدلة إلى المعايير"},
+ explanation:{en:"A manual example with width 1,000 mm, slope 4% and lighting 100 lux shows three of three criteria met and 100% coverage. Values are hypothetical, not extracted from the photo; this is not official accessibility certification.",ar:"مثال يدوي افتراضي بعرض 1000 ملم وميل 4% وإضاءة 100 لوكس، يستوفي ثلاثة من ثلاثة معايير بتغطية 100%. القيم ليست مستخرجة من الصورة، ولا تمثّل اعتمادًا رسميًا لإمكانية الوصول."}}
+];
+quickOverviewV35.muhayya.en[2]="A working visual demonstration shows ramp detection and an illustrative criteria assessment. It supports preliminary review, not facility certification.";
+quickOverviewV35.muhayya.ar[2]="عرض تفاعلي لاكتشاف المنحدرات وتجربة تقييم المعايير بقيم افتراضية؛ يدعم المراجعة المبدئية ولا يمنح اعتمادًا للمنشأة.";
+
 const projectOrder = ["muhayya", "urban", "mansha", "bishiri", "safepath", "garbage", "depression", "flight", "habits"];
 
 const projectImageDimensions = {
+    "../assets/projects/muhayya/ramp-detection.jpg": [2371,1310],
+    "../assets/projects/muhayya/ramp-criteria.jpg": [2352,1488],
     "../assets/projects/urban/globe.webp": [800, 800],
     "../assets/projects/mansha/mansha-nutrition.webp": [1460, 1109],
     "../assets/projects/mansha/mansha-result.webp": [1473, 1000],
@@ -1631,7 +1762,8 @@ function localizeVisibleNumbers(lang) {
     while (walker.nextNode()) {
         const node = walker.currentNode;
         if (node.parentElement.closest('script,style,code,pre,.contact-value,[href^="mailto:"],[href^="tel:"],.language-switch')) continue;
-        node.nodeValue = localizeDisplayNumbers(node.nodeValue, lang);
+        const localized = localizeDisplayNumbers(node.nodeValue, lang);
+        if (localized !== node.nodeValue) node.nodeValue = localized;
     }
 }
 
@@ -1690,11 +1822,19 @@ function setLanguage(language) {
         const year = String(new Date().getFullYear());
         element.textContent = lang === "ar" ? year.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)]) : year;
     });
+    renderArchiveFilters(lang);
     localizeVisibleNumbers(lang);
     updateSocialMetadata();
     document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language: lang } }));
 }
 
+// Analytical synthesis for the public-facing findings, based on the documented aggregate evidence.
+const findings42={
+  habits:{en:["The study environment shows a 5.63-point difference between quiet rooms and dorms, while group study and libraries are almost equal. Reduced distractions and access to suitable spaces may explain part of the observed difference; a follow-up comparison should account for study habits and group sizes.","Motivation and exam scores rise together in the original graph, while sleep and time management show differing combinations. Motivation could improve engagement, and academic success could reinforce motivation in return. The stress averages are tightly clustered around 5, suggesting a weak pattern for diet and activity alone."],ar:["تظهر بيئة الدراسة فرقًا قدره 5.63 درجات بين الغرفة الهادئة والسكن، بينما تتقارب الدراسة الجماعية والمكتبة. قد يفسر انخفاض المشتتات وتوفر مساحة ملائمة جزءًا من الفارق؛ ويُستحسن ضبط عادات الدراسة وأحجام المجموعات في التحليل اللاحق.","ترتفع الدافعية ودرجات الاختبار معًا في الرسم الأصلي، وتختلف متوسطات النوم وإدارة الوقت حسب تركيبة المجموعات. قد تدعم الدافعية الالتزام بالمذاكرة، وقد يعزز النجاح الدافعية بدوره. أما متوسطات التوتر فتتقارب حول 5، ما يشير إلى ضعف النمط المرتبط بالغذاء والنشاط وحدهما."]},
+  garbage:{en:["The original confusion matrix reveals uneven recognition: clothes 95.4% versus metal 46.2%. The dataset's overrepresentation of clothing may contribute to this gap, and inspecting errors such as metal mistaken for shoes or clothes can guide targeted data collection.","The separate validation accuracy of 93.4% is useful as a summary but does not establish uniform class-level performance. Improving rare or difficult classes is important for a more dependable sorting application."],ar:["تكشف مصفوفة الالتباس تفاوتًا في التعرف: الملابس 95.4% مقابل المعدن 46.2%. قد يسهم تمثيل الملابس الأكبر في هذا الفارق؛ ويساعد فحص أخطاء مثل تصنيف المعدن كأحذية أو ملابس على توجيه جمع البيانات.","دقة التحقق المنفصلة 93.4% مفيدة كملخص، لكنها لا تثبت تساوي أداء الفئات. تحسين الفئات الأقل تمثيلًا أو الأكثر صعوبة مهم لتطبيق فرز أكثر موثوقية."]},
+  depression:{en:["The classification results illustrate why overall performance measures can be misleading: logistic regression classified 94.7% of actual No responses as Yes, despite correctly recognizing most Yes responses. The more frequent Yes category, threshold or weak feature separation may contribute to the imbalance.","Regression explained only 1.79% of variation, and a silhouette score near 0.18 suggests overlapping clusters. The useful outcome is identifying where these analytical methods lack explanatory or discriminatory power—not diagnosing students."],ar:["توضح نتائج التصنيف لماذا قد تكون مؤشرات الأداء العامة مضللة؛ أخطأ الانحدار اللوجستي في 94.7% من إجابات لا وصنّفها نعم رغم تعرفه على معظم إجابات نعم. قد يسهم تكرار فئة نعم أو حد القرار أو ضعف فصل السمات في هذا التفاوت.","فسّر الانحدار 1.79% فقط من التباين، وأشار معامل تماسك يقارب 0.18 إلى تداخل المجموعات. القيمة التحليلية هنا هي تحديد مواطن ضعف التفسير والتمييز في الأساليب المستخدمة، لا تشخيص الطلاب."]}
+};
+for(const [key,v] of Object.entries(findings42)){const project=caseStudies[key];const i=project.labels.indexOf("findings");if(i>=0)for(const lang of ["en","ar"])project.sections[lang][i]=v[lang];}
 const editorialPanels = {"urban":{"dataset":[["The atlas brings together official and open data, preserving the context required to compare indicators responsibly.","يجمع الأطلس بيانات رسمية ومفتوحة، مع الحفاظ على السياق الذي يجعل مقارنة المؤشرات ممكنة بصورة سليمة."],[["Sources","مصادر البيانات","Published GASTAT releases, open data, selected World Bank indicators and geographic boundaries.","إصدارات الهيئة العامة للإحصاء والبيانات المفتوحة، ومؤشرات مختارة من البنك الدولي والحدود الجغرافية."],["Preparation","تهيئة البيانات","Structure indicators, harmonize regional names and retain original units, periods and sources.","تنظيم المؤشرات وتوحيد أسماء المناطق، مع الاحتفاظ بوحدات القياس والفترات والمصادر."],["Validation of scope","ضبط نطاق التحليل","Distinguish analytical inputs from archived material not approved for analysis.","التمييز بين المدخلات المعتمدة للتحليل والمواد المؤرشفة غير المعتمدة."]]],"limitations":[["The numbers give a descriptive picture of the regions, not an official assessment or a causal explanation.","تعرض الأرقام صورة وصفية عن المناطق، وليست تقييمًا رسميًا أو تفسيرًا للأسباب."],[["Missing values","القيم المفقودة","Missing values must not be treated as zero.","لا تُعامل البيانات المفقودة على أنها أصفار."],["Comparability","قابلية المقارنة","Compare only compatible geographic units and definitions.","تُقارن الوحدات الجغرافية والتعريفات المتوافقة فقط."],["Future work","فرص التطوير","Automated validation and broader time-series coverage.","التحقق الآلي وتوسيع نطاق السلاسل الزمنية."]]]},"mansha":{"quality":[["The audit measured how complete the fields were, not whether the recorded information was correct.","يقيس التدقيق مدى اكتمال الحقول، لا مدى صحة المعلومات المسجّلة."],[["0.71% · Manufacturing place","٠٫٧١٪ · بلد التصنيع","126 records contained manufacturing-place information.","احتوى ١٢٦ سجلًا على معلومات بلد التصنيع."],["8.24% · Ingredients","٨٫٢٤٪ · المكونات","Ingredient coverage was limited in the source catalogue.","كانت تغطية المكوّنات محدودة في بيانات المصدر."],["84.91% · Images","٨٤٫٩١٪ · الصور","15,155 records had images. This suggests a possible route for label-based enrichment, not verified origin evidence.","احتوى ١٥٬١٥٥ سجلًا على صور، ما يتيح فرصة لاستكمال البيانات من الملصقات، دون افتراض صحة المنشأ."],["Field recovery","استعادة الحقول","Arabic-name records increased from 131 to 1,745; allergen records from 160 to 555.","ارتفعت سجلات الأسماء العربية من ١٣١ إلى ١٬٧٤٥، وسجلات مسببات الحساسية من ١٦٠ إلى ٥٥٥."]]],"ocr":[["The pilot examined how preprocessing and language settings affect text extraction from product labels.","استكشفت التجربة الأولية أثر معالجة الصور وإعدادات اللغة في استخراج النصوص من ملصقات المنتجات."],[["100 images · 800 runs","١٠٠ صورة · ٨٠٠ قراءة","Eight OCR runs per image using Tesseract and OpenCV, with language and contrast settings varied.","ثماني قراءات لكل صورة باستخدام Tesseract وOpenCV، مع تغيير إعدادات اللغة والتباين والمعالجة."],["Manual review","المراجعة اليدوية","A review interface was built to examine candidate text.","بُنيت واجهة لمراجعة النصوص المستخرجة."],["What has not been established","حدود التجربة","Character and word error rates were not measured; experimental output was not merged into the catalogue.","لم تُقَس معدلات خطأ الحروف والكلمات، ولم تُدمج المخرجات التجريبية في قاعدة البيانات."]]]},"bishiri":{"dataEngineering":[["The work connected source data to a structured database so that HR indicators could be derived from consistent records.","ربط العمل البيانات الواردة بقاعدة منظمة لتسهيل استخلاص مؤشرات الموارد البشرية من سجلات متسقة."],[["Extract","الاستخراج","Collect and organize source records according to system requirements.","استخراج السجلات وتنظيمها وفق متطلبات المنظومة."],["Transform and validate","المعالجة والتحقق","Prepare fields and check consistency and quality before use.","تهيئة الحقول والتحقق من اتساق البيانات وجودتها قبل استخدامها."],["Load","التحميل","Load prepared information into the connected data structure.","تحميل البيانات المهيّأة ضمن البنية المترابطة."]]],"outputs":[["The project brought HR records and analytical outputs together in a single system.","جمع المشروع بين تنظيم سجلات الموارد البشرية وعرض المخرجات التحليلية في منظومة واحدة."],[["Employee records","سجلات الموظفين","Review employee information and organize linked records.","استعراض معلومات الموظفين وتنظيم سجلاتهم المترابطة."],["Operational dashboards","لوحات المعلومات","Monitor attendance and performance indicators.","متابعة مؤشرات الحضور والأداء."],["Data exchange and access","تبادل البيانات والصلاحيات","Documented functions include Excel import and export and role-based access.","تشمل الوظائف الموثقة الاستيراد والتصدير باستخدام Excel والصلاحيات بحسب الدور."]]]},"safepath":{"workflow":[["The proposed design connects emergency information with accessible mobile guidance. It is a system design, not a deployed emergency service.","يربط التصميم المقترح معلومات الطوارئ بإرشادات جوّال ميسّرة. وهو تصميم لمنظومة، وليس خدمة طوارئ عاملة."],[["Sensor information","بيانات المستشعرات","The proposed system receives information from sensors.","يتلقى النظام المقترح معلومات المستشعرات."],["Communication","الاتصال","Bluetooth and communication workflows connect components.","تربط تقنيات الاتصال والبلوتوث بين المكونات."],["Accessible alerts","تنبيهات ميسّرة","The mobile design includes visual, audio and vibration alerts and evacuation guidance.","يتضمن تصميم تطبيق الجوال تنبيهات مرئية وصوتية واهتزازية وإرشادات للإخلاء."]]],"userExperience":[["The design considers different accessibility needs, especially those of people with visual or hearing disabilities.","يراعي التصميم اختلاف احتياجات الوصول، لا سيما لدى الأشخاص ذوي الإعاقة البصرية أو السمعية."],[["Clear information","وضوح المعلومات","Present emergency information and guidance clearly.","تقديم معلومات الطوارئ والإرشادات بصورة واضحة."],["Flexible access","مرونة الاستخدام","Language preferences, offline use and platform compatibility are design requirements, not validated deployment features.","اختيار اللغة والعمل دون اتصال والتوافق مع منصات الجوال متطلبات تصميمية، وليست خصائص تشغيلية مثبتة."]]]},"garbage":{"preparation":[["Before training, the images were examined and prepared to suit model requirements.","قبل التدريب، فُحصت الصور وهُيّئت بما يلائم متطلبات النماذج."],[["Data quality","جودة البيانات","The documented check found no corrupted images.","لم يعثر الفحص الموثق على صور تالفة."],["Class imbalance","عدم توازن الفئات","Clothing images were substantially more represented than other categories.","كانت صور الملابس أكثر تمثيلًا من الفئات الأخرى."],["Augmentation","زيادة تنوّع الصور","Data augmentation was used to increase the variety of training examples.","استُخدمت تقنيات زيادة البيانات لتنويع أمثلة التدريب."]]],"method":[["The project compared convolutional networks with transfer learning using ResNet18.","استكشف المشروع الشبكات الالتفافية والتعلّم بالنقل باستخدام ResNet18 لتصنيف المواد."],[["CNN-6","الشبكة CNN-6","The documented configuration used AdamW, a learning rate of 0.0003 and weight decay of 1e-4.","استخدم الإعداد الموثق AdamW، ومعدل تعلم ٠٫٠٠٠٣، واضمحلال أوزان ١٠⁻⁴."],["Training","التدريب","15 epochs, augmentation and a learning-rate scheduler.","١٥ دورة تدريبية، وزيادة البيانات وجدولة معدل التعلم."],["Transfer learning","التعلّم بالنقل","ResNet18 was used to investigate a different classification approach.","استُخدم ResNet18 لاستكشاف نهج آخر للتصنيف."]]]},"depression":{"findings":[["The study used several methods to understand the dataset from different angles.","جمعت الدراسة أساليب متعددة لفهم البيانات من زوايا مختلفة."],[["Regression","الانحدار","Multiple regression R² = 0.0179, adjusted R² = 0.0172: limited explanatory power.","معامل التحديد ٠٫٠١٧٩ والمعدّل ٠٫٠١٧٢؛ قدرة تفسيرية محدودة."],["Clustering","التجميع","Two clusters were selected; silhouette score about 0.18, suggesting limited separation.","اختيرت مجموعتان، وبلغ معامل التماسك نحو ٠٫١٨، ما يشير إلى فصل محدود."],["Classification","التصنيف","AUC was 0.58 for logistic regression and 0.55 for decision tree and random forest; discrimination was limited.","بلغت المساحة تحت المنحنى ٠٫٥٨ للانحدار اللوجستي و٠٫٥٥ لشجرة القرار والغابة العشوائية، ما يشير إلى قدرة تمييز محدودة."],["Anomaly detection","كشف القيم الشاذة","Different methods identified different numbers of unusual observations.","اختلف عدد الحالات غير المعتادة باختلاف طريقة الكشف."]]]},"flight":{"database":[["The conceptual design was translated into interconnected relational tables.","تحوّل التصميم المفاهيمي إلى جداول علائقية مترابطة."],[["Entities","الكيانات","Passengers, flights, airlines, employees and reservations.","المسافرون والرحلات وشركات الطيران والموظفون والحجوزات."],["Keys","المفاتيح","Primary and foreign keys connect related records.","تربط المفاتيح الأساسية والخارجية السجلات ذات العلاقة."],["Constraints","القيود","Constraints support data integrity and structured database operations.","تدعم القيود سلامة البيانات وتنظيم عمليات قاعدة البيانات."]]],"outputs":[["The work presents a database design, not a live commercial booking application.","يعرض المشروع تصميم قاعدة بيانات، وليس تطبيق حجز تجاريًا يعمل فعليًا."],[["Modeling diagrams","مخططات النمذجة","Represent entities, attributes and relationships.","تمثل الكيانات والخصائص والعلاقات."],["SQL implementation","تنفيذ SQL","Define tables, keys, relationships and constraints.","تعريف الجداول والمفاتيح والعلاقات والقيود."],["Queries","الاستعلامات","Demonstrate structured retrieval of flight and reservation data.","توضّح كيفية استرجاع معلومات الرحلات والحجوزات بطريقة منظمة."]]]},"habits":{"questions":[["The study investigates four questions about daily life and academic achievement.","تستكشف الدراسة أربعة أسئلة حول الحياة اليومية والأداء الأكاديمي."],[["Sleep","النوم","How do sleep habits relate to academic performance?","كيف ترتبط عادات النوم بالأداء الأكاديمي؟"],["Motivation","الدافعية","How does motivation relate to academic outcomes?","ما العلاقة بين الدافعية والأداء؟"],["Study environment","بيئة الدراسة","How do indicators vary by study environment?","كيف تختلف المؤشرات باختلاف بيئة الدراسة؟"],["Daily habits","العادات اليومية","What patterns appear in time management and everyday habits?","ما الأنماط المرتبطة بإدارة الوقت والعادات اليومية؟"]]],"visualization":[["Tableau was used to make the relationships easier to explore and compare, choosing a chart suited to each analytical question.","استُخدم Tableau لتسهيل استكشاف العلاقات والمقارنة بينها، مع اختيار الرسم المناسب لكل سؤال تحليلي."],[["Bar charts","الأعمدة","Compare values across categories.","مقارنة القيم بين الفئات."],["Line charts","الخطوط","Show change along ordered values.","إظهار التغيّر عبر القيم المرتبة."],["Heatmaps and highlight tables","الخرائط الحرارية والجداول الملوّنة","Show patterns of differences across variables.","إظهار أنماط الاختلاف بين المتغيرات."]]]}};
 function renderEditorialPanel(page,label,lang){
     const data=editorialPanels[page]?.[label];
@@ -1709,6 +1849,76 @@ function renderEditorialPanel(page,label,lang){
         card.append(h,p);list.append(card);
     }
     box.append(list);return {intro:data[0][idx],box};
+}
+
+function enhanceMuhayyaGallery(primary, lang) {
+    const t=(en,ar)=>lang==="ar"?ar:en;
+    const figures=[...primary.querySelectorAll("figure")];
+    if(figures.length!==2)return;
+    const tabs=document.createElement("div");
+    tabs.className="evidence-tabs";tabs.setAttribute("role","group");tabs.setAttribute("aria-label",t("Demonstration views","عرض التجربة"));
+    const labels=[t("Visual detection","الاكتشاف البصري"),t("Criteria assessment","تقييم المعايير")];
+    const heading=document.createElement("h2");heading.className="evidence-heading";heading.textContent=t("See MUHAYYA in action","مُهيّأ في تجربة عملية");
+    const buttons=labels.map((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>select(i));tabs.append(b);return b;});
+    const read=document.createElement("div");read.className="v41-insight";
+    const scenario=document.createElement("div");scenario.className="v40-card v42-muhayya-scenario";
+    const title=document.createElement("h3");title.className="ms-subtitle";title.textContent=t("Try the documented criteria example","جرّب مثال المعايير الموثق");
+    const fields=document.createElement("div");fields.className="v42-filters";
+    const specs=[[t("Clear width (mm)","العرض الصافي (ملم)"),1000,950,1100],[t("Ramp slope (%)","ميل المنحدر (%)"),4,4,6.25],[t("Lighting (lux)","الإضاءة (لوكس)"),100,100,Infinity]];
+    const inputs=specs.map(([label,value,min,max])=>{const wrap=document.createElement("label");wrap.className="ms-select-field";const span=document.createElement("span");span.textContent=label;const inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="any";inp.value=String(value);inp.addEventListener("input",update);wrap.append(span,inp);fields.append(wrap);return inp;});
+    const result=document.createElement("div");result.className="v42-comparison";result.setAttribute("aria-live","polite");
+    function update(){let met=0,assessed=0;let list=specs.map(([label,_default,min,max],i)=>{const raw=inputs[i].value,v=Number(raw);const valid=raw!==""&&Number.isFinite(v)&&v>=0;let pass=valid&&v>=min&&v<=max;if(valid)assessed++;if(pass)met++;const row=document.createElement("div");row.className="v42-example-row";row.dataset.status=valid?(pass?"pass":"fail"):"unknown";const name=document.createElement("strong");name.textContent=label;const state=document.createElement("span");state.textContent=valid?(pass?t("Matches example","مطابق للمثال"):t("Outside example","خارج نطاق المثال")):t("Needs measurement","يتطلب قياسًا");row.append(name,state);return row;});const score=document.createElement("strong");score.className="v42-example-score";score.textContent=assessed?met+" / "+assessed+" "+t("assessed example criteria matched","من معايير المثال المقيمة مطابقة"):t("No criteria assessed","لا توجد معايير مقيمة");const note=document.createElement("p");note.className="ms-note";note.textContent=t("Changing a measurement changes only its illustrated rule. A blank field requires verification and is not a failure. Width relates to passage space, slope to effort and lighting to visibility; these sample rules do not determine whole-facility accessibility or official compliance.","تغيير القياس يغير حكم المثال على المعيار المعني فقط. الحقل الفارغ يتطلب التحقق وليس إخفاقًا. يرتبط العرض بمساحة المرور، والميل بالجهد، والإضاءة بوضوح الرؤية؛ ولا تحدد قواعد المثال جاهزية المنشأة كاملة أو اعتمادها الرسمي.");result.replaceChildren(score,...list,note);}
+    scenario.append(title,fields,result);update();
+    function select(index){figures.forEach((f,i)=>f.hidden=i!==index);buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));scenario.hidden=index!==1;read.textContent=index?t("The criteria demonstration separates evidence from assessment. Change the hypothetical measurements below to see which rules match. It shows why a report can flag a specific improvement instead of relying on a single confidence value.","يفصل مثال المعايير بين الدليل والتقييم. غيّر القياسات الافتراضية لتعرف أي القواعد تتوافق معها. يفيد ذلك في تحديد جوانب التحسين بدل الاعتماد على نسبة ثقة واحدة."):t("The model located a possible ramp with 85.51% detection confidence. That describes the model’s confidence in the object label, not accessibility. Image angle and pixel length depend on camera perspective; physical measurements are needed to assess criteria.","رصد النموذج منحدرًا محتملاً بثقة اكتشاف 85.51%. هذه ثقة بتسمية العنصر وليست نسبة جاهزيته. تتأثر الزاوية وطول البكسل بمنظور الكاميرا، لذا يلزم القياس الفعلي لتقييم المعايير.");}
+    const top=document.createElement("div");top.className="v42-dashboard-heading";const reset=document.createElement("button");reset.type="button";reset.className="v42-reset";reset.textContent=t("Reset","إعادة ضبط");reset.addEventListener("click",()=>{inputs.forEach((inp,i)=>inp.value=String(specs[i][1]));update();select(0);});top.append(heading,reset);
+    primary.prepend(top,tabs,read);primary.append(scenario);primary.classList.add("muhayya-demo-gallery");select(0);
+}
+function enhanceHRDashboard(primary, body, lang) {
+    const t=(en,ar)=>lang==="ar"?ar:en;
+    primary.hidden=false;
+    const originals=[...primary.querySelectorAll("figure"),...body.querySelectorAll(".hr-dashboard-grid figure")];
+    const originalsBox=document.createElement("details");originalsBox.className="hr-originals";
+    const summary=document.createElement("summary");summary.textContent=t("View original dashboard screenshots","عرض الصور الأصلية للوحات المعلومات");
+    const originalGrid=document.createElement("div");originalGrid.className="case-visuals hr-original-grid";
+    originals.forEach(f=>originalGrid.append(f));
+    body.querySelectorAll(".hr-dashboard-grid").forEach(g=>{if(!g.children.length)g.remove();});
+    originalsBox.append(summary,originalGrid);
+    const wrapper=document.createElement("section");wrapper.className="hr-live-panel";
+    wrapper.innerHTML='<div class="hr-live-header"><div><h2>'+t("Explore the dashboards","استكشف لوحات المعلومات")+'</h2><p>'+t("Interactive reconstruction from the original screenshots. Generated example data; no employee records.","عرض تفاعلي مستند إلى الصور الأصلية. بيانات توضيحية مولّدة دون سجلات موظفين.")+'</p></div></div><div class="evidence-tabs hr-tabs" role="group" aria-label="'+t("Dashboard","لوحة المعلومات")+'"></div><div class="hr-live-content"></div>';
+    const tabs=wrapper.querySelector(".hr-tabs"), content=wrapper.querySelector(".hr-live-content");
+    const data=[
+      {name:t("Attendance","الحضور"), rows:[[t("Present","حاضر"),49,"#278361"],[t("Delayed","متأخر"),9,"#b57918"],[t("Absent","غائب"),8,"#bd484e"]], unit:t("attendance records","سجل حضور"), note:t("49 of 66 sample entries are present (74.2%); 17 are late or absent (25.8%). A manager could review trends by department and shift to distinguish isolated events from recurring patterns.","49 من 66 سجلًا توضيحيًا حضور (74.2%)، و17 تأخر أو غياب (25.8%). تفيد مراجعة الاتجاه حسب القسم والوردية في التمييز بين الحالات المنفردة والمشكلات المتكررة.")},
+      {name:t("Clinical performance","الأداء السريري"),rows:[[t("Excellent","ممتاز"),5,"#376a56"],[t("Very good","جيد جدًا"),2,"#579d73"],[t("Good","جيد"),2,"#85a84b"],[t("Unsatisfactory","غير مرضٍ"),1,"#bd484e"],[t("Satisfactory","مرضٍ"),1,"#b57918"]],unit:t("evaluations","تقييمًا"),note:t("7 of the 11 example evaluations are excellent or very good (63.6%). One unsatisfactory rating could prompt a review of support and training needs, but small counts and differing evaluation criteria require care.","7 من 11 تقييمًا توضيحيًا ممتاز أو جيد جدًا (63.6%). قد يدعو تقييم غير مرضٍ إلى مراجعة احتياجات الدعم والتدريب، لكن قلة الأعداد واختلاف معايير التقييم يستدعيان التحقق.")}
+    ];
+    tabs.remove();content.classList.add("v40-hr-grid");
+    const meaning=document.createElement("div");meaning.className="v41-insight";const mh=document.createElement("strong"),mp=document.createElement("p");mh.textContent=t("What these dashboards explain","ماذا توضح هذه اللوحات؟");mp.textContent=t("The attendance dashboard divides 66 example records into present, delayed and absent. The performance dashboard shows the distribution of 11 example evaluations. Select a category to see its share of the total. These were generated examples, not real employee records or assessments.","تقسّم لوحة الحضور 66 سجلًا توضيحيًا إلى حضور وتأخر وغياب. وتعرض لوحة الأداء توزيع 11 تقييمًا توضيحيًا. اختر فئة لمعرفة حصتها من الإجمالي. الأرقام أمثلة مولّدة وليست سجلات أو تقييمات موظفين حقيقيين.");meaning.append(mh,mp);content.before(meaning);
+    const resetters=[],hrPanels=[];let activeHR=0;
+    const mobileTabs=document.createElement("div");mobileTabs.className="v43-hr-tabs evidence-tabs";mobileTabs.setAttribute("role","group");mobileTabs.setAttribute("aria-label",t("Choose dashboard","اختر لوحة المعلومات"));
+    const hrButtons=data.map((d,i)=>{const b=document.createElement("button");b.type="button";b.textContent=d.name;b.addEventListener("click",()=>chooseHR(i));mobileTabs.append(b);return b;});
+    function chooseHR(i){activeHR=i;hrButtons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));hrPanels.forEach((p,j)=>p.dataset.v43Active=String(i===j));}
+    content.before(mobileTabs);
+    data.forEach((d,idx)=>{
+      const panel=document.createElement("section");panel.className="v40-card";content.append(panel);hrPanels.push(panel);
+      let selected=-1,pct=false;const total=d.rows.reduce((a,r)=>a+r[1],0),share=v=>(v/total*100).toFixed(1)+"%";
+      function render(){let offset=0;const stops=d.rows.map((r,i)=>{const start=offset;offset+=r[1]/total*100;return (selected<0||selected===i?r[2]:"#d9dbdf")+" "+start+"% "+offset+"%";}).join(",");const active=d.rows[selected];panel.innerHTML='<h3 class="ms-subtitle">'+d.name+'</h3><div class="hr-kpi-ring"><div class="hr-ring" style="--ring:conic-gradient('+stops+')"><div><strong dir="ltr">'+(active?share(active[1]):total)+'</strong><span>'+(active?active[0]:d.unit)+'</span></div></div></div><div class="hr-bars"><div class="hr-bar-heading"><strong>'+d.name+'</strong><button type="button" class="hr-mode">'+(pct?t("Counts","الأعداد"):t("Percentages","النسب"))+'</button></div>'+d.rows.map((r,i)=>'<button type="button" class="hr-bar-row" data-hr-row="'+i+'" aria-pressed="'+(i===selected)+'"><span>'+r[0]+'</span><strong dir="ltr">'+(pct?share(r[1]):r[1])+'</strong><span class="hr-track"><span style="--w:'+(r[1]/total*100)+'%;--bar:'+r[2]+'"></span></span></button>').join("")+'<p class="hr-hint" aria-live="polite">'+(active?active[0]+" · "+active[1]+" / "+total+" ("+share(active[1])+")":d.note)+'</p></div>';panel.querySelectorAll("[data-hr-row]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.hrRow);selected=i===selected?-1:i;render();panel.querySelector('[data-hr-row="'+i+'"]')?.focus({preventScroll:true});}));panel.querySelector(".hr-mode").addEventListener("click",()=>{pct=!pct;render();panel.querySelector(".hr-mode").focus({preventScroll:true});});}render();resetters.push(()=>{selected=-1;pct=false;render();});
+    });
+    const reset=document.createElement("button");reset.type="button";reset.className="v42-reset";reset.textContent=t("Reset dashboards","إعادة ضبط اللوحات");reset.addEventListener("click",()=>{resetters.forEach(f=>f());chooseHR(0);});wrapper.querySelector(".hr-live-header").append(reset);chooseHR(0);
+    primary.classList.add("hr-dashboard-primary");primary.replaceChildren(wrapper);body.append(originalsBox);
+}
+let archiveFilter38=0;
+try{const saved=Number(sessionStorage.getItem("ajwan-archive-filter"));if(Number.isInteger(saved)&&saved>=0&&saved<=4)archiveFilter38=saved;}catch{}
+function renderArchiveFilters(lang){
+    const list=document.querySelector(".archive-projects");if(!list)return;
+    const t=(en,ar)=>lang==="ar"?ar:en;
+    const categories=[t("All","الكل"),t("AI & ML","الذكاء الاصطناعي"),t("Analytics","التحليل"),t("Data engineering","هندسة البيانات"),t("Systems design","تصميم الأنظمة")];
+    const mapping=[[1],[2],[3,1],[3,2],[4],[1],[1,2],[3,4],[2]];
+    const cards=[...list.querySelectorAll("article")];
+    let filters=document.querySelector(".archive-filters-v38");
+    if(!filters){filters=document.createElement("div");filters.className="archive-filters-v38 evidence-tabs";filters.setAttribute("role","group");list.before(filters);}
+    filters.setAttribute("aria-label",t("Filter projects","تصفية الأعمال"));
+    if(!list.dataset.v43Bound){list.dataset.v43Bound="true";list.addEventListener("click",e=>{if(e.target.closest("a"))try{sessionStorage.setItem("ajwan-archive-scroll",String(window.scrollY));}catch{}});if(new URLSearchParams(location.search).has("return")||performance.getEntriesByType("navigation")[0]?.type==="back_forward"){try{const y=Number(sessionStorage.getItem("ajwan-archive-scroll"));if(Number.isFinite(y)&&y>0){window.addEventListener("load",()=>window.scrollTo(0,y),{once:true});}}catch{}}}
+    function apply(){cards.forEach((card,i)=>card.hidden=archiveFilter38!==0&&!mapping[i]?.includes(archiveFilter38));[...filters.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===archiveFilter38)));}
+    filters.replaceChildren(...categories.map((label,i)=>{let b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{archiveFilter38=i;try{sessionStorage.setItem("ajwan-archive-filter",String(i));}catch{}apply();});return b;}));apply();
 }
 
 function renderCaseStudy(project, lang) {
@@ -1729,6 +1939,11 @@ function renderCaseStudy(project, lang) {
     const primary = document.querySelector("[data-case-primary-visual]");
     const metadata = document.querySelector("[data-case-meta]");
     if (!nav || !body || !primary || !metadata) return;
+    // Restore reusable nodes before rebuilding translated case content.
+    if(body.contains(nav))body.before(nav);
+    if(body.contains(metadata))body.before(metadata);
+    body.parentElement.prepend(metadata);
+    primary.id="case-experience";
     nav.setAttribute("aria-label", translate(lang, "case.contents"));
     metadata.setAttribute("aria-label", translate(lang, "case.meta"));
 
@@ -1769,7 +1984,7 @@ function renderCaseStudy(project, lang) {
         const localizedNumber = lang === "ar"
             ? number.replace(/\d/g, (digit) => "٠١٢٣٤٥٦٧٨٩"[Number(digit)])
             : number;
-        title.textContent = `${lang === "ar" ? "الشكل" : "Figure"} ${localizedNumber} — ${imageData.title[lang]}`;
+        title.textContent = imageData.title[lang];
         const explanation = document.createElement("p");
         explanation.textContent = imageData.explanation[lang];
         const enlarge = document.createElement("button");
@@ -1800,6 +2015,40 @@ function renderCaseStudy(project, lang) {
         primary.hidden = false;
     } else {
         primary.hidden = true;
+    }
+
+    // Read-first editorial overview: replace it when the language changes.
+    const quick = quickOverviewV35[page]?.[lang];
+    const oldOverview = document.querySelector(".case-quick-overview");
+    oldOverview?.remove();
+    if (quick) {
+        const overview = document.createElement("section");
+        overview.className = "case-quick-overview";
+        overview.setAttribute("aria-labelledby", "case-quick-title");
+        const title = document.createElement("h2");
+        title.id = "case-quick-title";
+        title.textContent = lang === "ar" ? "نظرة عامة" : "Overview";
+        const grid = document.createElement("dl");
+        grid.className = "case-quick-grid";
+        const labels = lang === "ar" ? ["التحدي", "مساهمتي", "النتيجة"] : ["Challenge", "My contribution", "Outcome"];
+        [0,1,2].forEach(index => {
+            const value=quick[index];
+            const item = document.createElement("div");
+            item.className = "case-quick-item"+(index===2?" v43-quick-outcome":"");
+            const term = document.createElement("dt");
+            term.textContent = labels[index];
+            const description = document.createElement("dd");
+            description.textContent = value;
+            item.append(term, description);
+            grid.append(item);
+        });
+        const link = document.createElement("a");
+        link.className = "case-quick-link";
+        link.href = "#case-experience";
+        link.textContent = lang === "ar" ? "استكشف التجربة" : "Explore the experience";
+        overview.append(title, grid, link);
+        metadata.before(overview);
+        overview.after(primary);
     }
 
     metadata.replaceChildren();
@@ -1838,7 +2087,15 @@ function renderCaseStudy(project, lang) {
     contentsToggle.addEventListener("click",()=>{const open=contentsToggle.getAttribute("aria-expanded")!=="true";contentsToggle.setAttribute("aria-expanded",String(open));});
     contentsLinks.addEventListener("click",e=>{if(e.target.closest("a"))contentsToggle.setAttribute("aria-expanded","false");});
     body.replaceChildren();
-    project.labels.forEach((label, index) => {
+    const sectionOrder = [...project.labels];
+    const challengeLabels = {muhayya:"about", urban:"about", mansha:"motivation", bishiri:"need", safepath:"problem", garbage:"motivation", depression:"question", flight:"requirements", habits:"motivation"};
+    const challengeLabel = challengeLabels[page];
+    if(sectionOrder.includes(challengeLabel) && sectionOrder.includes("contribution")){
+        sectionOrder.splice(sectionOrder.indexOf("contribution"), 1);
+        sectionOrder.splice(sectionOrder.indexOf(challengeLabel) + 1, 0, "contribution");
+    }
+    sectionOrder.forEach((label) => {
+        const index = project.labels.indexOf(label);
         const section = document.createElement("section");
         section.className = "case-section";
         section.id = `case-${label}`;
@@ -1935,10 +2192,37 @@ function renderCaseStudy(project, lang) {
         grid.append(...items);
         oldGroups.forEach(group => { if (!group.children.length) group.remove(); });
     }
+    if(page === "muhayya") enhanceMuhayyaGallery(primary, lang);
+    if(page === "bishiri") enhanceHRDashboard(primary, body, lang);
+    if (typeof window.renderPortfolioMiniSystem === "function") window.renderPortfolioMiniSystem(page, primary, body, lang);
+    const t=(en,ar)=>lang==="ar"?ar:en;
+    const details=document.createElement("details");details.className="v43-case-details";details.id="case-full-study";
+    const summary=document.createElement("summary");const heading=document.createElement("span");heading.className="v43-section-title";heading.textContent=t("Full case study","دراسة الحالة كاملة");const subtitle=document.createElement("span");subtitle.className="v43-section-subtitle";subtitle.textContent=t("Method, tools, contribution and original results","المنهجية والأدوات والمساهمة والنتائج الأصلية");const summaryText=document.createElement("span");summaryText.append(heading,subtitle);summary.append(summaryText);details.append(summary);
+    const inner=document.createElement("div");inner.className="v43-technical-inner";inner.append(metadata,nav);
+    const originalEvidence=[...body.children].filter(e=>e.matches(".ms-originals,.hr-originals"));
+    for(const section of [...body.children])if(!originalEvidence.includes(section))inner.append(section);
+    details.append(inner);body.replaceChildren(details,...originalEvidence);
+    const takeaways={
+      muhayya:["Detection confidence is not accessibility. A useful assessment connects visual evidence to measurable criteria and makes uncertainty explicit.","ثقة الاكتشاف ليست جاهزية. قيمة التقييم في ربط الدليل البصري بمعايير قابلة للقياس، وإظهار ما يحتاج إلى تحقق."],
+      urban:["Comparing regional counts is only the beginning. Population, geography and consistent indicator definitions are needed to interpret differences fairly.","مقارنة أعداد المناطق مجرد بداية؛ تفسير الفروق بإنصاف يحتاج إلى السياق السكاني والجغرافي وتعريفات المؤشرات المتوافقة."],
+      mansha:["Data quality can determine the usefulness of a product search before model complexity matters. Preserve evidence and make missing information explicit.","قد تحدد جودة البيانات فائدة البحث عن المنتجات قبل تعقيد النموذج؛ لذا يجب الاحتفاظ بالدليل وإظهار المعلومات الناقصة."],
+      bishiri:["A connected database turns scattered records into information that can be reviewed by department, period and category, while protecting privacy.","تحوّل قاعدة البيانات المترابطة السجلات المتفرقة إلى معلومات قابلة للمراجعة حسب القسم والفترة والفئة، مع مراعاة الخصوصية."],
+      safepath:["Accessibility is a system requirement, not just a visual feature. Multiple notification channels reduce dependence on a single sense.","إمكانية الوصول متطلب في تصميم النظام، وليست ميزة شكلية. تعدد قنوات التنبيه يقلل الاعتماد على حاسة واحدة."],
+      garbage:["A high validation accuracy can conceal class-specific weaknesses. Error analysis identifies which material classes need better examples.","قد تخفي دقة التحقق المرتفعة ضعف بعض الفئات؛ تحليل الأخطاء يحدد المواد التي تحتاج إلى أمثلة أفضل."],
+      depression:["Weak discrimination and low explanatory power are meaningful research results: they tell us which assumptions and models need further testing.","ضعف التمييز والقدرة التفسيرية نتائج بحثية مهمة؛ تحدد الافتراضات والنماذج التي تحتاج إلى اختبار إضافي."],
+      flight:["Relational design reduces repeated information and makes consistent reservations and queries possible, even if many bookings refer to the same flight.","التصميم العلائقي يقلل تكرار المعلومات ويتيح حجوزات واستعلامات متسقة حتى عندما ترتبط عدة حجوزات بالرحلة نفسها."],
+      habits:["A difference in group averages is a useful starting point. The more informative analysis compares combinations and considers possible confounding factors.","الفارق بين متوسطات المجموعات نقطة بداية مفيدة؛ والتحليل الأعمق يقارن تركيبات العوامل ويأخذ العوامل المتداخلة المحتملة في الاعتبار."]
+    };
+    if(takeaways[page]){const takeaway=document.createElement("section");takeaway.className="v43-takeaway";const h=document.createElement("h2");h.textContent=t("Key takeaway","أبرز ما توضحه التجربة");const p=document.createElement("p");p.textContent=t(...takeaways[page]);takeaway.append(h,p);body.prepend(takeaway);}
+    const openSection=href=>{if(!href?.startsWith("#case-"))return;const target=document.getElementById(href.slice(1));if(target&&details.contains(target))details.open=true;};
+    nav.onclick=e=>{const a=e.target.closest("a");if(a)openSection(a.getAttribute("href"));};
+    openSection(location.hash);
+    if(document.body.classList.contains("reading-mode"))details.open=true;
     observeCaseSections(nav, body);
 
     const stats = document.querySelector("[data-case-stats]");
     if (stats && project.stats) {
+        if(page==="garbage"&&!primary.hidden)stats.hidden=true;
         stats.querySelector('[data-stat="images"] strong').textContent = lang === "ar" ? "١٥٬٥٦١" : "15,561";
         stats.querySelector('[data-stat="categories"] strong').textContent = lang === "ar" ? "١٢" : "12";
         stats.querySelector('[data-stat="validation"] strong').textContent = "93.4%";
@@ -2023,23 +2307,10 @@ function renderProjectNavigation(page) {
     const language = currentLanguage();
     const previous = index > 0 ? projectOrder[index - 1] : undefined;
     const next = index < projectOrder.length - 1 ? projectOrder[index + 1] : undefined;
-    const link = (slug, labelKey) => {
-        const anchor = document.createElement("a");
-        anchor.href = caseStudies[slug].path + "?v=13";
-        const label = document.createElement("span");
-        label.className = "project-navigation-label";
-        label.textContent = translate(language, labelKey);
-        const title = document.createElement("span");
-        title.className = "project-navigation-title";
-        title.textContent = caseStudies[slug].titleText[language];
-        anchor.setAttribute("aria-label", `${label.textContent}: ${title.textContent}`);
-        anchor.append(label, title);
-        return anchor;
-    };
-    nav.replaceChildren(...[
-        previous ? link(previous, "case.previous") : null,
-        next ? link(next, "case.next") : null
-    ].filter(Boolean));
+    const images={muhayya:"muhayya/archive-logo.webp",urban:"urban/globe.webp",mansha:"mansha/mansha-cover.webp",bishiri:"bishiri/coop-main-page.jpg",safepath:"safepath/identity.png",garbage:"garbage-classification/identity.png",depression:"student-depression/identity.png",flight:"book-a-flight/identity.png",habits:"student-habits-performance/identity.png"};
+    const link=(slug,labelKey)=>{const anchor=document.createElement("a");anchor.href=caseStudies[slug].path+"?v=43";const visual=document.createElement("img");visual.src="../assets/projects/"+images[slug];visual.alt="";visual.loading="lazy";visual.width=78;visual.height=56;const text=document.createElement("span");text.className="v43-nav-copy";const label=document.createElement("span");label.className="project-navigation-label";label.textContent=translate(language,labelKey);const title=document.createElement("span");title.className="project-navigation-title";title.textContent=caseStudies[slug].titleText[language];text.append(label,title);anchor.append(visual,text);return anchor;};
+    const all=document.createElement("a");all.href="index.html?v=43&return=archive";all.className="v43-all-projects";all.textContent=language==="ar"?"جميع الأعمال":"All work";
+    nav.replaceChildren(...[previous?link(previous,"case.previous"):null,next?link(next,"case.next"):null,all].filter(Boolean));
 }
 
 function updateSocialMetadata() {
@@ -2430,6 +2701,7 @@ function initializeCaseTools(page) {
 
     readingButton.addEventListener("click", () => {
         const active = document.body.classList.toggle("reading-mode");
+        if(active){const details=document.querySelector(".v43-case-details");if(details)details.open=true;}
         readingButton.setAttribute("aria-pressed", String(active));
         readingButton.dataset.i18n = active ? "case.readingExit" : "case.reading";
         readingButton.textContent = translate(currentLanguage(), readingButton.dataset.i18n);

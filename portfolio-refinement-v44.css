@@ -1,0 +1,12 @@
+/* V44 — custom accessible menus; preserves real select for existing dashboard logic. */
+.case-page .v44-select-field{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
+.case-page .v44-native-fallback{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.case-page .v44-select-trigger{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:10px 15px;border:1px solid #d8dce3;border-radius:11px;background:#fff;color:#263244;font:inherit;font-weight:500;text-align:start;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.case-page .v44-select-trigger:hover{border-color:#a7aeb9}.case-page .v44-select-trigger:focus-visible{outline:2px solid #a33449;outline-offset:2px}
+.case-page .v44-select-menu{position:absolute;z-index:90;top:100%;inset-inline:0;margin-top:5px;max-height:min(310px,45vh);overflow:auto;padding:5px;border:1px solid #e0e2e7;border-radius:12px;background:#fff;box-shadow:0 14px 35px #1a28341c;overscroll-behavior:contain}
+.case-page .v44-select-menu[hidden]{display:none!important}
+.case-page .v44-select-option{display:block;width:100%;border:0;border-radius:8px;background:transparent;color:#273246;padding:10px 12px;font:inherit;text-align:start;cursor:pointer}
+.case-page .v44-select-option:hover,.case-page .v44-select-option:focus-visible{background:#f2f4f7;outline:none}
+.case-page .v44-select-option.is-selected{background:#f8ebee;color:#a02740;font-weight:600}
+.case-page .ms-panel,.case-page .ms-content,.case-page .v40-card{overflow:visible}
+@media(max-width:600px){.case-page .v44-select-trigger{min-height:48px}.case-page .v44-select-menu{max-height:36vh}}
